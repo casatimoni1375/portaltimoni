@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Kanit, Roboto } from "next/font/google";
+import { Roboto, Roboto_Condensed } from "next/font/google";
 import "./globals.css";
 import "./dashboard/workspace-modern.css";
 import "./portal-modern-shell.css";
@@ -15,8 +15,8 @@ const roboto = Roboto({
   display: "swap",
 });
 
-// 30/11/2026: fonte da identidade Casa Timoni, só para o nome da marca no cabeçalho.
-const kanit = Kanit({
+// 30/11/2026: fonte condensada em negrito, igual ao letreiro da van/fachada (identidade Casa Timoni), só para o nome da marca no cabeçalho.
+const marca = Roboto_Condensed({
   subsets: ["latin"],
   weight: "700",
   display: "swap",
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR" className={kanit.variable}>
+    <html lang="pt-BR" className={marca.variable}>
       <body className={`${roboto.className} min-h-screen text-slate-900 antialiased`}>
         {/* 18/11: trava de Avisos obrigatórios retirada a pedido da Ciça — o aviso segue obrigatório (Pendente/Assinado) sem bloquear o menu. */}
         {children}
