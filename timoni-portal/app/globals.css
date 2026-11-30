@@ -2,19 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Escala tipográfica única do portal (Roboto). Nada abaixo de 14px.
-   Desktop: legenda 14 · texto 16 · subtítulo 18 · seção 22 · título 28 · número grande 34
-   Celular: legenda 14 · texto 16 · subtítulo 17 · seção 20 · título 24 · número grande 24
+/* Escala tipográfica única do portal (Roboto). Nada abaixo de 15px.
+   Desktop: legenda 15 · texto 17 · subtítulo 19 · seção 23 · título 30 · número grande 36
+   Celular: legenda 15 · texto 17 · subtítulo 18 · seção 21 · título 25 · número grande 26
    Todo tamanho de fonte do portal usa estes tokens (classes text-xs…text-3xl incluídas).
    Exceção: o módulo Motorista (.ct-motorista-page) mantém os tamanhos já aprovados. */
 :root {
-  --ct-font-body: 16px;
-  --ct-font-page-title: 28px;
-  --ct-font-section-title: 22px;
-  --ct-font-subtitle: 18px;
-  --ct-font-caption: 14px;
-  --ct-font-label: 14px;
-  --ct-font-number: 34px;
+  --ct-font-body: 17px;
+  --ct-font-page-title: 30px;
+  --ct-font-section-title: 23px;
+  --ct-font-subtitle: 19px;
+  --ct-font-caption: 15px;
+  --ct-font-label: 15px;
+  --ct-font-number: 36px;
   --ct-font-weight-regular: 400;
   --ct-font-weight-medium: 500;
   --ct-font-weight-strong: 600;
@@ -22,10 +22,10 @@
 
 @media (max-width: 767px) {
   :root {
-    --ct-font-subtitle: 17px;
-    --ct-font-section-title: 20px;
-    --ct-font-page-title: 24px;
-    --ct-font-number: 24px;
+    --ct-font-subtitle: 18px;
+    --ct-font-section-title: 21px;
+    --ct-font-page-title: 25px;
+    --ct-font-number: 26px;
   }
 }
 
