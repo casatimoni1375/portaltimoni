@@ -60,8 +60,8 @@ export default function ComprasClient() {
 
   const [sheetUrl, setSheetUrl] = useState("");
   const [sheetTab, setSheetTab] = useState("");
-  const [columnCode, setColumnCode] = useState("");
-  const [columnDescription, setColumnDescription] = useState("");
+  const [columnCode, setColumnCode] = useState("B");
+  const [columnDescription, setColumnDescription] = useState("C");
   const [columnQuantity, setColumnQuantity] = useState("");
   const [startRow, setStartRow] = useState("");
   const [items, setItems] = useState<PurchaseItem[]>([]);
@@ -178,7 +178,7 @@ export default function ComprasClient() {
       if (!response.ok) throw new Error(payload?.error || "Não foi possível filtrar a planilha.");
 
       setItems(payload.items || []);
-      setSheetInfo(`${payload.sheetTitle || "Aba"} · ${payload.totalItems || 0} itens`);
+      setSheetInfo(`${payload.sheetTitle || "Aba"} · quantidade da coluna ${payload.quantityHeader || ""} (${payload.quantityColumn || ""}) · ${payload.totalItems || 0} itens`);
       setSuccess("Itens filtrados.");
     } catch (caught) {
       setItems([]);
@@ -393,7 +393,7 @@ export default function ComprasClient() {
             <input
               value={sheetTab}
               onChange={(event) => setSheetTab(event.target.value)}
-              placeholder="Preencha"
+              placeholder="Em branco = primeira aba"
               className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             />
           </label>
@@ -419,6 +419,7 @@ export default function ComprasClient() {
               <input
                 value={columnQuantity}
                 onChange={(event) => setColumnQuantity(event.target.value)}
+                placeholder="Automático: último mês"
                 className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
               />
             </label>
@@ -430,7 +431,7 @@ export default function ComprasClient() {
                 step="1"
                 value={startRow}
                 onChange={(event) => setStartRow(event.target.value)}
-                placeholder="Ex.: 10"
+                placeholder="Automático"
                 className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
               />
             </label>
