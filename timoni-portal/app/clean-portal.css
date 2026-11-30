@@ -259,12 +259,12 @@ main .ct-compras-module .ct-tone-card{border:1px solid var(--ct-clean-line)!impo
 .ct-trips-v2{display:none;}
 /* Acesso da Ciça (mcrodini@gmail.com): no celular, fontes menores e Hoje em duas colunas lado a lado. */
 @media(max-width:767px){
-.ct-user-compact{--ct-font-body:14px;--ct-font-caption:12px;--ct-font-page-title:22px;--ct-font-section-title:17px;--ct-font-subtitle:15px;}
+body:has(.ct-motorista-page) .ct-user-compact{--ct-font-body:14px;--ct-font-caption:12px;--ct-font-page-title:22px;--ct-font-section-title:17px;--ct-font-subtitle:15px;}
 .ct-user-compact main section.ct-clean-card{padding:12px!important;}
 .ct-user-compact .ct-clean-calendar-row{font-size:var(--ct-font-body);padding:6px 0;gap:8px;}
 :where(body:has(.ct-motorista-page)) .ct-user-compact .ct-clean-calendar-row {font-size:16px;}
 .ct-user-compact .ct-clean-action-row{min-height:0;padding:8px 0;}
-.ct-user-compact main .ct-clean-today-heading h1{font-size:var(--ct-font-section-title)!important;font-weight:500!important;}
+.ct-user-compact main .ct-clean-today-heading h1{font-size:var(--ct-font-page-title)!important;font-weight:500!important;}
 :where(body:has(.ct-motorista-page)) .ct-user-compact main .ct-clean-today-heading h1 {font-size:20px!important;}
 .ct-user-compact .ct-today-layout.ct-today-v2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;}
 .ct-user-compact .ct-today-layout.ct-today-v2>.ct-today-side,.ct-user-compact .ct-today-layout.ct-today-v2>.ct-today-main{display:flex;flex-direction:column;gap:8px;min-width:0;}
@@ -426,17 +426,17 @@ main .ct-clean-card .text-3xl{line-height:1.2!important;}
 
 /* Celular: a classe .ct-user-compact aumentava títulos e corpo; volta ao padrão do Fluxo */
 @media (max-width: 767px) {
-  html body .ct-user-compact {
+  html body:has(.ct-motorista-page) .ct-user-compact {
     --ct-font-body: 12.5px; --ct-font-page-title: 20px; --ct-font-section-title: 15px;
     --ct-font-subtitle: 13px; --ct-font-caption: 11px; --ct-font-label: 10px;
   }
-  html body .ct-user-compact h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; line-height: 1.25 !important; }
+  html body .ct-user-compact h1 { font-size: var(--ct-font-page-title) !important; font-weight: 500 !important; line-height: 1.25 !important; }
   html body:where(:has(.ct-motorista-page)) .ct-user-compact h1 { font-size: 20px !important;}
-  html body .ct-user-compact h2 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body .ct-user-compact h2 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; }
   html body:where(:has(.ct-motorista-page)) .ct-user-compact h2 { font-size: 15px !important;}
-  html body .ct-user-compact p, html body .ct-user-compact a { font-size: var(--ct-font-caption) !important; }
+  html body .ct-user-compact p, html body .ct-user-compact a { font-size: var(--ct-font-body) !important; }
   html body:where(:has(.ct-motorista-page)) .ct-user-compact p,html body:where(:has(.ct-motorista-page)) .ct-user-compact a { font-size: 12.5px !important;}
-  html body .ct-user-compact strong { font-size: var(--ct-font-caption) !important; font-weight: 600 !important; }
+  html body .ct-user-compact strong { font-size: var(--ct-font-body) !important; font-weight: 600 !important; }
   html body:where(:has(.ct-motorista-page)) .ct-user-compact strong { font-size: 12.5px !important;}
 }
 

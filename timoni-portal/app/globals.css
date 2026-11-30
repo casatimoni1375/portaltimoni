@@ -38,6 +38,16 @@ body:has(.ct-motorista-page) {
   --ct-font-caption: 14px;
   --ct-font-label: 14px;
 }
+@media (max-width: 767px) {
+  body:has(.ct-motorista-page) {
+    --ct-font-body: 12.5px;
+    --ct-font-page-title: 20px;
+    --ct-font-section-title: 15px;
+    --ct-font-subtitle: 13px;
+    --ct-font-caption: 11px;
+    --ct-font-label: 10px;
+  }
+}
 :where(body:has(.ct-motorista-page)) .text-xs { font-size: 14px; }
 :where(body:has(.ct-motorista-page)) .text-sm { font-size: 16px; }
 :where(body:has(.ct-motorista-page)) .text-base { font-size: 18px; }
@@ -160,14 +170,6 @@ main table { line-height: 1.35; }
 
 /* Regras mobile consolidadas: preservam o padrão visual aprovado sem sobrescritas duplicadas. */
 @media (max-width: 767px) {
-  :root {
-    --ct-font-body: 12.5px;
-    --ct-font-page-title: 20px;
-    --ct-font-section-title: 15px;
-    --ct-font-subtitle: 13px;
-    --ct-font-caption: 11px;
-    --ct-font-label: 10px;
-  }
 
   html {
     -webkit-text-size-adjust: 100%;
@@ -429,3 +431,9 @@ main :is([class~="text-[9px]"], [class~="text-[10px]"], [class~="text-[11px]"], 
 main :is(input,select,textarea) { font-size: max(16px, 1em); }
 :where(body:has(.ct-motorista-page)) main :is(input,select,textarea){ font-size: max(16px, 1em);
 }
+
+/* Login: mesmo respiro no celular e no computador (regras compactas do celular não se aplicam aqui). */
+html:root:root:root:root:root:root:root body main .ct-login-card { padding: 40px 24px !important; background: #fff !important; }
+html:root:root:root:root:root:root:root body main .ct-login-card h1 { margin: 0 !important; }
+html:root:root:root:root:root:root:root body main .ct-login-card h1 + p { margin-top: 8px !important; }
+html:root:root:root:root:root:root:root body main .ct-login-card :is(button, a)[class*="bg-[#102a83]"] { min-height: 48px !important; height: auto !important; padding: 0 16px !important; margin-top: 32px !important; border-radius: 10px !important; font-size: var(--ct-font-body) !important; }
