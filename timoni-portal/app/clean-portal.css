@@ -768,3 +768,13 @@ html body .ct-compras-module a.ct-compras-count:hover{border-color:#8fb0e3!impor
 body:has(.ct-clean-navigation.ct-menu-oculto){padding-left:0!important;}
 .ct-menu-oculto .ct-clean-sidebar{display:none!important;}
 }
+
+/* 30/11/2026: cabeçalho com símbolo TC (sem o círculo e sem o escrito) + nome "Casa Timoni" (todos os acessos). Vem por último para valer sobre as regras antigas. */
+html body .ct-clean-brand{width:auto!important;min-height:44px!important;gap:10px;text-decoration:none;}
+html body .ct-clean-brand img{width:52px!important;height:40px!important;object-fit:contain;transform:none!important;}
+html body .ct-clean-brand .ct-brand-nome{font-size:20px;font-weight:700;color:#102A83;white-space:nowrap;letter-spacing:-0.2px;}
+@media(max-width:767px){
+  html body .ct-clean-brand{min-height:44px!important;gap:6px;}
+  html body .ct-clean-brand img{width:42px!important;height:32px!important;}
+  html body .ct-clean-brand .ct-brand-nome{font-size:15px;}
+}
