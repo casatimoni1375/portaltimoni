@@ -148,26 +148,26 @@ function AgendaRow({
       )}
       style={{ borderColor: color }}
     >
-      {!compact && <span className="w-[92px] shrink-0 text-[15px] font-medium tabular-nums text-slate-600">{time}</span>}
+      {!compact && <span className="w-[92px] shrink-0 text-sm font-medium tabular-nums text-slate-600">{time}</span>}
       <div className="min-w-0 flex-1">
-        <p className={clsx("truncate text-[17px] font-medium text-[#182443]", !compact && "md:pr-24")}>
+        <p className={clsx("truncate text-lg font-medium text-[#182443]", !compact && "md:pr-24")}>
           {/* 19/11: no celular (cartão compacto) horário completo e compromisso na mesma linha; "Dia todo" quando for o dia inteiro. */}
           {compact && <span className="ct-agenda-time md:hidden">{time} </span>}
           {event.summary}
         </p>
-        <p className="flex min-w-0 items-center gap-2 text-sm max-md:text-[11px] text-slate-500">
+        <p className="flex min-w-0 items-center gap-2 text-sm max-md:text-xs text-slate-500">
           {/* 19/11: no celular sem etiqueta Principal/Timoni (agendas já separadas); desktop mantém o nome da agenda. */}
-          {!compact && <span className="hidden shrink-0 text-[13px] font-semibold leading-none md:inline" style={{ color }}>{event.calendarLabel}</span>}
+          {!compact && <span className="hidden shrink-0 text-xs font-semibold leading-none md:inline" style={{ color }}>{event.calendarLabel}</span>}
           {event.location ? <span className="truncate">{event.location}</span> : null}
         </p>
       </div>
       {/* Celular: coluna da direita só com os botões (19/11). */}
       <div className="ct-agenda-side flex shrink-0 flex-col items-end gap-1 md:contents">
       <div className={clsx("flex shrink-0 gap-2", compact && "flex-col max-md:flex-row")}>
-          <Button className="min-h-11 px-3 text-base max-md:text-[12.5px] lg:min-h-9 lg:text-sm" variant="secondary" onClick={() => onEdit(event)}>
+          <Button className="min-h-11 px-3 text-base max-md:text-xs lg:min-h-9 lg:text-sm" variant="secondary" onClick={() => onEdit(event)}>
             Editar
           </Button>
-          <Button className="min-h-11 px-3 text-base max-md:text-[12.5px] lg:min-h-9 lg:text-sm" variant="danger" disabled={deleting} onClick={() => onDelete(event)}>
+          <Button className="min-h-11 px-3 text-base max-md:text-xs lg:min-h-9 lg:text-sm" variant="danger" disabled={deleting} onClick={() => onDelete(event)}>
             Cancelar
           </Button>
         </div>
@@ -201,20 +201,20 @@ function DesktopEventRow({
   return (
     // 19/11: sem etiqueta Timoni/Ciça (agendas já separadas); hora na mesma linha do compromisso.
     <div className={clsx("grid grid-cols-[110px_minmax(0,1fr)_auto] items-start gap-3 border-t border-[#edf0f6] px-4 py-2.5 first:border-t-0", concluido && "opacity-40")}>
-      <span className="mt-[26px] text-[14px] leading-6 tabular-nums text-slate-600">{time}</span>
+      <span className="mt-[26px] text-xs leading-6 tabular-nums text-slate-600">{time}</span>
       <div className="min-w-0">
         {/* 18/11: etiqueta da agenda (Timoni / Ciça) acima do compromisso; hora alinhada com o compromisso. */}
-        <span className="inline-block h-5 rounded-full border px-2 text-[12px] font-medium leading-[18px]" style={{ color, borderColor: color }}>{event.calendarKey === "principal" ? "Ciça" : "Timoni"}</span>
-        <p className="mt-1.5 truncate text-[16px] leading-6 text-[#182443]">
+        <span className="inline-block h-5 rounded-full border px-2 text-xs font-medium leading-[18px]" style={{ color, borderColor: color }}>{event.calendarKey === "principal" ? "Ciça" : "Timoni"}</span>
+        <p className="mt-1.5 truncate text-sm leading-6 text-[#182443]">
           {event.summary}
         </p>
-        {event.location ? <p className="truncate text-[14px] text-slate-500">{event.location}</p> : null}
+        {event.location ? <p className="truncate text-xs text-slate-500">{event.location}</p> : null}
       </div>
       <div className="mt-[22px] flex items-center gap-2">
-        <button type="button" onClick={() => onEdit(event)} className="rounded-lg border border-[#c9d8f0] bg-white px-3 py-1 text-[14px] text-[#102a83] hover:bg-[#f5f8fe]">
+        <button type="button" onClick={() => onEdit(event)} className="rounded-lg border border-[#c9d8f0] bg-white px-3 py-1 text-xs text-[#102a83] hover:bg-[#f5f8fe]">
           Editar
         </button>
-        <button type="button" disabled={deleting} onClick={() => onDelete(event)} className="px-2 py-1 text-[14px] text-[#b42318] hover:underline disabled:opacity-50">
+        <button type="button" disabled={deleting} onClick={() => onDelete(event)} className="px-2 py-1 text-xs text-[#b42318] hover:underline disabled:opacity-50">
           Cancelar
         </button>
       </div>
@@ -423,8 +423,8 @@ export function CalendarView({
       <div className="flex flex-wrap items-center gap-x-4 gap-y-3">
         {abas}
         {/* 19/11: título numa linha abaixo de Loja | Minha agenda; o período fica na linha de Dia | Semana | Mês. */}
-        <h1 className="ct-agenda-titulo basis-full text-xl max-md:text-[15px] font-semibold text-[#102a83]">{title}</h1>
-        <p className="ct-agenda-periodo capitalize text-base max-md:text-[12.5px] text-slate-500">{periodLabel}</p>
+        <h1 className="ct-agenda-titulo basis-full text-xl max-md:text-sm font-semibold text-[#102a83]">{title}</h1>
+        <p className="ct-agenda-periodo capitalize text-base max-md:text-xs text-slate-500">{periodLabel}</p>
         <div className="ml-auto flex flex-wrap items-center gap-2">
           <div className="inline-flex overflow-hidden rounded-xl border border-[#d7deeb]" role="group" aria-label="Visão da agenda">
             {(Object.keys(VIEW_LABELS) as ViewMode[]).map((mode) => (
@@ -434,7 +434,7 @@ export function CalendarView({
                 aria-pressed={view === mode}
                 onClick={() => changeView(mode)}
                 className={clsx(
-                  "min-h-11 px-4 text-base max-md:text-[12.5px] font-medium",
+                  "min-h-11 px-4 text-base max-md:text-xs font-medium",
                   view === mode ? "bg-[#102a83] text-white" : "bg-white text-[#102a83] hover:bg-[#f0f3fb]"
                 )}
               >
@@ -443,7 +443,7 @@ export function CalendarView({
             ))}
           </div>
           <Button
-            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap text-base max-md:text-[12.5px]"
+            className="inline-flex shrink-0 items-center justify-center whitespace-nowrap text-base max-md:text-xs"
             onClick={() => {
               setEditingEvent(null);
               setFormOpen(true);
@@ -470,14 +470,14 @@ export function CalendarView({
           }}
           placeholder="Pesquisar compromissos (±1 ano)"
           aria-label="Pesquisar compromissos"
-          className="h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white pl-10 pr-24 text-base max-md:text-[12.5px] text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+          className="h-12 w-full min-w-0 rounded-xl border border-slate-300 bg-white pl-10 pr-24 text-base max-md:text-xs text-slate-900 outline-none placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
         />
-        {searchLoading && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm max-md:text-[11px] text-slate-400">Buscando…</span>}
+        {searchLoading && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-sm max-md:text-xs text-slate-400">Buscando…</span>}
         {!searchLoading && searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-sm max-md:text-[11px] font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-800"
+            className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md px-2 py-1 text-sm max-md:text-xs font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-800"
           >
             Limpar
           </button>
@@ -486,31 +486,31 @@ export function CalendarView({
 
       {!isSearching && (
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          <Button className="text-base max-md:text-[12.5px]" variant="secondary" onClick={() => setPeriodOffset((offset) => offset - 1)}>
+          <Button className="text-base max-md:text-xs" variant="secondary" onClick={() => setPeriodOffset((offset) => offset - 1)}>
             {previousLabel}
           </Button>
-          <Button className="text-base max-md:text-[12.5px]" variant="secondary" onClick={() => { setView("dia"); setPeriodOffset(0); }}>
+          <Button className="text-base max-md:text-xs" variant="secondary" onClick={() => { setView("dia"); setPeriodOffset(0); }}>
             Hoje
           </Button>
-          <Button className="text-base max-md:text-[12.5px]" variant="secondary" onClick={() => setPeriodOffset((offset) => offset + 1)}>
+          <Button className="text-base max-md:text-xs" variant="secondary" onClick={() => setPeriodOffset((offset) => offset + 1)}>
             {nextLabel}
           </Button>
         </div>
       )}
 
-      {error && <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-base max-md:text-[12.5px] text-red-700">{error}</p>}
+      {error && <p className="mt-4 rounded-lg bg-red-50 px-3 py-2 text-base max-md:text-xs text-red-700">{error}</p>}
 
       {isSearching && (
         <section className="mt-6" aria-live="polite">
-          <h2 className="text-base max-md:text-[12.5px] font-semibold text-slate-700">
+          <h2 className="text-base max-md:text-xs font-semibold text-slate-700">
             {searchLoading
               ? "Pesquisando compromissos…"
               : `${searchResults.length} ${searchResults.length === 1 ? "compromisso encontrado" : "compromissos encontrados"}`}
           </h2>
-          {!searchLoading && searchGroups.length === 0 && <p className="mt-3 text-base max-md:text-[12.5px] text-slate-500">Nenhum compromisso encontrado.</p>}
+          {!searchLoading && searchGroups.length === 0 && <p className="mt-3 text-base max-md:text-xs text-slate-500">Nenhum compromisso encontrado.</p>}
           {searchGroups.map(([dayKey, dayEvents]) => (
             <div key={dayKey} className="mt-5">
-              <h3 className="text-sm max-md:text-[11px] font-semibold uppercase tracking-wide text-[#102a83]">
+              <h3 className="text-sm max-md:text-xs font-semibold uppercase tracking-wide text-[#102a83]">
                 {format(dateFromKey(dayKey), "EEEE, dd/MM/yyyy", { locale: ptBR })}
               </h3>
               <div className="mt-2 divide-y divide-[#edf0f6] overflow-hidden rounded-xl border border-[#e1e6f0]">{renderRows(dayEvents)}</div>
@@ -523,7 +523,7 @@ export function CalendarView({
         <section className="mt-5">
           <div className="divide-y divide-[#edf0f6] overflow-hidden rounded-xl border border-[#e1e6f0]">
             {(eventsByDate.get(anchorKey) ?? []).length === 0 && (
-              <p className="bg-white px-4 py-6 text-base max-md:text-[12.5px] text-slate-500">Nenhum compromisso neste dia.</p>
+              <p className="bg-white px-4 py-6 text-base max-md:text-xs text-slate-500">Nenhum compromisso neste dia.</p>
             )}
             {renderRows(eventsByDate.get(anchorKey) ?? [])}
           </div>
@@ -540,9 +540,9 @@ export function CalendarView({
             return (
               <div key={dayKey} className="overflow-hidden rounded-xl border border-[#c9d8f0] bg-white">
                 <div className="flex items-baseline gap-2 border-b border-[#c9d8f0] bg-[#eef5ff] px-4 py-2">
-                  <span className="text-[14px] text-slate-600">{weekDayLabel(dayKey)}</span>
-                  <span className="text-[20px] font-semibold text-[#102a83]">{format(dateFromKey(dayKey), "d")}</span>
-                  {isToday && <span className="ml-auto self-center rounded-md bg-[#102a83] px-2 py-0.5 text-[13px] font-semibold text-white">Hoje</span>}
+                  <span className="text-xs text-slate-600">{weekDayLabel(dayKey)}</span>
+                  <span className="text-xl font-semibold text-[#102a83]">{format(dateFromKey(dayKey), "d")}</span>
+                  {isToday && <span className="ml-auto self-center rounded-md bg-[#102a83] px-2 py-0.5 text-xs font-semibold text-white">Hoje</span>}
                 </div>
                 {(eventsByDate.get(dayKey) ?? []).map((event) => (
                   <DesktopEventRow
@@ -558,7 +558,7 @@ export function CalendarView({
             );
           })}
           {weekKeys.every((dayKey) => (eventsByDate.get(dayKey) ?? []).length === 0) && (
-            <p className="rounded-xl border border-[#c9d8f0] bg-white px-4 py-3 text-[14px] text-slate-500">Nenhum compromisso nestes 7 dias.</p>
+            <p className="rounded-xl border border-[#c9d8f0] bg-white px-4 py-3 text-xs text-slate-500">Nenhum compromisso nestes 7 dias.</p>
           )}
         </div>
         <section className="mt-5 overflow-hidden rounded-xl border border-[#e1e6f0] bg-white md:hidden">
@@ -574,13 +574,13 @@ export function CalendarView({
                 )}
               >
                 <div className="flex items-baseline gap-2 px-3 py-3">
-                  <p className="text-sm max-md:text-[11px] font-semibold uppercase text-slate-500">{weekDayLabel(dayKey)}</p>
-                  <p className={clsx("text-2xl max-md:text-[20px] font-semibold", isToday ? "text-[#102a83]" : "text-[#182443]")}>{format(dateFromKey(dayKey), "d")}</p>
-                  {isToday && <p className="ml-auto text-xs max-md:text-[10px] font-semibold text-[#102a83]">Hoje</p>}
+                  <p className="text-sm max-md:text-xs font-semibold uppercase text-slate-500">{weekDayLabel(dayKey)}</p>
+                  <p className={clsx("text-2xl max-md:text-xl font-semibold", isToday ? "text-[#102a83]" : "text-[#182443]")}>{format(dateFromKey(dayKey), "d")}</p>
+                  {isToday && <p className="ml-auto text-xs max-md:text-xs font-semibold text-[#102a83]">Hoje</p>}
                 </div>
                 <div className="min-w-0 divide-y divide-[#edf0f6]">
                   {dayEvents.length === 0 ? (
-                    <p className="px-3 py-3 text-base max-md:text-[12.5px] text-slate-400">Sem compromissos</p>
+                    <p className="px-3 py-3 text-base max-md:text-xs text-slate-400">Sem compromissos</p>
                   ) : (
                     <>
                       <div className="divide-y divide-[#edf0f6] lg:hidden">{renderRows(dayEvents, true)}</div>
@@ -599,7 +599,7 @@ export function CalendarView({
         <section className="mt-5">
           <div className="grid grid-cols-7 gap-px overflow-hidden rounded-xl border border-[#e1e6f0] bg-[#e1e6f0]">
             {WEEK_DAY_LABELS.map((label) => (
-              <div key={label} className="bg-[#eef1fa] py-2 text-center text-sm max-md:text-[11px] font-semibold text-slate-600">
+              <div key={label} className="bg-[#eef1fa] py-2 text-center text-sm max-md:text-xs font-semibold text-slate-600">
                 {label}
               </div>
             ))}
@@ -614,7 +614,7 @@ export function CalendarView({
                   onClick={() => setSelectedDateKey(key)}
                   aria-pressed={selected}
                   className={clsx(
-                    "flex min-h-[64px] flex-col items-center bg-white py-2 text-base max-md:text-[12.5px]",
+                    "flex min-h-[64px] flex-col items-center bg-white py-2 text-base max-md:text-xs",
                     !inMonth && "text-slate-300",
                     selected && "ring-2 ring-inset ring-[#102a83]",
                     isToday && "font-semibold text-[#102a83]"
@@ -627,12 +627,12 @@ export function CalendarView({
             })}
           </div>
           <div className="mt-4">
-            <h2 className="text-base max-md:text-[12.5px] font-semibold capitalize text-slate-700">
+            <h2 className="text-base max-md:text-xs font-semibold capitalize text-slate-700">
               {selectedDateKey ? format(dateFromKey(selectedDateKey), "EEEE, dd 'de' MMMM", { locale: ptBR }) : ""}
             </h2>
             <div className="mt-2 divide-y divide-[#edf0f6] overflow-hidden rounded-xl border border-[#e1e6f0]">
               {selectedDateKey && (eventsByDate.get(selectedDateKey) ?? []).length === 0 && (
-                <p className="bg-white px-4 py-6 text-base max-md:text-[12.5px] text-slate-500">Nenhum compromisso neste dia.</p>
+                <p className="bg-white px-4 py-6 text-base max-md:text-xs text-slate-500">Nenhum compromisso neste dia.</p>
               )}
               {selectedDateKey && renderRows(eventsByDate.get(selectedDateKey) ?? [])}
             </div>
@@ -653,7 +653,7 @@ export function CalendarView({
       )}
 
       {deletingId && (
-        <p className="fixed bottom-4 right-4 rounded-lg bg-slate-900 px-3 py-2 text-sm max-md:text-[11px] text-white">Cancelando evento…</p>
+        <p className="fixed bottom-4 right-4 rounded-lg bg-slate-900 px-3 py-2 text-sm max-md:text-xs text-white">Cancelando evento…</p>
       )}
     </div>
   );

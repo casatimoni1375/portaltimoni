@@ -15,23 +15,29 @@ body:has(.ct-clean-navigation){background:var(--ct-clean-background);color:var(-
 .ct-clean-nav-link{display:flex;align-items:center;gap:10px;min-height:44px;padding:8px 12px;border-radius:8px;font-size:16px;color:var(--ct-clean-blue);white-space:nowrap;}
 .ct-clean-nav-link:hover{background:#f0f3fb;}.ct-clean-nav-link[aria-current=page]{background:var(--ct-clean-blue);color:white;font-weight:600;}.ct-clean-nav-link>small{margin-left:auto;background:#eef1fa;color:var(--ct-clean-blue);padding:1px 5px;border-radius:12px;font-size:var(--ct-font-caption);line-height:1.5;}
 .ct-clean-navigation :is(button,a,select):focus-visible,.ct-clean-today :is(button,a):focus-visible{outline:3px solid #ffd438;outline-offset:3px;}
-.ct-clean-today{max-width:1180px;margin:0 auto;padding:4px 0 20px;}.ct-clean-today-heading{margin-bottom:22px;}.ct-clean-today-heading>p{font-size:16px!important;color:var(--ct-clean-muted);margin:0 0 6px;text-transform:capitalize;}
-main .ct-clean-today-heading h1{color:var(--ct-clean-blue);font-size:var(--ct-font-page-title)!important;line-height:1.3!important;font-weight:500!important;letter-spacing:-.4px;margin:0;}.ct-clean-today-heading h1 span{font-weight:400;}
-.ct-clean-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px;}.ct-clean-metric{display:flex;flex-direction:column;gap:7px;border:1px solid var(--ct-clean-line);border-radius:12px;background:white;padding:18px 20px;min-height:100px;}.ct-clean-metric strong{font-size:36px;font-weight:600!important;line-height:1;}.ct-clean-metric>span{font-size:16px;}
+.ct-clean-today{max-width:1180px;margin:0 auto;padding:4px 0 20px;}.ct-clean-today-heading{margin-bottom:22px;}.ct-clean-today-heading>p{font-size:var(--ct-font-body)!important;color:var(--ct-clean-muted);margin:0 0 6px;text-transform:capitalize;}:where(body:has(.ct-motorista-page)) .ct-clean-today-heading>p {font-size:16px!important;}
+main .ct-clean-today-heading h1{color:var(--ct-clean-blue);font-size:var(--ct-font-page-title)!important;line-height:1.3!important;font-weight:500!important;letter-spacing:-.4px;margin:0;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-today-heading h1 {font-size:28px!important;}.ct-clean-today-heading h1 span{font-weight:400;}
+.ct-clean-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:22px;}.ct-clean-metric{display:flex;flex-direction:column;gap:7px;border:1px solid var(--ct-clean-line);border-radius:12px;background:white;padding:18px 20px;min-height:100px;}.ct-clean-metric strong{font-size:var(--ct-font-number);font-weight:600!important;line-height:1;}:where(body:has(.ct-motorista-page)) .ct-clean-metric strong {font-size:36px;}.ct-clean-metric>span{font-size:var(--ct-font-body);}:where(body:has(.ct-motorista-page)) .ct-clean-metric>span {font-size:16px;}
 .ct-clean-metric.ct-clean-late{border-color:#f4b9bc;color:#b12532;}.ct-clean-metric.ct-clean-urgent{border-color:#f0d19a;color:#996000;}.ct-clean-metric.ct-clean-normal{color:var(--ct-clean-blue);}
 .ct-clean-today-columns{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(270px,1fr);gap:20px;align-items:start;}.ct-clean-today-columns>div,.ct-clean-today-columns>aside{display:grid;gap:18px;min-width:0;}
 main section.ct-clean-card{padding:20px 22px!important;border:1px solid var(--ct-clean-line);border-radius:12px!important;background:#fff;box-shadow:none;min-width:0;}.ct-clean-card-heading{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:6px;}
-main .ct-clean-card-heading h2{color:var(--ct-clean-ink);font-size:var(--ct-font-section-title)!important;line-height:1.4!important;font-weight:600!important;margin:0;}.ct-clean-card-heading>a{color:var(--ct-clean-blue);font-size:var(--ct-font-caption)!important;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center;text-align:right;}
-.ct-clean-action-row{display:flex;align-items:center;gap:12px;min-height:76px;border-top:1px solid #edf0f6;padding:10px 0;}.ct-clean-action-row>div:first-child,.ct-clean-action-row>strong:first-child{flex:1;min-width:0;}.ct-clean-action-row strong{display:block;font-size:var(--ct-font-body);line-height:1.4;color:var(--ct-clean-blue);overflow-wrap:anywhere;}.ct-clean-action-row small{display:block;color:var(--ct-clean-muted);font-size:var(--ct-font-caption);margin-top:3px;}
-.ct-clean-badge{display:inline-flex;align-items:center;flex-shrink:0;font-size:var(--ct-font-label);padding:3px 7px;border-radius:5px;}.ct-clean-badge.ct-clean-late{background:#fff0f0;color:#b12532;}.ct-clean-badge.ct-clean-urgent{background:#fff4e1;color:#996000;}
-.ct-clean-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #d7deeb;border-radius:7px;color:var(--ct-clean-blue);font-size:16px;padding:8px 12px;white-space:nowrap;}.ct-clean-action:hover{border-color:var(--ct-clean-blue);background:#f5f7fd;}
-.ct-clean-calendar-row{display:flex;align-items:start;gap:12px;padding:9px 0;font-size:16px;color:var(--ct-clean-ink);}.ct-clean-calendar-row>b{flex-shrink:0;color:var(--ct-clean-blue);font-size:var(--ct-font-caption);min-width:34px;}.ct-clean-calendar-row>span{overflow-wrap:anywhere;}.ct-clean-people-group+div{border-top:1px solid #edf0f6;margin-top:8px;padding-top:8px;}main .ct-clean-people-group h3{color:var(--ct-clean-muted);font-size:var(--ct-font-caption)!important;font-weight:500!important;margin:14px 0 3px;}
-.ct-clean-source{display:block;color:#7b8498;font-size:var(--ct-font-caption);margin-top:10px;}.ct-clean-muted,.ct-clean-empty{font-size:16px!important;color:var(--ct-clean-muted);padding:10px 0;}.ct-clean-source-notice{display:flex;align-items:center;gap:12px;justify-content:space-between;border:1px solid #e6d7a5;background:#fffbea;border-radius:9px;padding:10px 14px;font-size:var(--ct-font-caption);margin-bottom:18px;}.ct-clean-source-notice button{min-height:44px;text-decoration:underline;white-space:nowrap;}
+main .ct-clean-card-heading h2{color:var(--ct-clean-ink);font-size:var(--ct-font-section-title)!important;line-height:1.4!important;font-weight:600!important;margin:0;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card-heading h2 {font-size:22px!important;}.ct-clean-card-heading>a{color:var(--ct-clean-blue);font-size:var(--ct-font-caption)!important;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:flex;align-items:center;text-align:right;}:where(body:has(.ct-motorista-page)) .ct-clean-card-heading>a {font-size:14px!important;}
+.ct-clean-action-row{display:flex;align-items:center;gap:12px;min-height:76px;border-top:1px solid #edf0f6;padding:10px 0;}.ct-clean-action-row>div:first-child,.ct-clean-action-row>strong:first-child{flex:1;min-width:0;}.ct-clean-action-row strong{display:block;font-size:var(--ct-font-body);line-height:1.4;color:var(--ct-clean-blue);overflow-wrap:anywhere;}:where(body:has(.ct-motorista-page)) .ct-clean-action-row strong {font-size:16px;}.ct-clean-action-row small{display:block;color:var(--ct-clean-muted);font-size:var(--ct-font-caption);margin-top:3px;}:where(body:has(.ct-motorista-page)) .ct-clean-action-row small {font-size:14px;}
+.ct-clean-badge{display:inline-flex;align-items:center;flex-shrink:0;font-size:var(--ct-font-label);padding:3px 7px;border-radius:5px;}
+:where(body:has(.ct-motorista-page)) .ct-clean-badge {font-size:14px;}.ct-clean-badge.ct-clean-late{background:#fff0f0;color:#b12532;}.ct-clean-badge.ct-clean-urgent{background:#fff4e1;color:#996000;}
+.ct-clean-action{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border:1px solid #d7deeb;border-radius:7px;color:var(--ct-clean-blue);font-size:var(--ct-font-body);padding:8px 12px;white-space:nowrap;}
+:where(body:has(.ct-motorista-page)) .ct-clean-action {font-size:16px;}.ct-clean-action:hover{border-color:var(--ct-clean-blue);background:#f5f7fd;}
+.ct-clean-calendar-row{display:flex;align-items:start;gap:12px;padding:9px 0;font-size:var(--ct-font-body);color:var(--ct-clean-ink);}
+:where(body:has(.ct-motorista-page)) .ct-clean-calendar-row {font-size:16px;}.ct-clean-calendar-row>b{flex-shrink:0;color:var(--ct-clean-blue);font-size:var(--ct-font-caption);min-width:34px;}:where(body:has(.ct-motorista-page)) .ct-clean-calendar-row>b {font-size:14px;}.ct-clean-calendar-row>span{overflow-wrap:anywhere;}.ct-clean-people-group+div{border-top:1px solid #edf0f6;margin-top:8px;padding-top:8px;}main .ct-clean-people-group h3{color:var(--ct-clean-muted);font-size:var(--ct-font-caption)!important;font-weight:500!important;margin:14px 0 3px;}:where(body:has(.ct-motorista-page)) main .ct-clean-people-group h3 {font-size:14px!important;}
+.ct-clean-source{display:block;color:#7b8498;font-size:var(--ct-font-caption);margin-top:10px;}
+:where(body:has(.ct-motorista-page)) .ct-clean-source {font-size:14px;}.ct-clean-muted,.ct-clean-empty{font-size:var(--ct-font-body)!important;color:var(--ct-clean-muted);padding:10px 0;}:where(body:has(.ct-motorista-page)) .ct-clean-muted,:where(body:has(.ct-motorista-page)) .ct-clean-empty {font-size:16px!important;}.ct-clean-source-notice{display:flex;align-items:center;gap:12px;justify-content:space-between;border:1px solid #e6d7a5;background:#fffbea;border-radius:9px;padding:10px 14px;font-size:var(--ct-font-caption);margin-bottom:18px;}:where(body:has(.ct-motorista-page)) .ct-clean-source-notice {font-size:14px;}.ct-clean-source-notice button{min-height:44px;text-decoration:underline;white-space:nowrap;}
 .ct-clean-search-backdrop{position:fixed;inset:0;z-index:120;background:#18244366;padding:12vh 16px 20px;}.ct-clean-search-dialog{max-width:640px;margin:auto;background:white;border-radius:14px;box-shadow:0 15px 50px #14204433;overflow:hidden;}.ct-clean-search-line{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--ct-clean-line);}.ct-clean-search-line input{min-width:0;min-height:44px;width:100%;border:0;outline:none;color:var(--ct-clean-ink);}.ct-clean-search-line>button{min-width:44px;min-height:44px;color:var(--ct-clean-muted);font-size:var(--ct-font-caption);}.ct-clean-search-results{max-height:55vh;overflow:auto;padding:8px;}.ct-clean-search-results>a{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ct-clean-blue);padding:8px 12px;border-radius:8px;}.ct-clean-search-results>a:hover{background:#f2f4fb;}.ct-clean-search-results small{font-size:var(--ct-font-caption);color:var(--ct-clean-muted);min-width:64px;}.ct-clean-search-results p{padding:12px;font-size:16px;color:var(--ct-clean-muted);}
-.ct-clean-module-tabs{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--ct-clean-line);padding:0 0 12px;margin-bottom:20px;}.ct-clean-module-tabs>a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;color:var(--ct-clean-blue);white-space:nowrap;font-size:16px;}.ct-clean-module-tabs>a[aria-current=page]{background:var(--ct-clean-blue);color:white;}
+.ct-clean-module-tabs{display:flex;gap:8px;overflow-x:auto;border-bottom:1px solid var(--ct-clean-line);padding:0 0 12px;margin-bottom:20px;}.ct-clean-module-tabs>a{display:flex;align-items:center;min-height:44px;padding:8px 14px;border-radius:8px;color:var(--ct-clean-blue);white-space:nowrap;font-size:var(--ct-font-body);}:where(body:has(.ct-motorista-page)) .ct-clean-module-tabs>a {font-size:16px;}.ct-clean-module-tabs>a[aria-current=page]{background:var(--ct-clean-blue);color:white;}
 @media(min-width:768px){body:has(.ct-clean-navigation){padding-left:176px;}.ct-clean-sidebar{display:block;position:fixed;inset:64px auto 0 0;width:176px;background:#fff;border-right:1px solid var(--ct-clean-line);z-index:90;padding:12px 8px;overflow-y:auto;}.ct-clean-sidebar nav{display:grid;gap:4px;}}
 @media(max-width:1000px){.ct-clean-top{gap:10px;padding-inline:16px;}.ct-clean-brand{width:144px;}.ct-clean-today-columns{grid-template-columns:minmax(0,1fr) minmax(240px,.8fr);gap:14px;}.ct-clean-action-row{flex-wrap:wrap;}.ct-clean-action-row>div:first-child{flex-basis:55%;}}
-@media(max-width:767px){body:has(.ct-clean-navigation){padding:0 0 76px;}.ct-clean-top{height:60px;padding-inline:12px;gap:8px;}.ct-clean-brand{width:120px;margin-right:auto;}.ct-clean-brand img{width:118px;height:24px;}.ct-clean-search-trigger{width:40px;min-height:44px;max-width:40px;flex:none;border:0;background:transparent;padding:10px;}.ct-clean-search-trigger span,.ct-clean-search-trigger kbd{display:none;}.ct-clean-top-actions{gap:0;}.ct-clean-unit select{max-width:90px;font-size:var(--ct-font-caption);padding:6px 3px;min-height:44px;border:0;}.ct-clean-top-actions button,.ct-clean-top-actions a{min-width:36px;}.ct-clean-profile>button{width:36px;height:36px;}.ct-clean-spacer{height:60px;}.ct-clean-bottom{position:fixed;inset:auto 0 0;z-index:95;display:flex;justify-content:space-around;gap:0;background:white;border-top:1px solid var(--ct-clean-line);padding:6px 2px max(6px,env(safe-area-inset-bottom));}.ct-clean-bottom .ct-clean-nav-link{position:relative;min-width:0;min-height:54px;flex:1;flex-direction:column;justify-content:center;gap:4px;padding:6px 2px;font-size:var(--ct-font-caption);}.ct-clean-bottom .ct-clean-nav-link[aria-current=page]{background:#eef1fa;color:var(--ct-clean-blue);}.ct-clean-bottom .ct-clean-nav-link>small{position:absolute;right:4px;top:0;}.ct-clean-today-columns{grid-template-columns:1fr;gap:16px;}.ct-clean-today-heading{margin-bottom:18px;}main .ct-clean-today-heading h1{font-size:var(--ct-font-page-title)!important;}main .ct-clean-today-heading h1>span{display:block;font-size:12px;line-height:1.5;margin-top:4px;}.ct-clean-metrics{gap:8px;margin-bottom:18px;}.ct-clean-metric{padding:14px 10px;min-height:100px;border-radius:10px;}.ct-clean-metric strong{font-size:22px;}.ct-clean-metric>span{font-size:var(--ct-font-caption);line-height:1.5;}main section.ct-clean-card{padding:16px!important;}.ct-clean-action-row{gap:8px;}.ct-clean-action-row>div:first-child{flex-basis:60%;}.ct-clean-action{min-height:44px;font-size:var(--ct-font-caption);}.ct-clean-source-notice{align-items:start;}.ct-clean-source-notice span{font-size:var(--ct-font-caption);}.ct-clean-card-heading{align-items:start;}main .ct-clean-card-heading h2{font-size:var(--ct-font-section-title)!important;}.ct-clean-card-heading>a{font-size:var(--ct-font-caption)!important;}}
+@media(max-width:767px){body:has(.ct-clean-navigation){padding:0 0 76px;}.ct-clean-top{height:60px;padding-inline:12px;gap:8px;}.ct-clean-brand{width:120px;margin-right:auto;}.ct-clean-brand img{width:118px;height:24px;}.ct-clean-search-trigger{width:40px;min-height:44px;max-width:40px;flex:none;border:0;background:transparent;padding:10px;}.ct-clean-search-trigger span,.ct-clean-search-trigger kbd{display:none;}.ct-clean-top-actions{gap:0;}.ct-clean-unit select{max-width:90px;font-size:var(--ct-font-caption);padding:6px 3px;min-height:44px;border:0;}.ct-clean-top-actions button,.ct-clean-top-actions a{min-width:36px;}.ct-clean-profile>button{width:36px;height:36px;}.ct-clean-spacer{height:60px;}.ct-clean-bottom{position:fixed;inset:auto 0 0;z-index:95;display:flex;justify-content:space-around;gap:0;background:white;border-top:1px solid var(--ct-clean-line);padding:6px 2px max(6px,env(safe-area-inset-bottom));}.ct-clean-bottom .ct-clean-nav-link{position:relative;min-width:0;min-height:54px;flex:1;flex-direction:column;justify-content:center;gap:4px;padding:6px 2px;font-size:var(--ct-font-caption);}.ct-clean-bottom .ct-clean-nav-link[aria-current=page]{background:#eef1fa;color:var(--ct-clean-blue);}.ct-clean-bottom .ct-clean-nav-link>small{position:absolute;right:4px;top:0;}.ct-clean-today-columns{grid-template-columns:1fr;gap:16px;}.ct-clean-today-heading{margin-bottom:18px;}main .ct-clean-today-heading h1{font-size:var(--ct-font-page-title)!important;}:where(body:has(.ct-motorista-page)) main .ct-clean-today-heading h1 {font-size:28px!important;}main .ct-clean-today-heading h1>span{display:block;font-size:var(--ct-font-caption);line-height:1.5;margin-top:4px;}:where(body:has(.ct-motorista-page)) main .ct-clean-today-heading h1>span {font-size:12px;}.ct-clean-metrics{gap:8px;margin-bottom:18px;}.ct-clean-metric{padding:14px 10px;min-height:100px;border-radius:10px;}.ct-clean-metric strong{font-size:var(--ct-font-section-title);}:where(body:has(.ct-motorista-page)) .ct-clean-metric strong {font-size:22px;}.ct-clean-metric>span{font-size:var(--ct-font-caption);line-height:1.5;}:where(body:has(.ct-motorista-page)) .ct-clean-metric>span {font-size:14px;}main section.ct-clean-card{padding:16px!important;}.ct-clean-action-row{gap:8px;}.ct-clean-action-row>div:first-child{flex-basis:60%;}.ct-clean-action{min-height:44px;font-size:var(--ct-font-caption);}:where(body:has(.ct-motorista-page)) .ct-clean-action {font-size:14px;}.ct-clean-source-notice{align-items:start;}.ct-clean-source-notice span{font-size:var(--ct-font-caption);}:where(body:has(.ct-motorista-page)) .ct-clean-source-notice span {font-size:14px;}.ct-clean-card-heading{align-items:start;}main .ct-clean-card-heading h2{font-size:var(--ct-font-section-title)!important;}:where(body:has(.ct-motorista-page)) main .ct-clean-card-heading h2 {font-size:22px!important;}.ct-clean-card-heading>a{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-clean-card-heading>a {font-size:14px!important;}}
 @media(prefers-reduced-motion:reduce){.ct-clean-navigation *, .ct-clean-today *{scroll-behavior:auto!important;transition:none!important;}}
 @media(max-width:767px){.ct-clean-top{gap:5px;padding-inline:10px;}.ct-clean-brand{width:96px;}.ct-clean-brand img{width:94px;height:24px;}.ct-clean-search-trigger{width:34px;max-width:34px;padding:8px;}.ct-clean-unit select{width:86px;max-width:86px;}.ct-clean-top-actions :is(button,a){min-width:32px;width:32px;padding:0;}.ct-clean-top-actions svg{width:25px;height:25px;}.ct-clean-profile>button{width:34px;height:34px;}}
 body:has(.ct-clean-navigation) main [class~="text-[#14038D]"],body:has(.ct-clean-navigation) main [class~="text-[#13038D]"]{color:var(--ct-clean-blue);}
@@ -43,7 +49,8 @@ body:has(.ct-clean-navigation) main [class~="bg-[#14038D]"],body:has(.ct-clean-n
 .ct-clean-nav-link { line-height: 1.4; }
 @media(max-width:767px){
   .ct-clean-metrics { grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr)); }
-  .ct-clean-metric>span { font-size:16px; }
+  .ct-clean-metric>span { font-size:var(--ct-font-body); }
+  :where(body:has(.ct-motorista-page)) .ct-clean-metric>span { font-size:16px;}
   .ct-clean-bottom .ct-clean-nav-link { font-size:14px; }
   .ct-clean-top button { padding:0 !important; }
 }
@@ -56,8 +63,10 @@ body:has(.ct-clean-navigation) main [class~="bg-[#14038D]"],body:has(.ct-clean-n
 /* Compras: sem barra inferior e lista de itens rolando dentro da própria tela,
    com o cabeçalho da tabela fixo, para ver todos os itens sem cobertura. */
 /* Compras: rótulos e textos auxiliares com o mesmo tamanho em toda a página (vence a regra geral de .ct-compras-module). */
-.ct-compras-module .ct-clean-purchases label{font-size:18px!important;line-height:1.5;}
-.ct-compras-module .ct-clean-purchases small:not(.text-xs){font-size:18px!important;line-height:1.5;}
+.ct-compras-module .ct-clean-purchases label{font-size:var(--ct-font-subtitle)!important;line-height:1.5;}
+:where(body:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases label {font-size:18px!important;}
+.ct-compras-module .ct-clean-purchases small:not(.text-xs){line-height:1.5;}
+:where(body:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases small:not(.text-xs) {font-size:18px!important;}
 
 /* 18/11: menu inferior fixo em todas as páginas — a regra que escondia o menu em Compras foi removida. */
 body:has(.ct-clean-navigation.ct-no-bottom-nav){padding-bottom:0!important;}
@@ -65,8 +74,10 @@ body:has(.ct-clean-navigation.ct-no-bottom-nav){padding-bottom:0!important;}
 @media(max-width:767px){.ct-pedidos-lista{max-height:calc(100dvh - 190px);}}
 
 /* Leitura ampliada do formulário de Compras, mantendo títulos e indicadores. */
-.ct-clean-purchases :is(.text-sm,.text-base,label,input,select,textarea,button){font-size:18px!important;line-height:1.5;}
-.ct-clean-purchases .text-xs{font-size:16px!important;line-height:1.5;}
+.ct-clean-purchases :is(.text-sm,.text-base,label,input,select,textarea,button){line-height:1.5;}
+:where(body:has(.ct-motorista-page)) .ct-clean-purchases :is(.text-sm,.text-base,label,input,select,textarea,button) {font-size:18px!important;}
+.ct-clean-purchases .text-xs{line-height:1.5;}
+:where(body:has(.ct-motorista-page)) .ct-clean-purchases .text-xs {font-size:16px!important;}
 
 /* Seletor de unidade em 3 botões (Rio Claro / Araras / Todas), conforme tela aprovada */
 .ct-clean-unit{display:inline-flex;flex:none;border:1px solid #d7deeb;border-radius:8px;overflow:hidden;background:#fff;}
@@ -87,6 +98,7 @@ body:has(.ct-clean-navigation.ct-no-bottom-nav){padding-bottom:0!important;}
 .ct-clean-today-blocks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start;}
 .ct-clean-today-blocks>.ct-clean-card{min-width:0;}
 main .ct-clean-people-group h2{color:var(--ct-clean-blue);font-size:var(--ct-font-section-title)!important;margin:0 0 6px;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-people-group h2 {font-size:22px!important;}
 .ct-clean-people-group+.ct-clean-people-group{border-top:1px solid #edf0f6;margin-top:10px;padding-top:12px;}
 .ct-clean-today-cta{display:flex;justify-content:center;margin-top:12px;width:100%;}
 @media(max-width:767px){.ct-clean-today-blocks{grid-template-columns:1fr;gap:16px;}}
@@ -100,29 +112,42 @@ main .ct-clean-people-group h2{color:var(--ct-clean-blue);font-size:var(--ct-fon
 .ct-notice-columns.cols-2{grid-template-columns:repeat(2,minmax(0,1fr));}
 .ct-notice-column{min-width:0;border:1px solid #e3e8f2;border-radius:10px;padding:10px 12px;background:#fafbfe;}
 main .ct-notice-column h3{margin:0 0 6px;font-size:var(--ct-font-caption)!important;font-weight:600!important;text-transform:uppercase;letter-spacing:.06em;color:var(--ct-clean-blue);}
+:where(body:has(.ct-motorista-page)) main .ct-notice-column h3 {font-size:14px!important;}
 .ct-notice-column ul,.ct-notice-archive ul{list-style:none;margin:0;padding:0;}
 .ct-notice+.ct-notice{border-top:1px solid #edf0f6;}
-.ct-notice-row{display:flex;align-items:center;gap:8px;width:100%;padding:8px 0;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ct-clean-ink);font-size:15px;}
+.ct-notice-row{display:flex;align-items:center;gap:8px;width:100%;padding:8px 0;border:0;background:transparent;text-align:left;cursor:pointer;color:var(--ct-clean-ink);font-size:var(--ct-font-body);}
+:where(body:has(.ct-motorista-page)) .ct-notice-row {font-size:15px;}
 .ct-notice-date{flex:none;font-size:var(--ct-font-caption);color:var(--ct-clean-muted);min-width:38px;}
+:where(body:has(.ct-motorista-page)) .ct-notice-date {font-size:14px;}
 .ct-notice-title{flex:1;min-width:0;overflow-wrap:anywhere;font-weight:600;}
-.ct-notice-stamp{flex:none;align-self:center;display:inline-flex;align-items:center;font-size:14px;font-weight:500;line-height:1;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+.ct-notice-stamp{flex:none;align-self:center;display:inline-flex;align-items:center;font-size:var(--ct-font-caption);font-weight:500;line-height:1;padding:4px 10px;border-radius:999px;white-space:nowrap;}
+:where(body:has(.ct-motorista-page)) .ct-notice-stamp {font-size:14px;}
 .ct-notice-stamp.is-pending{color:#A32D2D;background:#FCEBEB;}
-.ct-notice-scope{display:block;font-size:14px;font-weight:500;color:var(--ct-clean-muted);margin-bottom:2px;}
-.ct-notice-body{padding:4px 0 12px;display:grid;gap:10px;font-size:15px;}
+.ct-notice-scope{display:block;font-size:var(--ct-font-caption);font-weight:500;color:var(--ct-clean-muted);margin-bottom:2px;}
+:where(body:has(.ct-motorista-page)) .ct-notice-scope {font-size:14px;}
+.ct-notice-body{padding:4px 0 12px;display:grid;gap:10px;font-size:var(--ct-font-body);}
+:where(body:has(.ct-motorista-page)) .ct-notice-body {font-size:15px;}
 .ct-notice-body>p{margin:0;white-space:pre-wrap;line-height:1.5;}
 .ct-notice-image{border:0;padding:0;background:none;cursor:zoom-in;}
 .ct-notice-image img{max-height:320px;width:100%;object-fit:contain;border:1px solid #e3e8f2;border-radius:8px;background:#fff;}
 .ct-notice-confirm{display:flex;flex-wrap:wrap;gap:8px;align-items:end;}
 .ct-notice-confirm label{display:grid;gap:4px;font-size:var(--ct-font-caption);color:var(--ct-clean-muted);}
-.ct-notice-confirm select{min-height:40px;border:1px solid #d7deeb;border-radius:8px;padding:6px 8px;font-size:15px;}
+:where(body:has(.ct-motorista-page)) .ct-notice-confirm label {font-size:14px;}
+.ct-notice-confirm select{min-height:40px;border:1px solid #d7deeb;border-radius:8px;padding:6px 8px;font-size:var(--ct-font-body);}
+:where(body:has(.ct-motorista-page)) .ct-notice-confirm select {font-size:15px;}
 .ct-notice-ok{margin:0;color:#15803d;font-size:var(--ct-font-caption);}
+:where(body:has(.ct-motorista-page)) .ct-notice-ok {font-size:14px;}
 .ct-notice-error{margin:0 0 8px;color:#b91c1c;font-size:var(--ct-font-caption);}
+:where(body:has(.ct-motorista-page)) .ct-notice-error {font-size:14px;}
 .ct-notice-admin{font-size:var(--ct-font-caption);color:var(--ct-clean-muted);}
+:where(body:has(.ct-motorista-page)) .ct-notice-admin {font-size:14px;}
 .ct-notice-admin summary{cursor:pointer;}
 .ct-notice-admin ul{margin:6px 0;padding-left:16px;}
 .ct-notice-admin-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px;}
 .ct-notice-admin-actions a,.ct-notice-admin-actions button{display:inline-flex;align-items:center;min-height:28px;padding:4px 12px;border:1px solid #dfe9e3;border-radius:10px;background:#fff;color:var(--ct-clean-blue);text-decoration:none;font-size:var(--ct-font-caption);line-height:1.2;cursor:pointer;}
+:where(body:has(.ct-motorista-page)) .ct-notice-admin-actions a,:where(body:has(.ct-motorista-page)) .ct-notice-admin-actions button {font-size:14px;}
 .ct-notice-close,.ct-notice-archive>button{border:0;background:none;padding:0;color:var(--ct-clean-blue);text-decoration:underline;font-size:var(--ct-font-caption);cursor:pointer;}
+:where(body:has(.ct-motorista-page)) .ct-notice-close,:where(body:has(.ct-motorista-page)) .ct-notice-archive>button {font-size:14px;}
 .ct-notice-close{justify-self:start;color:var(--ct-clean-muted);}
 .ct-notice-archive{margin-top:10px;border-top:1px dashed #e3e8f2;padding-top:8px;}
 .ct-notice-lightbox{position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.8);padding:16px;}
@@ -147,6 +172,7 @@ main .ct-notice-column h3{margin:0 0 6px;font-size:var(--ct-font-caption)!import
 .ct-metric-with-action .ct-metric-link{display:flex;flex-direction:column;color:inherit;text-decoration:none;}
 .ct-metric-with-action .ct-metric-link::after{content:"";position:absolute;inset:0;}
 .ct-metric-action{position:absolute;top:10px;right:10px;z-index:1;border:1px solid #c9d3ea;border-radius:999px;background:#fff;padding:3px 10px;font-size:var(--ct-font-caption);font-weight:600;color:var(--ct-clean-blue);text-decoration:none;}
+:where(body:has(.ct-motorista-page)) .ct-metric-action {font-size:14px;}
 .ct-metric-action:hover{background:#eef1fa;}
 
 /* Hoje operacional (ex.: Bruna): cards Viagens e Agenda ao lado dos Comunicados */
@@ -158,7 +184,8 @@ main .ct-notice-column h3{margin:0 0 6px;font-size:var(--ct-font-caption)!import
 @media(max-width:767px){.ct-today-op-top{gap:16px;margin-bottom:16px;}.ct-today-op-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}}
 /* Atalhos da tela Hoje (escolhidos por acesso em Configurações). */
 .ct-today-shortcuts{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px;}
-.ct-today-shortcuts a{border:1px solid #d7dce8;border-radius:999px;padding:6px 14px;font-size:14px;font-weight:600;color:#102A83;background:#fff;text-decoration:none;}
+.ct-today-shortcuts a{border:1px solid #d7dce8;border-radius:999px;padding:6px 14px;font-size:var(--ct-font-caption);font-weight:600;color:#102A83;background:#fff;text-decoration:none;}
+:where(body:has(.ct-motorista-page)) .ct-today-shortcuts a {font-size:14px;}
 .ct-today-shortcuts a:hover{border-color:#102A83;}
 
 /* Botão "Atualizar" do topo: recarrega o portal e fica em destaque quando há versão nova. */
@@ -172,19 +199,25 @@ body:has(.ct-clean-navigation) .ct-update-button.is-floating{display:none;}
 .ct-today-layout.ct-today-v2{grid-template-columns:minmax(280px,1fr) minmax(0,2fr);}
 @media(max-width:1000px){.ct-today-layout.ct-today-v2{grid-template-columns:minmax(0,1fr);}}
 
-.ct-clean-today-email{display:block;font-size:14px;color:var(--ct-clean-muted);margin-top:4px;}
+.ct-clean-today-email{display:block;font-size:var(--ct-font-caption);color:var(--ct-clean-muted);margin-top:4px;}
+
+:where(body:has(.ct-motorista-page)) .ct-clean-today-email {font-size:14px;}
 
 /* Pedidos em andamento: link de pedido como botão de texto (mesmo visual de Recebidos). */
 .ct-link-button{min-height:44px;text-align:left;font-weight:600;color:#14038D;text-decoration:underline;text-underline-offset:4px;background:transparent;border:0;cursor:pointer;}
 
 /* Estoque no cabeçalho (entre Todas e Atualizar): atalho compacto. */
-.ct-clean-stock-link{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #d7deea;border-radius:8px;font-size:14px;font-weight:600;color:var(--ct-clean-blue);text-decoration:none;background:#fff;white-space:nowrap;}
+.ct-clean-stock-link{display:inline-flex;align-items:center;gap:6px;padding:6px 10px;border:1px solid #d7deea;border-radius:8px;font-size:var(--ct-font-caption);font-weight:600;color:var(--ct-clean-blue);text-decoration:none;background:#fff;white-space:nowrap;}
+:where(body:has(.ct-motorista-page)) .ct-clean-stock-link {font-size:14px;}
 @media(max-width:767px){.ct-clean-stock-link span{display:none;}.ct-clean-stock-link{padding:6px;}}
 .ct-clean-exceptions{display:grid;gap:8px;border-top:1px solid #edf0f6;padding:10px 0;min-width:0;}
 .ct-clean-exceptions>strong{display:block;font-size:var(--ct-font-body);line-height:1.4;color:var(--ct-clean-blue);}
+:where(body:has(.ct-motorista-page)) .ct-clean-exceptions>strong {font-size:16px;}
 .ct-clean-exceptions>div{display:grid;gap:2px;min-width:0;}
 .ct-clean-exceptions small{color:var(--ct-clean-muted);font-size:var(--ct-font-caption);}
+:where(body:has(.ct-motorista-page)) .ct-clean-exceptions small {font-size:14px;}
 .ct-clean-order-name{display:block;font-size:var(--ct-font-body);color:var(--ct-clean-blue);overflow-wrap:anywhere;}
+:where(body:has(.ct-motorista-page)) .ct-clean-order-name {font-size:16px;}
 
 /* Menu inferior do celular mais baixo e ícones menores (alvo de toque de 44 px mantido). */
 @media(max-width:767px){
@@ -217,22 +250,29 @@ main .ct-compras-module .ct-tone-card{border:1px solid var(--ct-clean-line)!impo
 .ct-stamp-late{color:#c2410c;}
 .ct-stamp-nodate{color:#854f0b;}
 .ct-compras-module h2{font-size:var(--ct-font-section-title)!important;}
+:where(body:has(.ct-motorista-page)) .ct-compras-module h2 {font-size:22px!important;}
 .ct-compras-module h3{font-size:var(--ct-font-subtitle)!important;}
+:where(body:has(.ct-motorista-page)) .ct-compras-module h3 {font-size:18px!important;}
 .ct-compras-module small,.ct-compras-module label{font-size:var(--ct-font-caption)!important;}
+:where(body:has(.ct-motorista-page)) .ct-compras-module small,:where(body:has(.ct-motorista-page)) .ct-compras-module label {font-size:14px!important;}
 
 .ct-trips-v2{display:none;}
 /* Acesso da Ciça (mcrodini@gmail.com): no celular, fontes menores e Hoje em duas colunas lado a lado. */
 @media(max-width:767px){
 .ct-user-compact{--ct-font-body:14px;--ct-font-caption:12px;--ct-font-page-title:22px;--ct-font-section-title:17px;--ct-font-subtitle:15px;}
 .ct-user-compact main section.ct-clean-card{padding:12px!important;}
-.ct-user-compact .ct-clean-calendar-row{font-size:16px;padding:6px 0;gap:8px;}
+.ct-user-compact .ct-clean-calendar-row{font-size:var(--ct-font-body);padding:6px 0;gap:8px;}
+:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-clean-calendar-row {font-size:16px;}
 .ct-user-compact .ct-clean-action-row{min-height:0;padding:8px 0;}
-.ct-user-compact main .ct-clean-today-heading h1{font-size:20px!important;font-weight:500!important;}
+.ct-user-compact main .ct-clean-today-heading h1{font-size:var(--ct-font-section-title)!important;font-weight:500!important;}
+:where(body:has(.ct-motorista-page)) .ct-user-compact main .ct-clean-today-heading h1 {font-size:20px!important;}
 .ct-user-compact .ct-today-layout.ct-today-v2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;}
 .ct-user-compact .ct-today-layout.ct-today-v2>.ct-today-side,.ct-user-compact .ct-today-layout.ct-today-v2>.ct-today-main{display:flex;flex-direction:column;gap:8px;min-width:0;}
-.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading h2{font-size:22px!important;}
-@media(max-width:767px){.ct-user-compact .ct-clean-calendar-row{font-size:14px;}.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading h2{font-size:15px!important;}.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading>a{font-size:12px!important;}}
-.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading>a{font-size:14px!important;}
+.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading h2{font-size:var(--ct-font-section-title)!important;}
+:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading h2 {font-size:22px!important;}
+@media(max-width:767px){.ct-user-compact .ct-clean-calendar-row{font-size:var(--ct-font-caption);}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-clean-calendar-row {font-size:14px;}.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading h2{font-size:var(--ct-font-body)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading h2 {font-size:15px!important;}.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading>a{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading>a {font-size:12px!important;}}
+.ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading>a{font-size:var(--ct-font-caption)!important;}
+:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-layout.ct-today-v2 .ct-clean-card-heading>a {font-size:14px!important;}
 }
 
 /* Acesso da Ciça no celular: Agenda CT | Viagens; Aniversários | Férias; Comunicados e Pedidos ocupam as duas colunas. */
@@ -245,20 +285,22 @@ main .ct-compras-module .ct-tone-card{border:1px solid var(--ct-clean-line)!impo
 }
 
 /* Contadores de pedidos (Enviados / Atrasados): desktop 34 px; celular 26 px (proposta aprovada). */
-.ct-clean-counter{font-size:34px;line-height:1.2;font-weight:600;}
-@media(max-width:767px){.ct-clean-counter{font-size:26px;}}
+.ct-clean-counter{font-size:var(--ct-font-number);line-height:1.2;font-weight:600;}
+:where(body:has(.ct-motorista-page)) .ct-clean-counter {font-size:34px;}
+@media(max-width:767px){.ct-clean-counter{font-size:var(--ct-font-page-title);}:where(body:has(.ct-motorista-page)) .ct-clean-counter {font-size:26px;}}
 @media(max-width:767px){.ct-user-compact .ct-today-layout.ct-today-v2{display:flex;flex-direction:column;grid-template-columns:none;}.ct-clean-action-row{flex-wrap:wrap;}.ct-clean-action-row>div:first-child,.ct-clean-action-row>strong:first-child{flex-basis:100%;}}
 @media(max-width:767px){.ct-user-compact .ct-today-layout.ct-today-v2>section,.ct-user-compact .ct-today-layout.ct-today-v2 section{width:100%!important;max-width:100%!important;min-width:0;box-sizing:border-box;justify-self:stretch;}}
-@media(max-width:767px){.ct-user-compact .ct-today-v2 .ct-clean-action-row strong{font-size:14px!important;}.ct-user-compact .ct-today-v2 .ct-clean-muted,.ct-user-compact .ct-today-v2 .ct-clean-empty,.ct-user-compact .ct-today-v2 .ct-clean-calendar-row,.ct-user-compact .ct-today-v2 .ct-clean-action{font-size:14px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action{min-height:40px;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading h2{font-size:15px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading>a{font-size:12px!important;}}
+@media(max-width:767px){.ct-user-compact .ct-today-v2 .ct-clean-action-row strong{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-action-row strong {font-size:14px!important;}.ct-user-compact .ct-today-v2 .ct-clean-muted,.ct-user-compact .ct-today-v2 .ct-clean-empty,.ct-user-compact .ct-today-v2 .ct-clean-calendar-row,.ct-user-compact .ct-today-v2 .ct-clean-action{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-muted,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-empty,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-calendar-row,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-action {font-size:14px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action{min-height:40px;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading h2{font-size:var(--ct-font-body)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-card-heading h2 {font-size:15px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading>a{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-card-heading>a {font-size:12px!important;}}
 @media(max-width:767px){.ct-user-cica .ct-today-v2 section.ct-m-order-5:not(.ct-today-notices),.ct-user-cica .ct-today-v2 section.ct-m-order-6,.ct-user-cica .ct-trips-v2,.ct-user-cica .ct-today-shortcuts,.ct-user-cica .ct-today-v2-metrics{display:none!important;}.ct-user-cica .ct-today-v2 section.ct-m-order-1{order:1!important;}.ct-user-cica .ct-today-v2 section.ct-m-order-3{order:2!important;}.ct-user-cica .ct-today-v2 section.ct-m-order-4{order:3!important;}}
-@media(max-width:767px){.ct-user-compact .ct-today-v2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px!important;align-items:start;}.ct-user-compact .ct-today-v2 section{grid-column:1/-1!important;margin:0!important;padding:14px!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-1,.ct-user-compact .ct-today-v2 section.ct-m-order-3{grid-column:auto!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-5:not(.ct-today-notices),.ct-user-compact .ct-today-v2 section.ct-m-order-6{display:block!important;order:0!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-1{order:1!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-3{order:2!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-4{order:3!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading h2{font-size:18px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading>a{font-size:13px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row strong{font-size:15px!important;}.ct-user-compact .ct-today-v2 .ct-clean-muted,.ct-user-compact .ct-today-v2 .ct-clean-empty,.ct-user-compact .ct-today-v2 .ct-clean-calendar-row,.ct-user-compact .ct-today-v2 .ct-clean-action{font-size:13px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row{min-height:0!important;padding:8px 0!important;}}
+@media(max-width:767px){.ct-user-compact .ct-today-v2{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px!important;align-items:start;}.ct-user-compact .ct-today-v2 section{grid-column:1/-1!important;margin:0!important;padding:14px!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-1,.ct-user-compact .ct-today-v2 section.ct-m-order-3{grid-column:auto!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-5:not(.ct-today-notices),.ct-user-compact .ct-today-v2 section.ct-m-order-6{display:block!important;order:0!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-1{order:1!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-3{order:2!important;}.ct-user-compact .ct-today-v2 section.ct-m-order-4{order:3!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading h2{font-size:var(--ct-font-subtitle)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-card-heading h2 {font-size:18px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading>a{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-card-heading>a {font-size:13px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row strong{font-size:var(--ct-font-body)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-action-row strong {font-size:15px!important;}.ct-user-compact .ct-today-v2 .ct-clean-muted,.ct-user-compact .ct-today-v2 .ct-clean-empty,.ct-user-compact .ct-today-v2 .ct-clean-calendar-row,.ct-user-compact .ct-today-v2 .ct-clean-action{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-muted,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-empty,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-calendar-row,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-action {font-size:13px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row{min-height:0!important;padding:8px 0!important;}}
 @media(max-width:767px){table[class*="min-w-[760px]"],table[class*="min-w-[700px]"]{min-width:0!important;width:100%!important;display:block;}table[class*="min-w-[760px]"] thead,table[class*="min-w-[700px]"] thead{display:none;}table[class*="min-w-[760px]"] tbody,table[class*="min-w-[700px]"] tbody{display:block;}table[class*="min-w-[760px]"] tr,table[class*="min-w-[700px]"] tr{display:block;border:1px solid #e1e6f0;border-radius:12px;margin:0 0 10px;padding:10px 12px;background:#fff;}table[class*="min-w-[760px]"] td,table[class*="min-w-[700px]"] td{display:flex;justify-content:space-between;align-items:center;gap:12px;border:0!important;padding:4px 0!important;text-align:right;}}
-@media(max-width:767px){.ct-user-compact .ct-today-v2{gap:10px!important;}.ct-user-compact .ct-today-v2 section{padding:12px!important;border-radius:14px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading{margin-bottom:6px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading h2{font-size:16px!important;font-weight:600!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading>a{font-size:12px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row{padding:6px 0!important;gap:6px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row strong{font-size:14px!important;font-weight:500!important;}.ct-user-compact .ct-today-v2 .ct-clean-action{font-size:12px!important;min-height:34px!important;padding:6px 10px!important;}.ct-user-compact .ct-today-v2 .ct-clean-muted,.ct-user-compact .ct-today-v2 .ct-clean-empty,.ct-user-compact .ct-today-v2 .ct-clean-calendar-row{font-size:12px!important;}.ct-user-compact main .ct-clean-today-heading h1{font-size:22px!important;}.ct-user-compact .ct-clean-today-heading{margin-bottom:10px!important;}}
+@media(max-width:767px){.ct-user-compact .ct-today-v2{gap:10px!important;}.ct-user-compact .ct-today-v2 section{padding:12px!important;border-radius:14px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading{margin-bottom:6px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading h2{font-size:var(--ct-font-body)!important;font-weight:600!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-card-heading h2 {font-size:16px!important;}.ct-user-compact .ct-today-v2 .ct-clean-card-heading>a{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-card-heading>a {font-size:12px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row{padding:6px 0!important;gap:6px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action-row strong{font-size:var(--ct-font-caption)!important;font-weight:500!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-action-row strong {font-size:14px!important;}.ct-user-compact .ct-today-v2 .ct-clean-action{font-size:var(--ct-font-caption)!important;min-height:34px!important;padding:6px 10px!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-action {font-size:12px!important;}.ct-user-compact .ct-today-v2 .ct-clean-muted,.ct-user-compact .ct-today-v2 .ct-clean-empty,.ct-user-compact .ct-today-v2 .ct-clean-calendar-row{font-size:var(--ct-font-caption)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-muted,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-empty,:where(body:has(.ct-motorista-page)) .ct-user-compact .ct-today-v2 .ct-clean-calendar-row {font-size:12px!important;}.ct-user-compact main .ct-clean-today-heading h1{font-size:var(--ct-font-section-title)!important;}:where(body:has(.ct-motorista-page)) .ct-user-compact main .ct-clean-today-heading h1 {font-size:22px!important;}.ct-user-compact .ct-clean-today-heading{margin-bottom:10px!important;}}
 @media(max-width:767px){.ct-user-cica .ct-today-v2 section.ct-m-order-5:not(.ct-today-notices),.ct-user-cica .ct-today-v2 section.ct-m-order-6{display:none!important;}}
-@media(max-width:767px){main .ct-clean-card a:not(.ct-clean-action):not(.ct-clean-card-heading a):not(.text-white):not(.ct-rt-primary):not([style*="color"]){text-decoration:none!important;color:#182443;font-weight:600;}main .ct-clean-card input[type=file]{font-size:13px;max-width:100%;}main .ct-clean-card input[type=file]::file-selector-button{font-size:13px;padding:6px 10px;}main .ct-clean-card [class*="rounded-3xl"],main .ct-clean-card [class*="rounded-2xl"]{border-radius:14px;}}
-@media(max-width:767px){main .ct-clean-card select,main .ct-clean-card input:not([type=file]){min-height:44px;border-radius:12px;font-size:15px;}main .ct-clean-card button{min-height:40px;}}
+@media(max-width:767px){main .ct-clean-card a:not(.ct-clean-action):not(.ct-clean-card-heading a):not(.text-white):not(.ct-rt-primary):not([style*="color"]){text-decoration:none!important;color:#182443;font-weight:600;}main .ct-clean-card input[type=file]{font-size:var(--ct-font-caption);max-width:100%;}:where(body:has(.ct-motorista-page)) main .ct-clean-card input[type=file] {font-size:13px;}main .ct-clean-card input[type=file]::file-selector-button{font-size:var(--ct-font-caption);padding:6px 10px;}:where(body:has(.ct-motorista-page)) main .ct-clean-card input[type=file]::file-selector-button {font-size:13px;}main .ct-clean-card [class*="rounded-3xl"],main .ct-clean-card [class*="rounded-2xl"]{border-radius:14px;}}
+@media(max-width:767px){main .ct-clean-card select,main .ct-clean-card input:not([type=file]){min-height:44px;border-radius:12px;font-size:var(--ct-font-body);}:where(body:has(.ct-motorista-page)) main .ct-clean-card select,:where(body:has(.ct-motorista-page)) main .ct-clean-card input:not([type=file]) {font-size:15px;}main .ct-clean-card button{min-height:40px;}}
 /* Cards proporcionais (referência Fluxo): respiro entre blocos, leitura confortável, peso leve. */
 main .ct-clean-card h2{font-size:var(--ct-font-section-title)!important;font-weight:500!important;line-height:1.3!important;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card h2 {font-size:22px!important;}
 main .ct-clean-card p,main .ct-clean-card li{line-height:1.5;}
 main .ct-clean-card-heading{margin-bottom:12px;}
 main .ct-clean-action-row{min-height:0;padding:12px 0;}
@@ -266,71 +308,92 @@ main .ct-clean-action-row{min-height:0;padding:12px 0;}
 .uppercase{text-transform:none!important;letter-spacing:normal!important;}
 main p.text-blue-700{color:var(--ct-clean-muted)!important;}
 /* Escala única dentro dos cards (todas as telas, celular e desktop): 14 / 16 / 18 / 20 / 22 / 28 px. Nada abaixo de 14. */
-main .ct-clean-card .text-xs,main .ct-clean-card .text-sm,main .ct-clean-card .text-\[9px\],main .ct-clean-card .text-\[10px\],main .ct-clean-card .text-\[11px\],main .ct-clean-card .text-\[12px\],main .ct-clean-card .text-\[13px\]{font-size:14px!important;line-height:1.45!important;}
-main .ct-clean-card .text-base,main .ct-clean-card .text-\[15px\],main .ct-clean-card .text-\[16px\]{font-size:16px!important;line-height:1.5!important;}
-main .ct-clean-card .text-lg,main .ct-clean-card .text-\[17px\],main .ct-clean-card .text-\[18px\]{font-size:18px!important;line-height:1.4!important;}
-main .ct-clean-card .text-xl{font-size:20px!important;line-height:1.35!important;}
-main .ct-clean-card .text-2xl{font-size:22px!important;line-height:1.3!important;}
-main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important;}
+main .ct-clean-card .text-xs,main .ct-clean-card .text-sm,main .ct-clean-card .text-\[9px\],main .ct-clean-card .text-\[10px\],main .ct-clean-card .text-\[11px\],main .ct-clean-card .text-\[12px\],main .ct-clean-card .text-\[13px\]{line-height:1.45!important;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-xs,:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-sm,:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[9px\],:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[10px\],:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[11px\],:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[12px\],:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[13px\] {font-size:14px!important;}
+main .ct-clean-card .text-base,main .ct-clean-card .text-\[15px\],main .ct-clean-card .text-\[16px\]{line-height:1.5!important;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-base,:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[15px\],:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[16px\] {font-size:16px!important;}
+main .ct-clean-card .text-lg,main .ct-clean-card .text-\[17px\],main .ct-clean-card .text-\[18px\]{line-height:1.4!important;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-lg,:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[17px\],:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-\[18px\] {font-size:18px!important;}
+main .ct-clean-card .text-xl{line-height:1.35!important;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-xl {font-size:20px!important;}
+main .ct-clean-card .text-2xl{line-height:1.3!important;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-2xl {font-size:22px!important;}
+main .ct-clean-card .text-3xl{line-height:1.2!important;}
+:where(body:has(.ct-motorista-page)) main .ct-clean-card .text-3xl {font-size:28px!important;}
 
 /* Celular: tamanhos Tailwind no padrão do Fluxo (cores preservadas) */
 @media (max-width: 767px) {
-  .text-3xl, .text-2xl { font-size: 20px !important; line-height: 1.2 !important; }
-  .text-xl { font-size: 15px !important; line-height: 1.3 !important; }
-  .text-lg { font-size: 14px !important; line-height: 1.35 !important; }
-  .text-base, .text-\[17px\], .text-\[16px\], .text-\[15px\] { font-size: 12.5px !important; }
-  .text-sm { font-size: 12px !important; }
-  .text-sm, .text-\[12px\], .text-\[11px\] { font-size: 11px !important; }
-  .text-\[26px\], .text-\[28px\], .text-\[32px\] { font-size: 20px !important; }
+  .text-3xl, .text-2xl { line-height: 1.2 !important; }
+  :where(body:has(.ct-motorista-page)) .text-3xl,:where(body:has(.ct-motorista-page)) .text-2xl { font-size: 20px !important;}
+  .text-xl { line-height: 1.3 !important; }
+  :where(body:has(.ct-motorista-page)) .text-xl { font-size: 15px !important;}
+  .text-lg { line-height: 1.35 !important; }
+  :where(body:has(.ct-motorista-page)) .text-lg { font-size: 14px !important;}
+  :where(body:has(.ct-motorista-page)) .text-base,:where(body:has(.ct-motorista-page)) .text-\[17px\],:where(body:has(.ct-motorista-page)) .text-\[16px\],:where(body:has(.ct-motorista-page)) .text-\[15px\] { font-size: 12.5px !important;}
+  :where(body:has(.ct-motorista-page)) .text-sm { font-size: 12px !important;}
+  :where(body:has(.ct-motorista-page)) .text-sm,:where(body:has(.ct-motorista-page)) .text-\[12px\],:where(body:has(.ct-motorista-page)) .text-\[11px\] { font-size: 11px !important;}
+  :where(body:has(.ct-motorista-page)) .text-\[26px\],:where(body:has(.ct-motorista-page)) .text-\[28px\],:where(body:has(.ct-motorista-page)) .text-\[32px\] { font-size: 20px !important;}
 }
 
 /* Celular: tamanhos exatos do Fluxo (cores preservadas) */
 @media (max-width: 767px) {
-  .text-3xl, .text-2xl, .text-\[26px\], .text-\[28px\], .text-\[32px\] { font-size: 20px !important; line-height: 1.2 !important; }
-  .text-xl, .text-\[15px\] { font-size: 15px !important; line-height: 1.3 !important; }
-  .text-lg { font-size: 13px !important; line-height: 1.35 !important; }
-  .text-base, .text-\[16px\], .text-\[17px\] { font-size: 12.5px !important; }
-  .text-sm { font-size: 11px !important; }
-  .text-xs, .text-\[10px\], .text-\[9px\] { font-size: 10px !important; }
+  .text-3xl, .text-2xl, .text-\[26px\], .text-\[28px\], .text-\[32px\] { line-height: 1.2 !important; }
+  :where(body:has(.ct-motorista-page)) .text-3xl,:where(body:has(.ct-motorista-page)) .text-2xl,:where(body:has(.ct-motorista-page)) .text-\[26px\],:where(body:has(.ct-motorista-page)) .text-\[28px\],:where(body:has(.ct-motorista-page)) .text-\[32px\] { font-size: 20px !important;}
+  .text-xl, .text-\[15px\] { line-height: 1.3 !important; }
+  :where(body:has(.ct-motorista-page)) .text-xl,:where(body:has(.ct-motorista-page)) .text-\[15px\] { font-size: 15px !important;}
+  .text-lg { line-height: 1.35 !important; }
+  :where(body:has(.ct-motorista-page)) .text-lg { font-size: 13px !important;}
+  :where(body:has(.ct-motorista-page)) .text-base,:where(body:has(.ct-motorista-page)) .text-\[16px\],:where(body:has(.ct-motorista-page)) .text-\[17px\] { font-size: 12.5px !important;}
+  :where(body:has(.ct-motorista-page)) .text-sm { font-size: 11px !important;}
+  :where(body:has(.ct-motorista-page)) .text-xs,:where(body:has(.ct-motorista-page)) .text-\[10px\],:where(body:has(.ct-motorista-page)) .text-\[9px\] { font-size: 10px !important;}
 }
 
 /* Celular: auditoria final de fontes no padrão do Fluxo (tamanhos e pesos; cores não mudam) */
 @media (max-width: 767px) {
-  .text-4xl, .text-5xl, .text-\[26px\], .text-\[28px\], .text-\[32px\], .text-\[24px\] { font-size: 20px !important; line-height: 1.2 !important; }
-  .text-\[8px\], .text-\[9px\] { font-size: 10px !important; }
-  .text-\[12px\] { font-size: 11px !important; }
-  .text-\[14px\] { font-size: 13px !important; }
-  .text-\[16px\], .text-\[17px\], .text-\[18px\] { font-size: 12.5px !important; }
+  .text-4xl, .text-5xl, .text-\[26px\], .text-\[28px\], .text-\[32px\], .text-\[24px\] { line-height: 1.2 !important; }
+  :where(body:has(.ct-motorista-page)) .text-4xl,:where(body:has(.ct-motorista-page)) .text-5xl,:where(body:has(.ct-motorista-page)) .text-\[26px\],:where(body:has(.ct-motorista-page)) .text-\[28px\],:where(body:has(.ct-motorista-page)) .text-\[32px\],:where(body:has(.ct-motorista-page)) .text-\[24px\] { font-size: 20px !important;}
+  :where(body:has(.ct-motorista-page)) .text-\[8px\],:where(body:has(.ct-motorista-page)) .text-\[9px\] { font-size: 10px !important;}
+  :where(body:has(.ct-motorista-page)) .text-\[12px\] { font-size: 11px !important;}
+  :where(body:has(.ct-motorista-page)) .text-\[14px\] { font-size: 13px !important;}
+  :where(body:has(.ct-motorista-page)) .text-\[16px\],:where(body:has(.ct-motorista-page)) .text-\[17px\],:where(body:has(.ct-motorista-page)) .text-\[18px\] { font-size: 12.5px !important;}
   .font-bold, .font-extrabold, .font-black, .font-semibold { font-weight: 600 !important; }
 }
 
 /* Celular: tags fora da escala do Fluxo (classes Tailwind continuam tendo prioridade) */
 @media (max-width: 767px) {
-  main h1 { font-size: 20px !important; }
-  main h2 { font-size: 15px !important; }
-  main p, main a, main strong { font-size: 12.5px !important; }
-  main small, main .ct-notice-stamp, main .ct-notice-scope { font-size: 11px !important; }
+  main h1 { font-size: var(--ct-font-section-title) !important; }
+  :where(body:has(.ct-motorista-page)) main h1 { font-size: 20px !important;}
+  main h2 { font-size: var(--ct-font-body) !important; }
+  :where(body:has(.ct-motorista-page)) main h2 { font-size: 15px !important;}
+  :where(body:has(.ct-motorista-page)) main p,:where(body:has(.ct-motorista-page)) main a,:where(body:has(.ct-motorista-page)) main strong { font-size: 12.5px !important;}
+  main small, main .ct-notice-stamp, main .ct-notice-scope { font-size: var(--ct-font-caption) !important; }
+  :where(body:has(.ct-motorista-page)) main small,:where(body:has(.ct-motorista-page)) main .ct-notice-stamp,:where(body:has(.ct-motorista-page)) main .ct-notice-scope { font-size: 11px !important;}
 }
 
 /* Celular: restos fora do padrão Fluxo (título, data, Comunicados) */
 @media (max-width: 767px) {
-  main h1, main h1 * { font-size: 20px !important; }
-  main p { font-size: 12.5px !important; }
-  main .ct-notice-stamp, main .ct-notice-scope, main .ct-notice-admin-actions a, main [class*="ct-notice"] small { font-size: 11px !important; }
-  main section a, main [role="region"] a { font-size: 12.5px !important; }
+  main h1, main h1 * { font-size: var(--ct-font-section-title) !important; }
+  :where(body:has(.ct-motorista-page)) main h1,:where(body:has(.ct-motorista-page)) main h1 * { font-size: 20px !important;}
+  :where(body:has(.ct-motorista-page)) main p { font-size: 12.5px !important;}
+  main .ct-notice-stamp, main .ct-notice-scope, main .ct-notice-admin-actions a, main [class*="ct-notice"] small { font-size: var(--ct-font-caption) !important; }
+  :where(body:has(.ct-motorista-page)) main .ct-notice-stamp,:where(body:has(.ct-motorista-page)) main .ct-notice-scope,:where(body:has(.ct-motorista-page)) main .ct-notice-admin-actions a,:where(body:has(.ct-motorista-page)) main [class*="ct-notice"] small { font-size: 11px !important;}
+  :where(body:has(.ct-motorista-page)) main section a,:where(body:has(.ct-motorista-page)) main [role="region"] a { font-size: 12.5px !important;}
 }
 
 /* Celular: papéis e pesos iguais ao Fluxo (título 20/500, seção 15/500, corpo 12.5, legenda 11, rótulo 10/700, valores 12.5/600, subtítulo 14) */
 @media (max-width: 767px) {
-  main h1 { font-size: 20px !important; font-weight: 500 !important; }
-  main h2 { font-size: 15px !important; font-weight: 500 !important; }
-  .text-lg { font-size: 14px !important; }
-  .text-xs { font-size: 10px !important; }
+  main h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; }
+  :where(body:has(.ct-motorista-page)) main h1 { font-size: 20px !important;}
+  main h2 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  :where(body:has(.ct-motorista-page)) main h2 { font-size: 15px !important;}
+  :where(body:has(.ct-motorista-page)) .text-lg { font-size: 14px !important;}
+  :where(body:has(.ct-motorista-page)) .text-xs { font-size: 10px !important;}
   .font-bold { font-weight: 700 !important; }
   .font-extrabold, .font-black { font-weight: 800 !important; }
   .font-semibold { font-weight: 600 !important; }
   .font-medium { font-weight: 500 !important; }
-  main strong { font-weight: 600 !important; font-size: 12.5px !important; }
+  main strong { font-weight: 600 !important; }
+  :where(body:has(.ct-motorista-page)) main strong { font-size: 12.5px !important;}
 }
 
 /* Celular: mais leve e sutil, com menos negrito (pedido da Ciça) */
@@ -350,12 +413,15 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
 
 /* Celular: papéis copiados do Fluxo (título 20/500, seção 15/500, corpo 12.5, legenda 11, valores 12.5/600) */
 @media (max-width: 767px) {
-  h1 { font-size: 20px !important; font-weight: 500 !important; }
-  h2, h3 { font-size: 15px !important; font-weight: 500 !important; }
-  p { font-size: 12.5px !important; }
-  a { font-size: 12.5px !important; }
-  strong, b { font-size: 12.5px !important; font-weight: 600 !important; }
-  small { font-size: 11px !important; }
+  h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; }
+  :where(body:has(.ct-motorista-page)) h1 { font-size: 20px !important;}
+  h2, h3 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  :where(body:has(.ct-motorista-page)) h2,:where(body:has(.ct-motorista-page)) h3 { font-size: 15px !important;}
+  :where(body:has(.ct-motorista-page)) p { font-size: 12.5px !important;}
+  :where(body:has(.ct-motorista-page)) a { font-size: 12.5px !important;}
+  strong, b { font-weight: 600 !important; }
+  :where(body:has(.ct-motorista-page)) strong,:where(body:has(.ct-motorista-page)) b { font-size: 12.5px !important;}
+  :where(body:has(.ct-motorista-page)) small { font-size: 11px !important;}
 }
 
 /* Celular: a classe .ct-user-compact aumentava títulos e corpo; volta ao padrão do Fluxo */
@@ -364,16 +430,22 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
     --ct-font-body: 12.5px; --ct-font-page-title: 20px; --ct-font-section-title: 15px;
     --ct-font-subtitle: 13px; --ct-font-caption: 11px; --ct-font-label: 10px;
   }
-  html body .ct-user-compact h1 { font-size: 20px !important; font-weight: 500 !important; line-height: 1.25 !important; }
-  html body .ct-user-compact h2 { font-size: 15px !important; font-weight: 500 !important; }
-  html body .ct-user-compact p, html body .ct-user-compact a { font-size: 12.5px !important; }
-  html body .ct-user-compact strong { font-size: 12.5px !important; font-weight: 600 !important; }
+  html body .ct-user-compact h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; line-height: 1.25 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-user-compact h1 { font-size: 20px !important;}
+  html body .ct-user-compact h2 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-user-compact h2 { font-size: 15px !important;}
+  html body .ct-user-compact p, html body .ct-user-compact a { font-size: var(--ct-font-caption) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-user-compact p,html body:where(:has(.ct-motorista-page)) .ct-user-compact a { font-size: 12.5px !important;}
+  html body .ct-user-compact strong { font-size: var(--ct-font-caption) !important; font-weight: 600 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-user-compact strong { font-size: 12.5px !important;}
 }
 
 /* Celular: título e seções com o tamanho e peso exatos do Fluxo */
 @media (max-width: 767px) {
-  html body main h1 { font-size: 20px !important; font-weight: 500 !important; }
-  html body main h2 { font-size: 15px !important; font-weight: 500 !important; }
+  html body main h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main h1 { font-size: 20px !important;}
+  html body main h2 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main h2 { font-size: 15px !important;}
 }
 
 /* Comunicados: título em duas linhas, sem caixa-alta */
@@ -382,27 +454,40 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
 
 /* Compras no celular: cards, títulos e rótulos no padrão do Fluxo */
 @media (max-width: 767px) {
-  html body main article.rounded-2xl > p.text-3xl { font-size: 14px !important; font-weight: 600 !important; line-height: 1.3 !important; }
-  html body main article.rounded-2xl > p.mt-2 { font-size: 11px !important; font-weight: 400 !important; line-height: 1.35 !important; }
-  html body main h2.text-base { font-size: 15px !important; font-weight: 500 !important; }
-  html body main p.text-sm.font-semibold { font-size: 10px !important; font-weight: 700 !important; }
+  html body main article.rounded-2xl > p.text-3xl { font-weight: 600 !important; line-height: 1.3 !important; }
+  html body:where(:has(.ct-motorista-page)) main article.rounded-2xl > p.text-3xl { font-size: 14px !important;}
+  html body main article.rounded-2xl > p.mt-2 { font-weight: 400 !important; line-height: 1.35 !important; }
+  html body:where(:has(.ct-motorista-page)) main article.rounded-2xl > p.mt-2 { font-size: 11px !important;}
+  html body main h2.text-base { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main h2.text-base { font-size: 15px !important;}
+  html body main p.text-sm.font-semibold { font-weight: 700 !important; }
+  html body:where(:has(.ct-motorista-page)) main p.text-sm.font-semibold { font-size: 10px !important;}
 }
 
 /* Celular: site inteiro no padrão Fluxo (leve, delicado, sutil). Cores não mudam. */
 @media (max-width: 767px) {
-  html body main { font-size: 12.5px !important; }
-  html body main h1, html body .ct-clean-today-heading h1 { font-size: 20px !important; font-weight: 500 !important; line-height: 1.25 !important; }
-  html body main h2, html body main h3 { font-size: 15px !important; font-weight: 500 !important; line-height: 1.3 !important; }
-  html body main p, html body main li, html body main label { font-size: 12.5px !important; font-weight: 400 !important; line-height: 1.5 !important; }
-  html body main a, html body main button { font-size: 12px !important; font-weight: 500 !important; }
-  html body main strong, html body main b { font-size: 12.5px !important; font-weight: 600 !important; }
-  html body main small, html body main .text-xs, html body main .text-sm { font-size: 11px !important; font-weight: 400 !important; }
-  html body main .ct-notice-stamp, html body main .ct-notice-scope { font-size: 10px !important; font-weight: 500 !important; }
-  html body main .text-xl, html body main .text-lg { font-size: 15px !important; font-weight: 500 !important; }
-  html body main .text-3xl, html body main .text-2xl, html body main .text-4xl { font-size: 20px !important; font-weight: 500 !important; }
-  html body main .text-base { font-size: 12.5px !important; }
+  html body:where(:has(.ct-motorista-page)) main { font-size: 12.5px !important;}
+  html body main h1, html body .ct-clean-today-heading h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; line-height: 1.25 !important; }
+  html body:where(:has(.ct-motorista-page)) main h1,html body:where(:has(.ct-motorista-page)) .ct-clean-today-heading h1 { font-size: 20px !important;}
+  html body main h2, html body main h3 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; line-height: 1.3 !important; }
+  html body:where(:has(.ct-motorista-page)) main h2,html body:where(:has(.ct-motorista-page)) main h3 { font-size: 15px !important;}
+  html body main p, html body main li, html body main label { font-weight: 400 !important; line-height: 1.5 !important; }
+  html body:where(:has(.ct-motorista-page)) main p,html body:where(:has(.ct-motorista-page)) main li,html body:where(:has(.ct-motorista-page)) main label { font-size: 12.5px !important;}
+  html body main a, html body main button { font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main a,html body:where(:has(.ct-motorista-page)) main button { font-size: 12px !important;}
+  html body main strong, html body main b { font-weight: 600 !important; }
+  html body:where(:has(.ct-motorista-page)) main strong,html body:where(:has(.ct-motorista-page)) main b { font-size: 12.5px !important;}
+  html body main small, html body main .text-xs, html body main .text-sm { font-weight: 400 !important; }
+  html body:where(:has(.ct-motorista-page)) main small,html body:where(:has(.ct-motorista-page)) main .text-xs,html body:where(:has(.ct-motorista-page)) main .text-sm { font-size: 11px !important;}
+  html body main .ct-notice-stamp, html body main .ct-notice-scope { font-size: var(--ct-font-caption) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-notice-stamp,html body:where(:has(.ct-motorista-page)) main .ct-notice-scope { font-size: 10px !important;}
+  html body main .text-xl, html body main .text-lg { font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main .text-xl,html body:where(:has(.ct-motorista-page)) main .text-lg { font-size: 15px !important;}
+  html body main .text-3xl, html body main .text-2xl, html body main .text-4xl { font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main .text-3xl,html body:where(:has(.ct-motorista-page)) main .text-2xl,html body:where(:has(.ct-motorista-page)) main .text-4xl { font-size: 20px !important;}
+  html body:where(:has(.ct-motorista-page)) main .text-base { font-size: 12.5px !important;}
   html body main .font-bold, html body main .font-extrabold, html body main .font-semibold { font-weight: 600 !important; }
-  html body nav[aria-label="Menu do celular"] a { font-size: 10px !important; }
+  html body:where(:has(.ct-motorista-page)) nav[aria-label="Menu do celular"] a { font-size: 10px !important;}
   html body nav[aria-label="Menu do celular"] svg { width: 18px !important; height: 18px !important; }
 }
 
@@ -425,26 +510,34 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
 @media (max-width: 767px) {
   html body .ct-user-compact main .ct-clean-today-heading h1,
   html body main section h1,
-  html body main h1 { font-size: 20px !important; font-weight: 500 !important; }
-  html body main section h2, html body main .ct-clean-card-heading h2 { font-size: 15px !important; font-weight: 500 !important; }
-  html body main section a, html body main .ct-clean-card a { font-size: 12px !important; font-weight: 500 !important; }
-  html body main section strong, html body main .ct-clean-card strong { font-size: 12.5px !important; font-weight: 600 !important; }
+  html body main h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-user-compact main .ct-clean-today-heading h1,html body:where(:has(.ct-motorista-page)) main section h1,html body:where(:has(.ct-motorista-page)) main h1 { font-size: 20px !important;}
+  html body main section h2, html body main .ct-clean-card-heading h2 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main section h2,html body:where(:has(.ct-motorista-page)) main .ct-clean-card-heading h2 { font-size: 15px !important;}
+  html body main section a, html body main .ct-clean-card a { font-size: var(--ct-font-caption) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main section a,html body:where(:has(.ct-motorista-page)) main .ct-clean-card a { font-size: 12px !important;}
+  html body main section strong, html body main .ct-clean-card strong { font-size: var(--ct-font-caption) !important; font-weight: 600 !important; }
+  html body:where(:has(.ct-motorista-page)) main section strong,html body:where(:has(.ct-motorista-page)) main .ct-clean-card strong { font-size: 12.5px !important;}
 }
 
 /* Hoje no celular: seções e links de cabeçalho no padrão do Fluxo */
 @media (max-width: 767px) {
-  html body main section.ct-clean-card h2, html body main .ct-clean-card-heading h2, html body main section h2 { font-size: 15px !important; font-weight: 500 !important; }
-  html body main .ct-clean-card-heading > a, html body main section > div > a { font-size: 11px !important; font-weight: 500 !important; }
+  html body main section.ct-clean-card h2, html body main .ct-clean-card-heading h2, html body main section h2 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main section.ct-clean-card h2,html body:where(:has(.ct-motorista-page)) main .ct-clean-card-heading h2,html body:where(:has(.ct-motorista-page)) main section h2 { font-size: 15px !important;}
+  html body main .ct-clean-card-heading > a, html body main section > div > a { font-size: var(--ct-font-caption) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-clean-card-heading > a,html body:where(:has(.ct-motorista-page)) main section > div > a { font-size: 11px !important;}
 }
 
 /* Celular (todas as páginas): campos e botões compactos no padrão Fluxo */
 @media (max-width: 767px) {
-  html body main input:not([type="checkbox"]):not([type="radio"]), html body main select, html body main textarea {
-    font-size: 12.5px !important; font-weight: 400 !important; min-height: 36px !important;
+  html body main input:not([type="checkbox"]):not([type="radio"]), html body main select, html body main textarea { font-weight: 400 !important; min-height: 36px !important;
     padding: 6px 10px !important; border-radius: 10px !important; line-height: 1.4 !important;
   }
+  html body:where(:has(.ct-motorista-page)) main input:not([type="checkbox"]):not([type="radio"]),html body:where(:has(.ct-motorista-page)) main select,html body:where(:has(.ct-motorista-page)) main textarea {
+    font-size: 12.5px !important;}
   html body main textarea { min-height: 64px !important; }
-  html body main label, html body main label span { font-size: 11px !important; font-weight: 500 !important; line-height: 1.35 !important; }
+  html body main label, html body main label span { font-weight: 500 !important; line-height: 1.35 !important; }
+  html body:where(:has(.ct-motorista-page)) main label,html body:where(:has(.ct-motorista-page)) main label span { font-size: 11px !important;}
   html body main button, html body main a[role="button"] { min-height: 34px !important; padding-top: 6px !important; padding-bottom: 6px !important; }
   html body main form > * + *, html body main form .space-y-4 > * + * { margin-top: 8px !important; }
   html body main .grid { gap: 8px !important; }
@@ -465,32 +558,41 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
   html body main section.ct-clean-card, html body main section.rounded-2xl, html body main article.rounded-2xl, html body main .ct-clean-card {
     padding: 12px !important; border-radius: 13px !important;
   }
-  html body main input:not([type="checkbox"]):not([type="radio"]), html body main select {
-    font-size: 16px !important; padding: 6px 8px !important; border-radius: 10px !important; min-height: 38px !important;
+  html body main input:not([type="checkbox"]):not([type="radio"]), html body main select { padding: 6px 8px !important; border-radius: 10px !important; min-height: 38px !important;
   }
-  html body main textarea { font-size: 16px !important; padding: 6px 8px !important; border-radius: 10px !important; }
+  html body:where(:has(.ct-motorista-page)) main input:not([type="checkbox"]):not([type="radio"]),html body:where(:has(.ct-motorista-page)) main select {
+    font-size: 16px !important;}
+  html body main textarea { padding: 6px 8px !important; border-radius: 10px !important; }
+  html body:where(:has(.ct-motorista-page)) main textarea { font-size: 16px !important;}
   html body main button, html body main a[role="button"], html body main .ct-clean-action {
-    padding: 6px 9px !important; border-radius: 11px !important; font-size: 12px !important; font-weight: 800 !important;
+    padding: 6px 9px !important; border-radius: 11px !important; font-size: var(--ct-font-caption) !important; font-weight: 800 !important;
   }
+  html body:where(:has(.ct-motorista-page)) main button,html body:where(:has(.ct-motorista-page)) main a[role="button"],html body:where(:has(.ct-motorista-page)) main .ct-clean-action { font-size: 12px !important;}
   html body .ct-clean-bottom .ct-clean-nav-link { min-height: 43px !important; font-size: 11px !important; }
 }
 
 /* Celular: botões Produto e Pedido enviado (Consultar) com a estrutura do Fluxo */
 @media (max-width: 767px) {
   html body main a[href="#estoque-solicitar"], html body main a[href="/dashboard/compras?aba=acompanhar"] {
-    min-height: 34px !important; padding: 6px 9px !important; font-size: 12px !important; font-weight: 800 !important; border-radius: 11px !important; line-height: 1.2 !important;
+    min-height: 34px !important; padding: 6px 9px !important; font-weight: 800 !important; border-radius: 11px !important; line-height: 1.2 !important;
   }
+  html body:where(:has(.ct-motorista-page)) main a[href="#estoque-solicitar"],html body:where(:has(.ct-motorista-page)) main a[href="/dashboard/compras?aba=acompanhar"] { font-size: 12px !important;}
 }
 
 /* Celular (todo o site): papéis de texto do Fluxo, inclusive em Estoque e formulários */
 @media (max-width: 767px) {
-  html body main h1 { font-size: 20px !important; font-weight: 500 !important; }
-  html body main h2, html body main h3 { font-size: 15px !important; font-weight: 500 !important; }
-  html body main p { font-size: 12.5px !important; font-weight: 400 !important; }
-  html body main label { font-size: 11px !important; font-weight: 500 !important; }
-  html body main option { font-size: 12.5px !important; }
-  html body main a, html body main button { font-size: 12px !important; }
-  html body main span.text-2xl, html body main span.text-3xl, html body main span.text-xl { font-size: 14px !important; font-weight: 600 !important; }
+  html body main h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main h1 { font-size: 20px !important;}
+  html body main h2, html body main h3 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main h2,html body:where(:has(.ct-motorista-page)) main h3 { font-size: 15px !important;}
+  html body main p { font-weight: 400 !important; }
+  html body:where(:has(.ct-motorista-page)) main p { font-size: 12.5px !important;}
+  html body main label { font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main label { font-size: 11px !important;}
+  html body:where(:has(.ct-motorista-page)) main option { font-size: 12.5px !important;}
+  html body:where(:has(.ct-motorista-page)) main a,html body:where(:has(.ct-motorista-page)) main button { font-size: 12px !important;}
+  html body main span.text-2xl, html body main span.text-3xl, html body main span.text-xl { font-weight: 600 !important; }
+  html body:where(:has(.ct-motorista-page)) main span.text-2xl,html body:where(:has(.ct-motorista-page)) main span.text-3xl,html body:where(:has(.ct-motorista-page)) main span.text-xl { font-size: 14px !important;}
 }
 
 /* Celular (todo o site): ajustes finais de contorno, campos, cabeçalho, chat e abas */
@@ -500,13 +602,16 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
   html body main .ct-tone-card, html body main .ct-tone-blue {
     border: 1px solid var(--ct-clean-line) !important; box-shadow: none !important;
   }
-  html body main h1, html body .ct-clean-today-heading h1 { font-size: 18px !important; font-weight: 500 !important; }
+  html body main h1, html body .ct-clean-today-heading h1 { font-size: var(--ct-font-subtitle) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main h1,html body:where(:has(.ct-motorista-page)) .ct-clean-today-heading h1 { font-size: 18px !important;}
   html body main input:not([type="checkbox"]):not([type="radio"]), html body main select { min-height: 34px !important; padding: 5px 8px !important; }
   html body main button[class*="rounded"], html body main a[class*="rounded"] { min-height: 32px !important; }
-  html body main nav a, html body main [role="tablist"] button, html body main [role="tablist"] a {
-    font-size: 11px !important; font-weight: 500 !important; padding: 6px 10px !important; min-height: 32px !important;
+  html body main nav a, html body main [role="tablist"] button, html body main [role="tablist"] a { font-weight: 500 !important; padding: 6px 10px !important; min-height: 32px !important;
   }
-  html body main .ct-tone-blue a[href], html body main .ct-tone-blue button { font-size: 11px !important; padding: 5px 10px !important; min-height: 30px !important; }
+  html body:where(:has(.ct-motorista-page)) main nav a,html body:where(:has(.ct-motorista-page)) main [role="tablist"] button,html body:where(:has(.ct-motorista-page)) main [role="tablist"] a {
+    font-size: 11px !important;}
+  html body main .ct-tone-blue a[href], html body main .ct-tone-blue button { font-size: var(--ct-font-caption) !important; padding: 5px 10px !important; min-height: 30px !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-tone-blue a[href],html body:where(:has(.ct-motorista-page)) main .ct-tone-blue button { font-size: 11px !important;}
 }
 
 /* Celular (todo o site): boxes, contornos, títulos, subtítulos e campos iguais ao Fluxo */
@@ -515,27 +620,35 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
     border: 1px solid #dfe9e3 !important; border-radius: 13px !important; box-shadow: none !important;
   }
   html body main section.ct-clean-card, html body main section.rounded-2xl, html body main article.rounded-2xl { padding: 12px !important; }
-  html body main h2, html body main h3 { font-size: 15px !important; font-weight: 500 !important; line-height: 1.3 !important; }
+  html body main h2, html body main h3 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; line-height: 1.3 !important; }
+  html body:where(:has(.ct-motorista-page)) main h2,html body:where(:has(.ct-motorista-page)) main h3 { font-size: 15px !important;}
   html body main section p.text-sm, html body main section p.text-xs, html body main article p.text-sm, html body main article p.text-xs,
-  html body main .ct-clean-card-heading + p, html body main p.text-slate-500, html body main p.text-slate-600, html body main p.text-slate-400 {
-    font-size: 11px !important; color: #6b7280 !important; font-weight: 400 !important; line-height: 1.4 !important;
+  html body main .ct-clean-card-heading + p, html body main p.text-slate-500, html body main p.text-slate-600, html body main p.text-slate-400 { color: #6b7280 !important; font-weight: 400 !important; line-height: 1.4 !important;
   }
-  html body main label, html body main label span, html body main label b { font-size: 11px !important; font-weight: 500 !important; color: #334155 !important; }
+  html body:where(:has(.ct-motorista-page)) main section p.text-sm,html body:where(:has(.ct-motorista-page)) main section p.text-xs,html body:where(:has(.ct-motorista-page)) main article p.text-sm,html body:where(:has(.ct-motorista-page)) main article p.text-xs,html body:where(:has(.ct-motorista-page)) main .ct-clean-card-heading + p,html body:where(:has(.ct-motorista-page)) main p.text-slate-500,html body:where(:has(.ct-motorista-page)) main p.text-slate-600,html body:where(:has(.ct-motorista-page)) main p.text-slate-400 {
+    font-size: 11px !important;}
+  html body main label, html body main label span, html body main label b { font-weight: 500 !important; color: #334155 !important; }
+  html body:where(:has(.ct-motorista-page)) main label,html body:where(:has(.ct-motorista-page)) main label span,html body:where(:has(.ct-motorista-page)) main label b { font-size: 11px !important;}
   html body main input:not([type="checkbox"]):not([type="radio"]), html body main select, html body main textarea {
-    border: 1px solid #cfddd5 !important; border-radius: 10px !important; font-size: 14px !important; padding: 6px 8px !important; min-height: 34px !important;
+    border: 1px solid #cfddd5 !important; border-radius: 10px !important; padding: 6px 8px !important; min-height: 34px !important;
   }
-  html body main span.font-medium, html body main strong, html body main [class*="font-medium"] { font-size: 14px !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main input:not([type="checkbox"]):not([type="radio"]),html body:where(:has(.ct-motorista-page)) main select,html body:where(:has(.ct-motorista-page)) main textarea { font-size: 14px !important;}
+  html body main span.font-medium, html body main strong, html body main [class*="font-medium"] { font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main span.font-medium,html body:where(:has(.ct-motorista-page)) main strong,html body:where(:has(.ct-motorista-page)) main [class*="font-medium"] { font-size: 14px !important;}
 }
 
 /* Celular: links de cabeçalho de cards (Abrir agenda etc.) reduzidos */
 @media (max-width: 767px) {
-  html body main .ct-clean-card-heading > a, html body main a[href*="view=loja"], html body main a[href^="/agenda"] { font-size: 11px !important; font-weight: 500 !important; }
+  html body main .ct-clean-card-heading > a, html body main a[href*="view=loja"], html body main a[href^="/agenda"] { font-size: var(--ct-font-caption) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-clean-card-heading > a,html body:where(:has(.ct-motorista-page)) main a[href*="view=loja"],html body:where(:has(.ct-motorista-page)) main a[href^="/agenda"] { font-size: 11px !important;}
 }
 
 /* Celular: título de saudação e data do Hoje reduzidos */
 @media (max-width: 767px) {
-  html body main h1, html body .ct-clean-today-heading h1, html body main .ct-clean-today-heading h1 { font-size: 16px !important; font-weight: 500 !important; line-height: 1.25 !important; }
-  html body main .ct-clean-today-heading > span, html body main .ct-clean-today-heading p { font-size: 11px !important; }
+  html body main h1, html body .ct-clean-today-heading h1, html body main .ct-clean-today-heading h1 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; line-height: 1.25 !important; }
+  html body:where(:has(.ct-motorista-page)) main h1,html body:where(:has(.ct-motorista-page)) .ct-clean-today-heading h1,html body:where(:has(.ct-motorista-page)) main .ct-clean-today-heading h1 { font-size: 16px !important;}
+  html body main .ct-clean-today-heading > span, html body main .ct-clean-today-heading p { font-size: var(--ct-font-caption) !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-clean-today-heading > span,html body:where(:has(.ct-motorista-page)) main .ct-clean-today-heading p { font-size: 11px !important;}
 }
 
 /* Celular: cabeçalho com botões menores, no tamanho do menu inferior */
@@ -550,8 +663,10 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
   html body main a[href*="aba=montar"], html body main a[href*="aba=acompanhar"], html body main section a[href^="/dashboard"] {
     display: inline-flex !important; align-items: center !important; min-height: 28px !important; padding: 4px 10px !important;
     border: 1px solid #dfe9e3 !important; border-radius: 10px !important; background: #fff !important;
-    font-size: 11px !important; font-weight: 500 !important; text-decoration: none !important; line-height: 1.2 !important;
+    font-size: var(--ct-font-caption) !important; font-weight: 500 !important; text-decoration: none !important; line-height: 1.2 !important;
   }
+  html body:where(:has(.ct-motorista-page)) main .ct-clean-card-heading > a,html body:where(:has(.ct-motorista-page)) main a[href^="/agenda"],html body:where(:has(.ct-motorista-page)) main a[href*="view=loja"],html body:where(:has(.ct-motorista-page)) main a[href*="aba=montar"],html body:where(:has(.ct-motorista-page)) main a[href*="aba=acompanhar"],html body:where(:has(.ct-motorista-page)) main section a[href^="/dashboard"] {
+    font-size: 11px !important;}
 }
 
 /* Celular: zoom do Portal reduzido (fontes, boxes e campos menores em todas as páginas) */
@@ -569,11 +684,9 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
 
 /* Celular (todo o site): textos dentro dos cards +1px. Botão Abrir agenda aprovado segue igual. */
 @media (max-width: 767px) {
-  html body main section p, html body main article p { font-size: 13.5px !important; }
-  html body main section small, html body main article small,
-  html body main section span:not(a span), html body main article span:not(a span),
-  html body main section label, html body main article label { font-size: 12px !important; }
-  html body main section strong, html body main article strong { font-size: 13.5px !important; }
+  html body:where(:has(.ct-motorista-page)) main section p,html body:where(:has(.ct-motorista-page)) main article p { font-size: 13.5px !important;}
+  html body:where(:has(.ct-motorista-page)) main section small,html body:where(:has(.ct-motorista-page)) main article small,html body:where(:has(.ct-motorista-page)) main section span:not(a span),html body:where(:has(.ct-motorista-page)) main article span:not(a span),html body:where(:has(.ct-motorista-page)) main section label,html body:where(:has(.ct-motorista-page)) main article label { font-size: 12px !important;}
+  html body:where(:has(.ct-motorista-page)) main section strong,html body:where(:has(.ct-motorista-page)) main article strong { font-size: 13.5px !important;}
 }
 
 /* Celular (todo o site): logotipo da Casa Timoni +10% */
@@ -585,21 +698,28 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
 
 /* Celular (todo o site, inclusive Estoque): seções, rótulos, parágrafos e botões no padrão do Fluxo. Títulos de página não mudam. */
 @media (max-width: 767px) {
-  html body main section h2, html body main article h2, html body main h2.text-xl, html body main h2.text-2xl { font-size: 15px !important; font-weight: 500 !important; }
-  html body main label, html body main section label, html body main article label { font-size: 11px !important; font-weight: 500 !important; }
-  html body main p.text-sm, html body main p.text-base, html body main section > p, html body main article > p { font-size: 12.5px !important; font-weight: 400 !important; }
-  html body main a[href="#estoque-solicitar"], html body main a[href="/dashboard/compras?aba=acompanhar"], html body main section a.text-sm, html body main article a.text-sm {
-    font-size: 12px !important; font-weight: 800 !important; padding: 6px 9px !important; min-height: 34px !important; border-radius: 11px !important;
+  html body main section h2, html body main article h2, html body main h2.text-xl, html body main h2.text-2xl { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main section h2,html body:where(:has(.ct-motorista-page)) main article h2,html body:where(:has(.ct-motorista-page)) main h2.text-xl,html body:where(:has(.ct-motorista-page)) main h2.text-2xl { font-size: 15px !important;}
+  html body main label, html body main section label, html body main article label { font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) main label,html body:where(:has(.ct-motorista-page)) main section label,html body:where(:has(.ct-motorista-page)) main article label { font-size: 11px !important;}
+  html body main p.text-sm, html body main p.text-base, html body main section > p, html body main article > p { font-weight: 400 !important; }
+  html body:where(:has(.ct-motorista-page)) main p.text-sm,html body:where(:has(.ct-motorista-page)) main p.text-base,html body:where(:has(.ct-motorista-page)) main section > p,html body:where(:has(.ct-motorista-page)) main article > p { font-size: 12.5px !important;}
+  html body main a[href="#estoque-solicitar"], html body main a[href="/dashboard/compras?aba=acompanhar"], html body main section a.text-sm, html body main article a.text-sm { font-weight: 800 !important; padding: 6px 9px !important; min-height: 34px !important; border-radius: 11px !important;
   }
-  html body main section button, html body main article button { font-size: 12px !important; font-weight: 600 !important; }
+  html body:where(:has(.ct-motorista-page)) main a[href="#estoque-solicitar"],html body:where(:has(.ct-motorista-page)) main a[href="/dashboard/compras?aba=acompanhar"],html body:where(:has(.ct-motorista-page)) main section a.text-sm,html body:where(:has(.ct-motorista-page)) main article a.text-sm {
+    font-size: 12px !important;}
+  html body main section button, html body main article button { font-weight: 600 !important; }
+  html body:where(:has(.ct-motorista-page)) main section button,html body:where(:has(.ct-motorista-page)) main article button { font-size: 12px !important;}
 }
 
 /* Celular (todo o site): títulos de página no padrão da página Hoje aprovada (16px, peso 500) */
 @media (max-width: 767px) {
   html body main h1, html body main h1.text-3xl, html body main h1.text-2xl, html body main h1.text-xl, html body main h1.text-4xl,
   html body main header h1, html body main section h1 {
-    font-size: 16px !important; font-weight: 500 !important; line-height: 1.25 !important;
+    font-size: var(--ct-font-body) !important; font-weight: 500 !important; line-height: 1.25 !important;
   }
+  html body:where(:has(.ct-motorista-page)) main h1,html body:where(:has(.ct-motorista-page)) main h1.text-3xl,html body:where(:has(.ct-motorista-page)) main h1.text-2xl,html body:where(:has(.ct-motorista-page)) main h1.text-xl,html body:where(:has(.ct-motorista-page)) main h1.text-4xl,html body:where(:has(.ct-motorista-page)) main header h1,html body:where(:has(.ct-motorista-page)) main section h1 {
+    font-size: 16px !important;}
 }
 
 /* Celular (todo o site): bloco que contém só o título da página, sem box */
@@ -617,41 +737,53 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
 
 /* Celular: comunicados com o mesmo tamanho dos textos de Aniversários e Férias */
 @media (max-width: 767px) {
-  html body .ct-notice-headline, html body .ct-notice-title { font-size: 15px !important; font-weight: 500 !important; line-height: 1.3 !important; }
-  html body .ct-notice-subline { font-size: 13.5px !important; font-weight: 400 !important; }
+  html body .ct-notice-headline, html body .ct-notice-title { font-size: var(--ct-font-body) !important; font-weight: 500 !important; line-height: 1.3 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-notice-headline,html body:where(:has(.ct-motorista-page)) .ct-notice-title { font-size: 15px !important;}
+  html body .ct-notice-subline { font-size: var(--ct-font-caption) !important; font-weight: 400 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-notice-subline { font-size: 13.5px !important;}
 }
 
 /* Celular (todo o site): títulos de página iguais ao "Bom dia, Ciça." (20px, peso 500) */
 @media (max-width: 767px) {
   html body main h1, html body main h1.text-3xl, html body main h1.text-2xl, html body main h1.text-4xl, html body .ct-clean-today-heading h1 {
-    font-size: 20px !important; font-weight: 500 !important; line-height: 1.25 !important;
+    font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; line-height: 1.25 !important;
   }
+  html body:where(:has(.ct-motorista-page)) main h1,html body:where(:has(.ct-motorista-page)) main h1.text-3xl,html body:where(:has(.ct-motorista-page)) main h1.text-2xl,html body:where(:has(.ct-motorista-page)) main h1.text-4xl,html body:where(:has(.ct-motorista-page)) .ct-clean-today-heading h1 {
+    font-size: 20px !important;}
 }
 
 /* Celular (todo o site): títulos de página e de seção no padrão Hoje (Bom dia = 20px/500, seção = 15px/500).
    Seletor com especificidade maior que as regras de classe que estavam vencendo (ex.: .ct-modern-workspace h2 21px). */
 @media (max-width: 767px) {
-  html body main [class] h1 { font-size: 20px !important; font-weight: 500 !important; line-height: 1.25 !important; }
-  html body main [class] h2 { font-size: 15px !important; font-weight: 500 !important; line-height: 1.3 !important; }
+  html body main [class] h1 { font-size: var(--ct-font-section-title) !important; font-weight: 500 !important; line-height: 1.25 !important; }
+  html body:where(:has(.ct-motorista-page)) main [class] h1 { font-size: 20px !important;}
+  html body main [class] h2 { font-size: var(--ct-font-body) !important; font-weight: 500 !important; line-height: 1.3 !important; }
+  html body:where(:has(.ct-motorista-page)) main [class] h2 { font-size: 15px !important;}
 }
 
 /* Celular (todo o site): comunicados no padrão Aniversários e botões de texto no padrão Abrir agenda */
 @media (max-width: 767px) {
   html body main .ct-notice-headline, html body main .ct-notice-title, html body main .ct-notice-title > span.ct-notice-headline {
-    font-size: 15px !important; font-weight: 500 !important; line-height: 1.3 !important;
+    font-size: var(--ct-font-body) !important; font-weight: 500 !important; line-height: 1.3 !important;
   }
-  html body main .ct-notice-subline { font-size: 13.5px !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-notice-headline,html body:where(:has(.ct-motorista-page)) main .ct-notice-title,html body:where(:has(.ct-motorista-page)) main .ct-notice-title > span.ct-notice-headline {
+    font-size: 15px !important;}
+  html body main .ct-notice-subline { font-size: var(--ct-font-caption) !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-notice-subline { font-size: 13.5px !important;}
   html body main button:not([class*="bg-"]):not(:has(svg)):not(.ct-notice-close),
   html body main .ct-notice-archive > button, html body main .ct-clean-action-row > button {
     display: inline-flex !important; align-items: center !important; min-height: 28px !important; padding: 4px 10px !important;
     border: 1px solid #dfe9e3 !important; border-radius: 10px !important; background: #fff !important;
-    font-size: 11px !important; font-weight: 500 !important; text-decoration: none !important; line-height: 1.2 !important;
+    font-size: var(--ct-font-caption) !important; font-weight: 500 !important; text-decoration: none !important; line-height: 1.2 !important;
   }
+  html body:where(:has(.ct-motorista-page)) main button:not([class*="bg-"]):not(:has(svg)):not(.ct-notice-close),html body:where(:has(.ct-motorista-page)) main .ct-notice-archive > button,html body:where(:has(.ct-motorista-page)) main .ct-clean-action-row > button {
+    font-size: 11px !important;}
 }
 
 /* Celular: negrito do cartão de ação (ex.: Estoque rotativo) no padrão de valores do Fluxo (12,5px / 600) */
 @media (max-width: 767px) {
-  html body main .ct-clean-action-row > div > strong { font-size: 12.5px !important; font-weight: 600 !important; line-height: 1.3 !important; }
+  html body main .ct-clean-action-row > div > strong { font-size: var(--ct-font-caption) !important; font-weight: 600 !important; line-height: 1.3 !important; }
+  html body:where(:has(.ct-motorista-page)) main .ct-clean-action-row > div > strong { font-size: 12.5px !important;}
 }
 
 /* Tela Hoje: blocos em azul claro (cards aprovados ficam como estão). */
@@ -661,19 +793,26 @@ main .ct-clean-card .text-3xl{font-size:28px!important;line-height:1.2!important
    cartões em azul claro e escala 14/16/20. Celular sem mudança. */
 .ct-compras-title{display:none;}
 @media(min-width:768px){
-html body .ct-compras-module .ct-compras-title{display:block;margin:0 0 10px;font-size:28px;font-weight:600;line-height:1.2;color:var(--ct-clean-blue);}
+html body .ct-compras-module .ct-compras-title{display:block;margin:0 0 10px;font-size:var(--ct-font-page-title);font-weight:600;line-height:1.2;color:var(--ct-clean-blue);}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-title {font-size:28px;}
 html body .ct-compras-module .ct-compras-header{display:none!important;}
 html body .ct-compras-module .ct-clean-purchases .ct-compras-count{background:#eef5ff!important;border:1px solid #c9d8f0!important;border-radius:12px!important;box-shadow:none!important;padding:12px 16px!important;}
-html body .ct-compras-module .ct-clean-purchases .ct-compras-count>p:first-child{font-size:34px!important;line-height:1.1!important;font-weight:600!important;color:var(--ct-clean-blue)!important;}
+html body .ct-compras-module .ct-clean-purchases .ct-compras-count>p:first-child{font-size:var(--ct-font-number)!important;line-height:1.1!important;font-weight:600!important;color:var(--ct-clean-blue)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases .ct-compras-count>p:first-child {font-size:34px!important;}
 html body .ct-compras-module .ct-clean-purchases .ct-compras-count.is-urgent>p:first-child{color:#b42318!important;}
-html body .ct-compras-module .ct-clean-purchases .ct-compras-count>p:last-child{font-size:14px!important;margin-top:4px!important;color:#475569!important;}
+html body .ct-compras-module .ct-clean-purchases .ct-compras-count>p:last-child{font-size:var(--ct-font-caption)!important;margin-top:4px!important;color:#475569!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases .ct-compras-count>p:last-child {font-size:14px!important;}
 html body .ct-compras-module .ct-clean-purchases article:not(.ct-compras-count),html body .ct-compras-module .ct-clean-purchases>section.ct-clean-card:not(.ct-compras-header){background:#eef5ff!important;border:1px solid #c9d8f0!important;border-radius:12px!important;box-shadow:none!important;}
-html body .ct-compras-module .ct-clean-purchases h2{font-size:20px!important;line-height:1.3!important;color:var(--ct-clean-blue)!important;}
-html body .ct-compras-module .ct-clean-purchases :is(label,input,select,textarea,button,a,.text-base){font-size:16px!important;line-height:1.5!important;}
-html body .ct-compras-module .ct-clean-purchases :is(p.text-sm,small,.text-xs,[class*="text-[11px]"]){font-size:14px!important;line-height:1.5!important;}
+html body .ct-compras-module .ct-clean-purchases h2{font-size:var(--ct-font-section-title)!important;line-height:1.3!important;color:var(--ct-clean-blue)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases h2 {font-size:20px!important;}
+html body .ct-compras-module .ct-clean-purchases :is(label,input,select,textarea,button,a,.text-base){line-height:1.5!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases :is(label,input,select,textarea,button,a,.text-base) {font-size:16px!important;}
+html body .ct-compras-module .ct-clean-purchases :is(p.text-sm,small,.text-xs,[class*="text-[11px]"]){line-height:1.5!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases :is(p.text-sm,small,.text-xs,[class*="text-[11px]"]) {font-size:14px!important;}
 }
 @media(min-width:768px){
-html body .ct-compras-module .ct-clean-purchases .ct-compras-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px!important;padding:0 24px!important;border:0!important;border-radius:12px!important;background:var(--ct-clean-blue)!important;color:#fff!important;font-size:16px!important;font-weight:600!important;text-decoration:none!important;}
+html body .ct-compras-module .ct-clean-purchases .ct-compras-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px!important;padding:0 24px!important;border:0!important;border-radius:12px!important;background:var(--ct-clean-blue)!important;color:#fff!important;font-size:var(--ct-font-body)!important;font-weight:600!important;text-decoration:none!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-clean-purchases .ct-compras-btn {font-size:16px!important;}
 html body .ct-compras-module .ct-clean-purchases .ct-compras-btn:hover{background:#0b1f63!important;}
 html body .ct-compras-module .ct-clean-purchases .ct-compras-btn:disabled{background:#cbd5e1!important;color:#fff!important;cursor:not-allowed;}
 }
@@ -685,32 +824,48 @@ html body .ct-compras-module .ct-clean-purchases .ct-compras-btn:disabled{backgr
 /* 17/11 desktop: abas Pedidos enviados, Recebidos e Estoque rotativo; tela Estoque. Padrão da tela Hoje (20/16/14, contadores 34, azul claro). Celular sem mudança. */
 @media(min-width:768px){
 html body .ct-compras-module .ct-compras-tab{background:#eef5ff!important;border:1px solid #c9d8f0!important;border-radius:12px!important;box-shadow:none!important;}
-html body .ct-compras-module .ct-compras-tab h2{font-size:20px!important;color:var(--ct-clean-blue)!important;}
-html body .ct-compras-module .ct-compras-tab h3{font-size:16px!important;}
+html body .ct-compras-module .ct-compras-tab h2{font-size:var(--ct-font-section-title)!important;color:var(--ct-clean-blue)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-tab h2 {font-size:20px!important;}
+html body .ct-compras-module .ct-compras-tab h3{font-size:var(--ct-font-body)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-tab h3 {font-size:16px!important;}
 html body .ct-compras-module .ct-compras-tab .ct-row{padding:8px 14px!important;}
-html body .ct-compras-module .ct-compras-tab .ct-row strong{font-size:16px!important;line-height:1.4!important;}
-html body .ct-compras-module .ct-compras-tab .ct-row-line2{font-size:14px!important;color:#475569;}
+html body .ct-compras-module .ct-compras-tab .ct-row strong{font-size:var(--ct-font-body)!important;line-height:1.4!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-tab .ct-row strong {font-size:16px!important;}
+html body .ct-compras-module .ct-compras-tab .ct-row-line2{font-size:var(--ct-font-caption)!important;color:#475569;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-tab .ct-row-line2 {font-size:14px!important;}
 html body .ct-compras-module .ct-compras-tab .ct-sent-count{background:#fff!important;}
-html body .ct-compras-module .ct-compras-tab .ct-sent-count p{font-size:14px!important;}
-html body .ct-compras-module .ct-compras-tab .ct-sent-count strong{font-size:34px!important;line-height:1.1!important;}
-html body .ct-compras-module .ct-compras-tab .ct-compras-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px!important;padding:0 24px!important;border:0!important;border-radius:12px!important;background:var(--ct-clean-blue)!important;color:#fff!important;font-size:16px!important;font-weight:600!important;text-decoration:none!important;}
+html body .ct-compras-module .ct-compras-tab .ct-sent-count p{font-size:var(--ct-font-caption)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-tab .ct-sent-count p {font-size:14px!important;}
+html body .ct-compras-module .ct-compras-tab .ct-sent-count strong{font-size:var(--ct-font-number)!important;line-height:1.1!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-tab .ct-sent-count strong {font-size:34px!important;}
+html body .ct-compras-module .ct-compras-tab .ct-compras-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px!important;padding:0 24px!important;border:0!important;border-radius:12px!important;background:var(--ct-clean-blue)!important;color:#fff!important;font-size:var(--ct-font-body)!important;font-weight:600!important;text-decoration:none!important;}
+html body:where(:has(.ct-motorista-page)) .ct-compras-module .ct-compras-tab .ct-compras-btn {font-size:16px!important;}
 html body .ct-estoque-page .ct-estoque-header{background:transparent!important;border:0!important;box-shadow:none!important;padding:0!important;}
-html body .ct-estoque-page .ct-estoque-header h1{font-size:28px!important;color:var(--ct-clean-blue)!important;margin:0!important;}
+html body .ct-estoque-page .ct-estoque-header h1{font-size:var(--ct-font-page-title)!important;color:var(--ct-clean-blue)!important;margin:0!important;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page .ct-estoque-header h1 {font-size:28px!important;}
 html body .ct-estoque-page .ct-estoque-header p{display:none!important;}
-html body .ct-estoque-page .ct-estoque-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px!important;padding:0 20px!important;border:0!important;border-radius:12px!important;background:var(--ct-clean-blue)!important;color:#fff!important;font-size:16px!important;font-weight:600!important;text-decoration:none!important;}
+html body .ct-estoque-page .ct-estoque-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px!important;padding:0 20px!important;border:0!important;border-radius:12px!important;background:var(--ct-clean-blue)!important;color:#fff!important;font-size:var(--ct-font-body)!important;font-weight:600!important;text-decoration:none!important;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page .ct-estoque-btn {font-size:16px!important;}
 html body .ct-estoque-page .ct-estoque-count{background:#eef5ff!important;border:1px solid #c9d8f0!important;border-radius:12px!important;box-shadow:none!important;padding:12px 16px!important;}
-html body .ct-estoque-page .ct-estoque-count>span:first-child{font-size:34px!important;line-height:1.1!important;color:var(--ct-clean-blue)!important;}
-html body .ct-estoque-page .ct-estoque-count>span:last-child{font-size:14px!important;color:#475569!important;}
+html body .ct-estoque-page .ct-estoque-count>span:first-child{font-size:var(--ct-font-number)!important;line-height:1.1!important;color:var(--ct-clean-blue)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page .ct-estoque-count>span:first-child {font-size:34px!important;}
+html body .ct-estoque-page .ct-estoque-count>span:last-child{font-size:var(--ct-font-caption)!important;color:#475569!important;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page .ct-estoque-count>span:last-child {font-size:14px!important;}
 html body .ct-estoque-page section.ct-clean-card:not(.ct-estoque-header){background:#eef5ff!important;border:1px solid #c9d8f0!important;border-radius:12px!important;box-shadow:none!important;}
-html body .ct-estoque-page section.ct-clean-card h2{font-size:20px!important;color:var(--ct-clean-blue)!important;}
-html body .ct-estoque-page section.ct-clean-card :is(input,select,textarea,label){font-size:16px!important;}
+html body .ct-estoque-page section.ct-clean-card h2{font-size:var(--ct-font-section-title)!important;color:var(--ct-clean-blue)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page section.ct-clean-card h2 {font-size:20px!important;}
+html body .ct-estoque-page section.ct-clean-card :is(input,select,textarea,label){font-size:var(--ct-font-body)!important;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page section.ct-clean-card :is(input,select,textarea,label) {font-size:16px!important;}
 html body .ct-estoque-page .ct-estoque-trio{margin-top:16px;align-items:start;}
 html body .ct-estoque-page .ct-need-card{padding:10px 14px!important;border-radius:10px!important;box-shadow:none!important;}
-html body .ct-estoque-page .ct-need-line1{font-size:16px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-html body .ct-estoque-page .ct-need-line2{margin-top:2px;font-size:14px!important;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html body .ct-estoque-page .ct-need-line1{font-size:var(--ct-font-body)!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page .ct-need-line1 {font-size:16px!important;}
+html body .ct-estoque-page .ct-need-line2{margin-top:2px;font-size:var(--ct-font-caption)!important;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page .ct-need-line2 {font-size:14px!important;}
 html body .ct-estoque-page .ct-need-card .space-y-3{margin-top:8px!important;}
 html body .ct-estoque-page .ct-need-actions{justify-content:flex-end;align-items:center;}
-html body .ct-estoque-page .ct-need-actions>button{min-height:32px;padding:4px 12px!important;border:1px solid #c9d8f0!important;border-radius:8px!important;background:#fff!important;color:var(--ct-clean-blue)!important;font-size:14px!important;font-weight:500!important;}
+html body .ct-estoque-page .ct-need-actions>button{min-height:32px;padding:4px 12px!important;border:1px solid #c9d8f0!important;border-radius:8px!important;background:#fff!important;color:var(--ct-clean-blue)!important;font-size:var(--ct-font-caption)!important;font-weight:500!important;}
+html body:where(:has(.ct-motorista-page)) .ct-estoque-page .ct-need-actions>button {font-size:14px!important;}
 html body .ct-estoque-page .ct-need-actions>button.ct-need-text{border:0!important;color:#475569!important;padding:4px 6px!important;}
 html body .ct-estoque-page .ct-need-actions>button.ct-need-danger{border:0!important;color:#b42318!important;padding:4px 6px!important;}
 }
@@ -754,6 +909,7 @@ html body :is(main section.ct-clean-card,.ct-std-card,.ct-rt-card):has(> p:first
 
 /* 21/11: Viagens programadas agrupadas por dia (hoje + 3 dias). */
 main .ct-trips-day h3{color:var(--ct-clean-muted);font-size:var(--ct-font-caption)!important;font-weight:600!important;margin:12px 0 2px;}
+:where(body:has(.ct-motorista-page)) main .ct-trips-day h3 {font-size:14px!important;}
 main .ct-trips-day:first-of-type h3{margin-top:0;}
 .ct-trips-day+.ct-trips-day{border-top:1px solid #edf0f6;margin-top:6px;padding-top:4px;}
 /* 23/11: contadores de Compras clicáveis — só cursor de mão e leve destaque ao passar o mouse. */

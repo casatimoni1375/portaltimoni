@@ -8,13 +8,18 @@
   border-radius: 1rem;
 }
 .ct-modern-panel .ct-people-grid article > p:first-child {
-  font-size: 1.125rem;
+  font-size: var(--ct-font-subtitle);
   color: #14038d;
   text-transform: none;
   letter-spacing: normal;
 }
+:where(body:has(.ct-motorista-page)) .ct-modern-panel .ct-people-grid article > p:first-child {
+  font-size: 1.125rem;
+}
 .ct-modern-panel .ct-people-grid li { background: #f6f5fc; }
-.ct-modern-panel .ct-people-grid li > p:first-child { font-size: 1rem; }
+.ct-modern-panel .ct-people-grid li > p:first-child { font-size: var(--ct-font-body); }
+:where(body:has(.ct-motorista-page)) .ct-modern-panel .ct-people-grid li > p:first-child { font-size: 1rem;
+}
 @media (max-width: 639px) {
   .ct-modern-panel .ct-people-grid { grid-template-columns: 1fr !important; gap: 1rem !important; }
 }

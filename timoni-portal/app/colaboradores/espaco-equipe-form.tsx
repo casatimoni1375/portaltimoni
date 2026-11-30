@@ -46,18 +46,18 @@ export default function EspacoEquipeForm() {
   return (
     <section className="ct-std-card mt-6 rounded-3xl border border-blue-200 bg-blue-50 p-5 shadow-sm sm:p-6">
       {/* 18/11: padrão do portal — título "Equipe" na página; quadro com título próprio. */}
-      <h2 className="text-xl max-md:text-[15px] font-semibold text-slate-950">Nova mensagem</h2>
+      <h2 className="text-xl max-md:text-sm font-semibold text-slate-950">Nova mensagem</h2>
 
       <form onSubmit={handleSubmit} className="mt-4 grid gap-4 lg:grid-cols-[1fr_auto] lg:items-end">
         <label className="block">
-          <span className="text-sm max-md:text-[11px] font-semibold text-slate-800">Mensagem</span>
+          <span className="text-sm max-md:text-xs font-semibold text-slate-800">Mensagem</span>
           <textarea
             value={message}
             onChange={(event) => setMessage(event.target.value)}
             rows={4}
             maxLength={2500}
             placeholder="Escreva sua sugestão, reclamação ou ideia..."
-            className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm max-md:text-[11px] leading-6 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
+            className="mt-2 w-full resize-y rounded-xl border border-slate-300 bg-white px-3 py-3 text-sm max-md:text-xs leading-6 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-100"
             required
           />
         </label>
@@ -65,14 +65,14 @@ export default function EspacoEquipeForm() {
         <button
           type="submit"
           disabled={status === "saving"}
-          className="inline-flex h-12 items-center justify-center rounded-xl bg-blue-800 px-6 text-sm max-md:text-[11px] font-semibold text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-12 items-center justify-center rounded-xl bg-blue-800 px-6 text-sm max-md:text-xs font-semibold text-white transition hover:bg-blue-900 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {status === "saving" ? "Registrando..." : "Registrar"}
         </button>
       </form>
 
       {feedback && (
-        <p className={`mt-3 text-sm max-md:text-[11px] font-medium ${status === "success" ? "text-emerald-700" : "text-rose-700"}`}>
+        <p className={`mt-3 text-sm max-md:text-xs font-medium ${status === "success" ? "text-emerald-700" : "text-rose-700"}`}>
           {feedback}
         </p>
       )}

@@ -120,9 +120,15 @@
 
 /* 2. Hoje: padrão do desktop (quadro branco, faixa azul clara só no título) em escala de celular 22/18/16/14 */
 @media (max-width: 767px) {
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading p { font-size: 16px !important; text-transform: none !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading h1 { font-size: 24px !important; color: #102a83 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading .ct-clean-today-email { font-size: 16px !important; }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading p { font-size: var(--ct-font-body) !important; text-transform: none !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading p { font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading h1 { font-size: var(--ct-font-page-title) !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading h1 { font-size: 24px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading .ct-clean-today-email { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-today-heading .ct-clean-today-email { font-size: 16px !important;
+  }
 
   html body .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card,
   html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card {
@@ -136,41 +142,86 @@
     background: #eef5ff; border-bottom: 1px solid #c9d8f0; align-items: center !important;
   }
   html body .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card > .ct-clean-people-group { margin: 0 !important; padding: 0 !important; background: none !important; border: 0 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card h2 { font-size: 20px !important; font-weight: 600 !important; color: #102a83 !important; }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card h2 { font-size: var(--ct-font-section-title) !important; font-weight: 600 !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card h2 { font-size: 20px !important;
+  }
   html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-card-heading > :is(a, button) {
-    font-size: 16px !important; font-weight: 500 !important; min-height: 26px !important; padding: 2px 10px !important;
+    font-size: var(--ct-font-body) !important; font-weight: 500 !important; min-height: 26px !important; padding: 2px 10px !important;
     background: #fff !important; border: 1px solid #c9d8f0 !important; border-radius: 8px !important; color: #102a83 !important;
   }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row { font-size: 17px !important; padding: 6px 0 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row span { font-size: 17px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-card-heading > :is(a, button) {
+    font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row { font-size: var(--ct-font-body) !important; padding: 6px 0 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row { font-size: 17px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row span { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row span { font-size: 17px !important;
+  }
   html body .ct-today-azul.ct-today-azul.ct-today-azul a.ct-clean-calendar-row { border: 0 !important; background: none !important; box-shadow: none !important; width: 100%; padding: 6px 0 !important; border-radius: 0 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card .ct-clean-people-group > h2 { font-size: 20px !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row b { font-size: 17px !important; color: #102a83; min-width: 52px; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-muted { font-size: 16px !important; }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card .ct-clean-people-group > h2 { font-size: var(--ct-font-section-title) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul section.ct-clean-card .ct-clean-people-group > h2 { font-size: 20px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row b { font-size: var(--ct-font-body) !important; color: #102a83; min-width: 52px; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-calendar-row b { font-size: 17px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-muted { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-muted { font-size: 16px !important;
+  }
 
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-date { font-size: 16px !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-scope { font-size: 16px !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-headline { font-size: 16px !important; font-weight: 600 !important; color: #182443; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-subline { font-size: 16px !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-stamp { font-size: 14px !important; padding: 1px 8px !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-archive > button { font-size: 16px !important; padding: 2px 10px !important; min-height: 26px !important; }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-date { font-size: var(--ct-font-body) !important; }
+
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-date { font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-scope { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-scope { font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-headline { font-size: var(--ct-font-body) !important; font-weight: 600 !important; color: #182443; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-headline { font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-subline { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-subline { font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-stamp { font-size: var(--ct-font-caption) !important; padding: 1px 8px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-stamp { font-size: 14px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-archive > button { font-size: var(--ct-font-body) !important; padding: 2px 10px !important; min-height: 26px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-archive > button { font-size: 16px !important;
+  }
   /* Arquivados: mesmas linhas dos avisos vigentes (data, título 16, etiquetas 12 lado a lado) */
   html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-notice-archive > ul { margin-top: 8px !important; display: grid; gap: 8px; }
 
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-action-row strong { font-size: 17px !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-action-row .ct-clean-action { font-size: 16px !important; min-height: 30px !important; padding: 4px 12px !important; border-radius: 8px !important; }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-action-row strong { font-size: var(--ct-font-body) !important; }
+
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-action-row strong { font-size: 17px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-action-row .ct-clean-action { font-size: var(--ct-font-body) !important; min-height: 30px !important; padding: 4px 12px !important; border-radius: 8px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-clean-action-row .ct-clean-action { font-size: 16px !important;
+  }
 
   /* Reuniões no celular: um quadro por loja, Próxima e Seguinte lado a lado */
   html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-today-meetings { display: grid !important; grid-template-columns: 1fr !important; gap: 12px !important; margin: 0 !important; grid-column: 1 / -1 !important; order: 10 !important; }
   html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child > div { display: flex; align-items: baseline; gap: 8px; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child p { font-size: 16px !important; text-transform: none !important; letter-spacing: 0 !important; color: #65718a !important; font-weight: 500 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child h3 { margin: 0 !important; font-size: 20px !important; color: #102a83 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child > span { font-size: 16px !important; padding: 2px 10px !important; border: 1px solid #c9d8f0; font-weight: 500 !important; }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child p { font-size: var(--ct-font-body) !important; text-transform: none !important; letter-spacing: 0 !important; color: #65718a !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child p { font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child h3 { margin: 0 !important; font-size: var(--ct-font-section-title) !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child h3 { font-size: 20px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child > span { font-size: var(--ct-font-body) !important; padding: 2px 10px !important; border: 1px solid #c9d8f0; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child > span { font-size: 16px !important;
+  }
   html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div { margin-top: 0 !important; grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
   html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div { background: #fff !important; border: 1px solid #e1e6f0; border-radius: 10px !important; padding: 8px 12px !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:first-child { font-size: 16px !important; text-transform: none !important; letter-spacing: 0 !important; color: #65718a !important; font-weight: 500 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(2) { margin-top: 2px !important; font-size: 17px !important; color: #182443 !important; }
-  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(3) { margin-top: 0 !important; font-size: 16px !important; }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:first-child { font-size: var(--ct-font-body) !important; text-transform: none !important; letter-spacing: 0 !important; color: #65718a !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:first-child { font-size: 16px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(2) { margin-top: 2px !important; font-size: var(--ct-font-body) !important; color: #182443 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(2) { font-size: 17px !important;
+  }
+  html body .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(3) { margin-top: 0 !important; font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-today-azul.ct-today-azul.ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(3) { font-size: 16px !important;
+  }
 }
 
 /* 3. Estoque: padrão do desktop em escala de celular (títulos 18, texto 16/14, botões 13–14) */
@@ -183,91 +234,143 @@
     margin: -12px -14px 12px !important; padding: 8px 14px !important; max-width: none !important;
     background: #eef5ff; border-bottom: 1px solid #c9d8f0;
   }
-  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card h2 { font-size: 20px !important; font-weight: 600 !important; color: #102a83 !important; }
+  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card h2 { font-size: var(--ct-font-section-title) !important; font-weight: 600 !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page section.ct-clean-card h2 { font-size: 20px !important;
+  }
 
   /* Cabeçalho */
   html body .ct-estoque-page.ct-estoque-page .ct-estoque-header p:first-child { display: none !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-estoque-header h1 { margin: 0 !important; font-size: 24px !important; color: #102a83 !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-estoque-header h1 + p { font-size: 16px !important; }
+  html body .ct-estoque-page.ct-estoque-page .ct-estoque-header h1 { margin: 0 !important; font-size: var(--ct-font-page-title) !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-estoque-header h1 { font-size: 24px !important;
+  }
+  html body .ct-estoque-page.ct-estoque-page .ct-estoque-header h1 + p { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-estoque-header h1 + p { font-size: 16px !important;
+  }
   html body .ct-estoque-page.ct-estoque-page .ct-estoque-header .ct-estoque-btn {
-    font-size: 16px !important; font-weight: 500 !important; min-height: 30px !important; padding: 4px 10px !important;
+    font-size: var(--ct-font-body) !important; font-weight: 500 !important; min-height: 30px !important; padding: 4px 10px !important;
     border-radius: 8px !important; display: inline-flex; align-items: center;
+  }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-estoque-header .ct-estoque-btn {
+    font-size: 16px !important;
   }
   html body .ct-estoque-page.ct-estoque-page .ct-estoque-header .ct-estoque-btn:not(.bg-emerald-700) { background: #fff !important; border: 1px solid #c9d8f0 !important; color: #102a83 !important; }
 
   /* Contadores */
   html body .ct-estoque-page.ct-estoque-page .ct-estoque-count { background: #fff !important; border: 1px solid #c9d8f0 !important; border-radius: 12px !important; box-shadow: none !important; padding: 10px 14px !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-estoque-count > span:first-child { font-size: 24px !important; line-height: 1.1 !important; color: #102a83 !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-estoque-count > span:last-child { font-size: 16px !important; color: #65718a !important; }
+  html body .ct-estoque-page.ct-estoque-page .ct-estoque-count > span:first-child { font-size: var(--ct-font-page-title) !important; line-height: 1.1 !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-estoque-count > span:first-child { font-size: 24px !important;
+  }
+  html body .ct-estoque-page.ct-estoque-page .ct-estoque-count > span:last-child { font-size: var(--ct-font-body) !important; color: #65718a !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-estoque-count > span:last-child { font-size: 16px !important;
+  }
 
   /* Consultar: dois botões azuis com texto branco */
   html body .ct-estoque-page.ct-estoque-page a.ct-estoque-btn.bg-\[\#102a83\] {
-    color: #fff !important; background: #102a83 !important; font-size: 16px !important; font-weight: 600 !important;
+    color: #fff !important; background: #102a83 !important; font-size: var(--ct-font-body) !important; font-weight: 600 !important;
     min-height: 30px !important; display: flex; align-items: center; justify-content: center; padding: 4px 12px !important; border-radius: 8px !important;
+  }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page a.ct-estoque-btn.bg-\[\#102a83\] { font-size: 16px !important;
   }
   html body .ct-estoque-page.ct-estoque-page a.ct-estoque-btn.bg-\[\#102a83\] span { color: #fff !important; }
 
   /* Formulário */
   html body .ct-estoque-page.ct-estoque-page section.ct-clean-card :is(input:not([type=checkbox]), select) {
-    font-size: 18px !important; min-height: 34px !important; padding: 5px 10px !important; border: 1px solid #c9d8f0 !important; border-radius: 8px !important;
+    font-size: var(--ct-font-subtitle) !important; min-height: 34px !important; padding: 5px 10px !important; border: 1px solid #c9d8f0 !important; border-radius: 8px !important;
   }
-  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card input + p { font-size: 16px !important; font-weight: 500 !important; }
-  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card label { font-size: 17px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page section.ct-clean-card :is(input:not([type=checkbox]), select) {
+    font-size: 18px !important;
+  }
+  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card input + p { font-size: var(--ct-font-body) !important; font-weight: 500 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page section.ct-clean-card input + p { font-size: 16px !important;
+  }
+  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card label { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page section.ct-clean-card label { font-size: 17px !important;
+  }
   html body .ct-estoque-page.ct-estoque-page section.ct-clean-card:not(.ct-estoque-header) > button.bg-emerald-700 {
-    font-size: 16px !important; font-weight: 600 !important; min-height: 30px !important; padding: 4px 16px !important; border-radius: 8px !important;
+    font-size: var(--ct-font-body) !important; font-weight: 600 !important; min-height: 30px !important; padding: 4px 16px !important; border-radius: 8px !important;
+  }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page section.ct-clean-card:not(.ct-estoque-header) > button.bg-emerald-700 {
+    font-size: 16px !important;
   }
 
   /* Filtro Todas / Rio Claro / Araras */
   html body .ct-estoque-page.ct-estoque-page .rounded-xl.bg-slate-100.p-1 { margin-top: 4px; }
-  html body .ct-estoque-page.ct-estoque-page .rounded-xl.bg-slate-100.p-1 > button { font-size: 16px !important; min-height: 30px !important; padding: 2px 12px !important; }
+  html body .ct-estoque-page.ct-estoque-page .rounded-xl.bg-slate-100.p-1 > button { font-size: var(--ct-font-body) !important; min-height: 30px !important; padding: 2px 12px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .rounded-xl.bg-slate-100.p-1 > button { font-size: 16px !important;
+  }
 
   /* Cartão de necessidade */
   html body .ct-estoque-page.ct-estoque-page .ct-need-card { padding: 10px 12px !important; border: 1px solid #e1e6f0 !important; border-radius: 10px !important; box-shadow: none !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-need-card .ct-need-line1 { font-size: 17px !important; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body .ct-estoque-page.ct-estoque-page .ct-need-card .ct-need-line1 { font-size: var(--ct-font-body) !important; width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-need-card .ct-need-line1 { font-size: 17px !important;
+  }
   html body .ct-estoque-page.ct-estoque-page .ct-need-card > div:first-child > div { flex-basis: 100%; }
-  html body .ct-estoque-page.ct-estoque-page .ct-need-card .ct-need-line1 > span { font-size: 17px !important; }
+  html body .ct-estoque-page.ct-estoque-page .ct-need-card .ct-need-line1 > span { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-need-card .ct-need-line1 > span { font-size: 17px !important;
+  }
   /* Igual ao Hoje: conteúdo 16 (nome, telefone, observação); apoio 14 cinza (loja, vendedor, data) */
-  html body .ct-estoque-page.ct-estoque-page .ct-need-card p:not(.ct-need-line1) { font-size: 17px !important; margin-top: 4px !important; color: #182443; }
-  html body .ct-estoque-page.ct-estoque-page .ct-need-card p:is(.text-slate-500, .text-slate-400) { font-size: 16px !important; color: #65718a !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-need-card p.text-amber-700 { color: #854f0b !important; font-size: 16px !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-need-card .rounded-full { font-size: 14px !important; padding: 1px 8px !important; }
+  html body .ct-estoque-page.ct-estoque-page .ct-need-card p:not(.ct-need-line1) { font-size: var(--ct-font-body) !important; margin-top: 4px !important; color: #182443; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-need-card p:not(.ct-need-line1) { font-size: 17px !important;
+  }
+  html body .ct-estoque-page.ct-estoque-page .ct-need-card p:is(.text-slate-500, .text-slate-400) { font-size: var(--ct-font-body) !important; color: #65718a !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-need-card p:is(.text-slate-500, .text-slate-400) { font-size: 16px !important;
+  }
+  html body .ct-estoque-page.ct-estoque-page .ct-need-card p.text-amber-700 { color: #854f0b !important; font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-need-card p.text-amber-700 { font-size: 16px !important;
+  }
+  html body .ct-estoque-page.ct-estoque-page .ct-need-card .rounded-full { font-size: var(--ct-font-caption) !important; padding: 1px 8px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-need-card .rounded-full { font-size: 14px !important;
+  }
   html body .ct-estoque-page.ct-estoque-page .ct-need-card .space-y-3 { margin-top: 10px !important; }
   html body .ct-estoque-page.ct-estoque-page .ct-need-actions { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px !important; }
   html body .ct-estoque-page.ct-estoque-page .ct-need-actions > button {
-    font-size: 16px !important; font-weight: 600 !important; min-height: 30px !important; padding: 4px 6px !important;
+    font-size: var(--ct-font-body) !important; font-weight: 600 !important; min-height: 30px !important; padding: 4px 6px !important;
     border-radius: 8px !important; white-space: nowrap;
     display: inline-flex !important; align-items: center; justify-content: center; text-align: center;
+  }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page .ct-need-actions > button {
+    font-size: 16px !important;
   }
   html body .ct-estoque-page.ct-estoque-page .ct-need-actions > button:is(:nth-child(n+4)) {
     background: #fff !important; border: 1px solid #c9d8f0 !important; color: #102a83 !important; font-weight: 500 !important;
   }
   html body .ct-estoque-page.ct-estoque-page .ct-need-actions > button.ct-need-text { display: inline-flex !important; align-items: center; justify-content: center; }
   html body .ct-estoque-page.ct-estoque-page .ct-need-actions > button.ct-need-danger { color: #b12532 !important; border-color: #f1c4c8 !important; }
-  html body .ct-estoque-page.ct-estoque-page .ct-need-edit-mobile { display: none !important; }
 
   /* Listas vazias */
-  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card p.rounded-xl { font-size: 16px !important; padding: 10px 12px !important; }
+  html body .ct-estoque-page.ct-estoque-page section.ct-clean-card p.rounded-xl { font-size: var(--ct-font-body) !important; padding: 10px 12px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-estoque-page.ct-estoque-page section.ct-clean-card p.rounded-xl { font-size: 16px !important;
+  }
   html body .ct-estoque-page.ct-estoque-page .ct-estoque-trio { gap: 12px !important; }
 }
 
 /* 4. Compras: mesmo padrão do Hoje e do Estoque */
 @media (max-width: 767px) {
-  html body .ct-compras-module.ct-compras-module .ct-compras-title { font-size: 24px !important; margin: 0 0 10px !important; color: #102a83 !important; }
+  html body .ct-compras-module.ct-compras-module .ct-compras-title { font-size: var(--ct-font-page-title) !important; margin: 0 0 10px !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module .ct-compras-title { font-size: 24px !important;
+  }
 
   /* Abas 1–5: botões de 13 px; a aba aberta fica azul preenchida */
   html body main .ct-clean-module-tabs { gap: 6px !important; padding: 0 0 10px !important; margin-bottom: 12px !important; }
   html body main .ct-clean-module-tabs > a {
-    font-size: 16px !important; font-weight: 500 !important; min-height: 30px !important; padding: 4px 12px !important;
+    font-size: var(--ct-font-body) !important; font-weight: 500 !important; min-height: 30px !important; padding: 4px 12px !important;
     border: 1px solid #c9d8f0 !important; border-radius: 8px !important; background: #fff !important; color: #102a83 !important; white-space: nowrap;
+  }
+  html body:where(:has(.ct-motorista-page)) main .ct-clean-module-tabs > a {
+    font-size: 16px !important;
   }
   html body main .ct-clean-module-tabs > a[aria-current=page] { background: #102a83 !important; border-color: #102a83 !important; color: #fff !important; font-weight: 600 !important; }
 
   /* Contadores */
   html body .ct-compras-module.ct-compras-module .ct-compras-counts { grid-template-columns: 1fr 1fr !important; gap: 8px !important; }
   html body .ct-compras-module.ct-compras-module .ct-compras-count { background: #fff !important; border: 1px solid #c9d8f0 !important; border-radius: 12px !important; box-shadow: none !important; padding: 10px 14px !important; }
-  html body .ct-compras-module.ct-compras-module .ct-compras-count > p:first-child { font-size: 24px !important; line-height: 1.1 !important; font-weight: 600 !important; color: #102a83 !important; }
+  html body .ct-compras-module.ct-compras-module .ct-compras-count > p:first-child { font-size: var(--ct-font-page-title) !important; line-height: 1.1 !important; font-weight: 600 !important; color: #102a83 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module .ct-compras-count > p:first-child { font-size: 24px !important;
+  }
   html body .ct-compras-module.ct-compras-module .ct-compras-count.is-urgent > p:first-child { color: #b12532 !important; }
-  html body .ct-compras-module.ct-compras-module .ct-compras-count > p:last-child { font-size: 16px !important; margin-top: 2px !important; color: #65718a !important; white-space: nowrap; }
+  html body .ct-compras-module.ct-compras-module .ct-compras-count > p:last-child { font-size: var(--ct-font-body) !important; margin-top: 2px !important; color: #65718a !important; white-space: nowrap; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module .ct-compras-count > p:last-child { font-size: 16px !important;
+  }
 
   /* Quadros: brancos com faixa azul clara no título (etapa 1, 2, 3...) */
   html body .ct-compras-module.ct-compras-module article:not(.ct-compras-count):is(.ct-clean-card, .rounded-3xl) {
@@ -276,59 +379,114 @@
   html body .ct-compras-module.ct-compras-module article:not(.ct-compras-count):is(.ct-clean-card, .rounded-3xl) > div:first-child {
     margin: -12px -14px 12px !important; padding: 8px 14px !important; background: #eef5ff; border-bottom: 1px solid #c9d8f0; align-items: center !important;
   }
-  html body .ct-compras-module.ct-compras-module :is(article, section) p.text-blue-700:first-child { font-size: 16px !important; font-weight: 500 !important; color: #65718a !important; }
-  :root:root body .ct-compras-module.ct-compras-module :is(article, section) h2 { margin-top: 0 !important; font-size: 20px !important; font-weight: 600 !important; color: #102a83 !important; }
-  html body .ct-compras-module.ct-compras-module :is(article, section) :is(h2 + p, p.text-slate-600) { font-size: 16px !important; line-height: 1.4 !important; color: #65718a !important; }
+  html body .ct-compras-module.ct-compras-module :is(article, section) p.text-blue-700:first-child { font-size: var(--ct-font-body) !important; font-weight: 500 !important; color: #65718a !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module :is(article, section) p.text-blue-700:first-child { font-size: 16px !important;
+  }
+  :root:root body .ct-compras-module.ct-compras-module :is(article, section) h2 { margin-top: 0 !important; font-size: var(--ct-font-section-title) !important; font-weight: 600 !important; color: #102a83 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module :is(article, section) h2 { font-size: 20px !important;
+  }
+  html body .ct-compras-module.ct-compras-module :is(article, section) :is(h2 + p, p.text-slate-600) { font-size: var(--ct-font-body) !important; line-height: 1.4 !important; color: #65718a !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module :is(article, section) :is(h2 + p, p.text-slate-600) { font-size: 16px !important;
+  }
 
   /* Lista de fornecedores: nome 16, como as linhas do Hoje */
   html body .ct-compras-module.ct-compras-module .ct-compras-list { border-color: #e1e6f0 !important; border-radius: 10px !important; }
   html body .ct-compras-module.ct-compras-module .ct-compras-list > button {
-    font-size: 17px !important; font-weight: 400 !important; min-height: 44px !important; padding: 8px 12px !important; border-radius: 0 !important; white-space: normal;
+    font-size: var(--ct-font-body) !important; font-weight: 400 !important; min-height: 44px !important; padding: 8px 12px !important; border-radius: 0 !important; white-space: normal;
   }
-  html body .ct-compras-module.ct-compras-module .ct-compras-list > button > span:first-child { font-size: 17px !important; font-weight: 600 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
-  html body .ct-compras-module.ct-compras-module .ct-compras-list .rounded-full { font-size: 14px !important; padding: 1px 8px !important; }
-  html body .ct-compras-module.ct-compras-module .ct-compras-list > p { font-size: 16px !important; }
-  html body .ct-compras-module.ct-compras-module label { font-size: 16px !important; font-weight: 600 !important; color: #182443 !important; }
-  html body .ct-compras-module.ct-compras-module label > span.font-normal { font-size: 16px !important; font-weight: 400 !important; color: #65718a !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module .ct-compras-list > button {
+    font-size: 17px !important;
+  }
+  html body .ct-compras-module.ct-compras-module .ct-compras-list > button > span:first-child { font-size: var(--ct-font-body) !important; font-weight: 600 !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module .ct-compras-list > button > span:first-child { font-size: 17px !important;
+  }
+  html body .ct-compras-module.ct-compras-module .ct-compras-list .rounded-full { font-size: var(--ct-font-caption) !important; padding: 1px 8px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module .ct-compras-list .rounded-full { font-size: 14px !important;
+  }
+  html body .ct-compras-module.ct-compras-module .ct-compras-list > p { font-size: var(--ct-font-body) !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module .ct-compras-list > p { font-size: 16px !important;
+  }
+  html body .ct-compras-module.ct-compras-module label { font-size: var(--ct-font-body) !important; font-weight: 600 !important; color: #182443 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module label { font-size: 16px !important;
+  }
+  html body .ct-compras-module.ct-compras-module label > span.font-normal { font-size: var(--ct-font-body) !important; font-weight: 400 !important; color: #65718a !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-compras-module.ct-compras-module label > span.font-normal { font-size: 16px !important;
+  }
 }
 
 /* Avisos (Hoje, celular e desktop): loja em etiquetas no canto superior direito, Pendente abaixo */
 html body .ct-notice-row { align-items: flex-start !important; }
 html body .ct-notice-side { flex: none; display: flex; flex-direction: row; align-items: center; gap: 4px; }
 html body .ct-notice-tags { display: flex; gap: 4px; }
-html body .ct-notice-tag { display: inline-flex; align-items: center; font-size: 10px !important; font-weight: 500; line-height: 1.4; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+html body .ct-notice-tag { display: inline-flex; align-items: center; font-size: var(--ct-font-caption) !important; font-weight: 500; line-height: 1.4; padding: 1px 8px; border-radius: 999px; white-space: nowrap; }
+html body:where(:has(.ct-motorista-page)) .ct-notice-tag { font-size: 10px !important;
+}
 html body .ct-notice-tag.is-araras { background: #fff4c2; color: #854f0b; }
 html body .ct-notice-tag.is-rio-claro { background: #e7f6ec; color: #166534; }
 html body .ct-notice-row .ct-notice-date { padding-top: 2px; }
-html body .ct-notice-side .ct-notice-stamp { align-self: center !important; font-size: 10px !important; padding: 1px 8px !important; line-height: 1.4 !important; }
+html body .ct-notice-side .ct-notice-stamp { align-self: center !important; font-size: var(--ct-font-caption) !important; padding: 1px 8px !important; line-height: 1.4 !important; }
+html body:where(:has(.ct-motorista-page)) .ct-notice-side .ct-notice-stamp { font-size: 10px !important;
+}
 /* 18/11: linhas dos avisos mais leves — título 14, subtítulo e data 13 */
-html body .ct-notice-row.ct-notice-row .ct-notice-date { font-size: 11px !important; font-weight: 400 !important; color: #65718a !important; }
-html body .ct-notice-row.ct-notice-row .ct-notice-headline { font-size: 11px !important; font-weight: 600 !important; line-height: 1.3 !important; }
-html body .ct-notice-row.ct-notice-row .ct-notice-subline { font-size: 11px !important; font-weight: 400 !important; color: #65718a !important; line-height: 1.3 !important; }
+html body .ct-notice-row.ct-notice-row .ct-notice-date { font-size: var(--ct-font-caption) !important; font-weight: 400 !important; color: #65718a !important; }
+html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row .ct-notice-date { font-size: 11px !important;
+}
+html body .ct-notice-row.ct-notice-row .ct-notice-headline { font-size: var(--ct-font-caption) !important; font-weight: 600 !important; line-height: 1.3 !important; }
+html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row .ct-notice-headline { font-size: 11px !important;
+}
+html body .ct-notice-row.ct-notice-row .ct-notice-subline { font-size: var(--ct-font-caption) !important; font-weight: 400 !important; color: #65718a !important; line-height: 1.3 !important; }
+html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row .ct-notice-subline { font-size: 11px !important;
+}
 /* 18/11 (desktop): Avisos no mesmo padrão das linhas do Hoje — data 14, título 16, subtítulo 14, etiquetas 13 */
 @media (min-width: 768px) {
   html body .ct-notice-row.ct-notice-row.ct-notice-row { padding: 10px 0 !important; gap: 12px !important; }
-  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-date { font-size: 14px !important; font-weight: 600 !important; color: #102a83 !important; min-width: 52px; }
-  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-headline { font-size: 16px !important; font-weight: 500 !important; color: #182443 !important; line-height: 1.4 !important; }
-  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-subline { font-size: 14px !important; line-height: 1.4 !important; }
+  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-date { font-size: var(--ct-font-caption) !important; font-weight: 600 !important; color: #102a83 !important; min-width: 52px; }
+  html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-date { font-size: 14px !important;
+  }
+  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-headline { font-size: var(--ct-font-body) !important; font-weight: 500 !important; color: #182443 !important; line-height: 1.4 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-headline { font-size: 16px !important;
+  }
+  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-subline { font-size: var(--ct-font-caption) !important; line-height: 1.4 !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-subline { font-size: 14px !important;
+  }
   html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-tag,
-  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-side .ct-notice-stamp { font-size: 13px !important; padding: 2px 10px !important; }
+  html body .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-side .ct-notice-stamp { font-size: var(--ct-font-caption) !important; padding: 2px 10px !important; }
+  html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-tag,html body:where(:has(.ct-motorista-page)) .ct-notice-row.ct-notice-row.ct-notice-row .ct-notice-side .ct-notice-stamp { font-size: 13px !important;
+  }
 }
 
 /* 4.3 Pedidos enviados (e Recebidos, que usam as mesmas linhas): nome 14, datas 13, etiquetas 12 */
 @media (max-width: 767px) {
   :root:root body .ct-compras-tab .ct-sent-count { padding: 10px 14px !important; border-radius: 12px !important; }
-  :root:root body .ct-compras-tab .ct-sent-count > p { font-size: 16px !important; color: #65718a !important; }
-  :root:root body .ct-compras-tab .ct-clean-exceptions > strong { font-size: 16px !important; font-weight: 600 !important; color: #b12532 !important; }
-  :root:root body .ct-compras-tab .ct-clean-exceptions button { font-size: 17px !important; font-weight: 600 !important; padding: 0 !important; min-height: 0 !important; white-space: normal !important; text-align: left; border: 0 !important; background: none !important; }
-  :root:root body .ct-compras-tab .ct-clean-exceptions small { font-size: 16px !important; color: #b12532 !important; }
+  :root:root body .ct-compras-tab .ct-sent-count > p { font-size: var(--ct-font-body) !important; color: #65718a !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab .ct-sent-count > p { font-size: 16px !important;
+  }
+  :root:root body .ct-compras-tab .ct-clean-exceptions > strong { font-size: var(--ct-font-body) !important; font-weight: 600 !important; color: #b12532 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab .ct-clean-exceptions > strong { font-size: 16px !important;
+  }
+  :root:root body .ct-compras-tab .ct-clean-exceptions button { font-size: var(--ct-font-body) !important; font-weight: 600 !important; padding: 0 !important; min-height: 0 !important; white-space: normal !important; text-align: left; border: 0 !important; background: none !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab .ct-clean-exceptions button { font-size: 17px !important;
+  }
+  :root:root body .ct-compras-tab .ct-clean-exceptions small { font-size: var(--ct-font-body) !important; color: #b12532 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab .ct-clean-exceptions small { font-size: 16px !important;
+  }
   :root:root body .ct-compras-tab .ct-sent-count strong.text-\[\#b12532\] { color: #b12532 !important; }
-  :root:root body .ct-compras-tab h3.ct-notice-scope { font-size: 17px !important; font-weight: 600 !important; color: #102a83 !important; margin: 4px 0 0 !important; }
+  :root:root body .ct-compras-tab h3.ct-notice-scope { font-size: var(--ct-font-body) !important; font-weight: 600 !important; color: #102a83 !important; margin: 4px 0 0 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab h3.ct-notice-scope { font-size: 17px !important;
+  }
   :root:root body .ct-compras-tab .ct-row { padding: 8px 12px !important; border-radius: 10px !important; gap: 8px !important; align-items: center !important; }
-  :root:root body .ct-compras-tab .ct-row strong { font-size: 17px !important; font-weight: 600 !important; line-height: 1.3 !important; }
-  :root:root body .ct-compras-tab .ct-row small { font-size: 16px !important; line-height: 1.35 !important; color: #65718a !important; }
-  :root:root body .ct-compras-tab .ct-row .ct-notice-stamp { font-size: 14px !important; padding: 1px 8px !important; line-height: 1.4 !important; }
-  :root:root body .ct-compras-tab p.text-slate-500 { font-size: 16px !important; }
+  :root:root body .ct-compras-tab .ct-row strong { font-size: var(--ct-font-body) !important; font-weight: 600 !important; line-height: 1.3 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab .ct-row strong { font-size: 17px !important;
+  }
+  :root:root body .ct-compras-tab .ct-row small { font-size: var(--ct-font-body) !important; line-height: 1.35 !important; color: #65718a !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab .ct-row small { font-size: 16px !important;
+  }
+  :root:root body .ct-compras-tab .ct-row .ct-notice-stamp { font-size: var(--ct-font-caption) !important; padding: 1px 8px !important; line-height: 1.4 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab .ct-row .ct-notice-stamp { font-size: 14px !important;
+  }
+  :root:root body .ct-compras-tab p.text-slate-500 { font-size: var(--ct-font-body) !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-compras-tab p.text-slate-500 { font-size: 16px !important;
+  }
 }
 
 /* 4.3 Pedidos enviados no celular: duas colunas (Enviados | Atrasados), compactas — pedido da Ciça em 18/11 */
@@ -336,30 +494,43 @@ html body .ct-notice-row.ct-notice-row .ct-notice-subline { font-size: 11px !imp
   :root:root body .ct-sent-mobile { margin-top: 4px; }
   :root:root body .ct-sent-mobile .ct-sent-mobile-filter {
     display: block; margin: 0 0 8px auto; width: auto !important; min-height: 30px !important; padding: 2px 26px 2px 10px !important;
-    font-size: 16px !important; color: #102a83; border: 1px solid #c9d8f0 !important; border-radius: 8px !important; background-color: #fff;
+    font-size: var(--ct-font-body) !important; color: #102a83; border: 1px solid #c9d8f0 !important; border-radius: 8px !important; background-color: #fff;
+  }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-sent-mobile .ct-sent-mobile-filter {
+    font-size: 16px !important;
   }
   :root:root body .ct-sent-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
   :root:root body .ct-sent-cols.is-single { grid-template-columns: 1fr; }
   :root:root body .ct-sent-mobile-filters { display: flex; justify-content: flex-end; gap: 6px; margin: 0 0 8px; }
   :root:root body .ct-sent-mobile-filters .ct-sent-mobile-filter { margin: 0 !important; }
-  :root:root body .ct-sent-cols h3 { margin: 0 0 5px !important; font-size: 14px !important; font-weight: 600 !important; color: #102a83 !important; }
+  :root:root body .ct-sent-cols h3 { margin: 0 0 5px !important; font-size: var(--ct-font-caption) !important; font-weight: 600 !important; color: #102a83 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-sent-cols h3 { font-size: 14px !important;
+  }
   :root:root body .ct-sent-cols h3.is-late { color: #b12532 !important; }
   :root:root body .ct-sent-card {
     display: block; width: 100%; text-align: left; margin: 0 0 5px; padding: 5px 7px !important; min-height: 0 !important;
     background: #fff !important; border: 1px solid #e1e6f0 !important; border-radius: 8px !important; white-space: normal !important; font-weight: 400 !important;
   }
   :root:root body .ct-sent-card.is-late { border-color: #f1c4c8 !important; }
-  :root:root body .ct-sent-card b { display: block; font-size: 14px; font-weight: 500; line-height: 1.3; color: #182443; overflow-wrap: anywhere; }
+  :root:root body .ct-sent-card b { display: block; font-size: var(--ct-font-caption); font-weight: 500; line-height: 1.3; color: #182443; overflow-wrap: anywhere; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-sent-card b { font-size: 14px;
+  }
   :root:root body .ct-sent-tags { display: flex; flex-wrap: wrap; gap: 3px; margin: 3px 0 2px; }
-  :root:root body .ct-sent-tag { font-size: 12px; line-height: 1.6; padding: 0 5px; border-radius: 999px; }
+  :root:root body .ct-sent-tag { font-size: var(--ct-font-caption); line-height: 1.6; padding: 0 5px; border-radius: 999px; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-sent-tag { font-size: 12px;
+  }
   :root:root body .ct-sent-tag.is-store { border: 1px solid #c9d8f0; color: #102a83; }
   :root:root body .ct-sent-tag.is-ct { background: #e7f6ec; color: #166534; }
   :root:root body .ct-sent-tag.is-rod { background: #fff4c2; color: #854f0b; }
   :root:root body .ct-sent-tag.is-mcr { background: #ffe6d1; color: #9a4a0b; }
   :root:root body .ct-sent-tag.is-late { background: #fde8ea; color: #b12532; }
   :root:root body .ct-sent-tag.is-nodate { background: #fff4c2; color: #854f0b; }
-  :root:root body .ct-sent-card small { display: block; font-size: 13px; color: #65718a; }
-  :root:root body .ct-sent-empty { font-size: 17px !important; color: #65718a; }
+  :root:root body .ct-sent-card small { display: block; font-size: var(--ct-font-caption); color: #65718a; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-sent-card small { font-size: 13px;
+  }
+  :root:root body .ct-sent-empty { font-size: var(--ct-font-body) !important; color: #65718a; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-sent-empty { font-size: 17px !important;
+  }
 }
 
 /* 4.5 Rotativo: escala do Fluxo */
@@ -372,23 +543,44 @@ html body .ct-notice-row.ct-notice-row .ct-notice-subline { font-size: 11px !imp
   :root:root body main:where(:not(:has(.ct-motorista-page))) .ct-clean-metric > span { font-size: 16px !important; }
   /* Motorista: escala anterior, sem mudança (19/11) */
   :root:root body main:where(:has(.ct-motorista-page)) .ct-clean-metric > span { font-size: 11px !important; }
-  :root:root body .ct-rt-heading > p, :root:root body .ct-rt-help, :root:root body .ct-rt-step, :root:root body .ct-rt-alert { font-size: 16px !important; }
-  :root:root body .ct-rt-flow > li { font-size: 16px !important; padding: 6px 10px !important; border-radius: 8px !important; }
-  :root:root body .ct-rt-summary { font-size: 20px !important; min-height: 34px !important; }
-  :root:root body .ct-rt-primary { font-size: 16px !important; min-height: 30px !important; padding: 4px 12px !important; border-radius: 8px !important; }
-  :root:root body .ct-rt-erp-head strong { font-size: 17px !important; }
-  :root:root body .ct-rt-erp-head small { font-size: 14px !important; }
-  :root:root body :is(.ct-rt-card, .ct-std-card) :is(p, li, td, th, span, small, label) { font-size: 16px; }
+  :root:root body .ct-rt-heading > p, :root:root body .ct-rt-help, :root:root body .ct-rt-step, :root:root body .ct-rt-alert { font-size: var(--ct-font-body) !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-rt-heading > p,:root:root body:where(:has(.ct-motorista-page)) .ct-rt-help,:root:root body:where(:has(.ct-motorista-page)) .ct-rt-step,:root:root body:where(:has(.ct-motorista-page)) .ct-rt-alert { font-size: 16px !important;
+  }
+  :root:root body .ct-rt-flow > li { font-size: var(--ct-font-body) !important; padding: 6px 10px !important; border-radius: 8px !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-rt-flow > li { font-size: 16px !important;
+  }
+  :root:root body .ct-rt-summary { font-size: var(--ct-font-section-title) !important; min-height: 34px !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-rt-summary { font-size: 20px !important;
+  }
+  :root:root body .ct-rt-primary { font-size: var(--ct-font-body) !important; min-height: 30px !important; padding: 4px 12px !important; border-radius: 8px !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-rt-primary { font-size: 16px !important;
+  }
+  :root:root body .ct-rt-erp-head strong { font-size: var(--ct-font-body) !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-rt-erp-head strong { font-size: 17px !important;
+  }
+  :root:root body .ct-rt-erp-head small { font-size: var(--ct-font-caption) !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-rt-erp-head small { font-size: 14px !important;
+  }
+  :root:root body :is(.ct-rt-card, .ct-std-card) :is(p, li, td, th, span, small, label) { font-size: var(--ct-font-body); }
+  :root:root body:where(:has(.ct-motorista-page)) :is(.ct-rt-card, .ct-std-card) :is(p, li, td, th, span, small, label) { font-size: 16px;
+  }
 }
 
 /* 5. Motorista (só visual, só tela do celular): o cartão da viagem usava Arial 11pt/10pt.
    Passa para Roboto na escala do Fluxo. O agendamento e o conteúdo não mudam; a impressão não é afetada. */
 @media screen and (max-width: 767px) {
-  :root:root body main .font-\[Arial\] { font-family: inherit !important; font-size: 11px !important; line-height: 1.4 !important; }
-  :root:root body main .font-\[Arial\] > p:first-child { font-size: 12px !important; font-weight: 600 !important; }
-  :root:root body main .font-\[Arial\] :is(p, span, strong, b, a) { font-size: inherit !important; }
-  :root:root body main .font-\[Arial\] > p:first-child { font-size: 12px !important; }
-  :root:root body main p.font-\[Arial\], :root:root body main .font-\[Arial\] p.font-\[Arial\] { font-size: 10px !important; }
+  :root:root body main .font-\[Arial\] { font-family: inherit !important; line-height: 1.4 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) main .font-\[Arial\] { font-size: 11px !important;
+  }
+  :root:root body main .font-\[Arial\] > p:first-child { font-weight: 600 !important; }
+  :root:root body:where(:has(.ct-motorista-page)) main .font-\[Arial\] > p:first-child { font-size: 12px !important;
+  }
+  :root:root body:where(:has(.ct-motorista-page)) main .font-\[Arial\] :is(p, span, strong, b, a) { font-size: inherit !important;
+  }
+  :root:root body:where(:has(.ct-motorista-page)) main .font-\[Arial\] > p:first-child { font-size: 12px !important;
+  }
+  :root:root body:where(:has(.ct-motorista-page)) main p.font-\[Arial\],:root:root body:where(:has(.ct-motorista-page)) main .font-\[Arial\] p.font-\[Arial\] { font-size: 10px !important;
+  }
 }
 
 /* 6. Agenda: escala do Fluxo */
@@ -408,18 +600,24 @@ html body .ct-notice-row.ct-notice-row .ct-notice-subline { font-size: 11px !imp
 /* Agenda (celular): etiquetas do compromisso lado a lado e botões compactos */
 @media (max-width: 767px) {
   :root:root body .ct-agenda-tags { display: flex; flex-wrap: wrap; gap: 4px; margin: 3px 0 1px; }
-  :root:root body .ct-agenda-tag { font-size: 13px !important; font-weight: 600; line-height: 1.5 !important; padding: 0 6px !important; border: 1px solid; border-radius: 999px; background: #fff; white-space: nowrap; }
+  :root:root body .ct-agenda-tag { font-size: var(--ct-font-caption) !important; font-weight: 600; line-height: 1.5 !important; padding: 0 6px !important; border: 1px solid; border-radius: 999px; background: #fff; white-space: nowrap; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-agenda-tag { font-size: 13px !important;
+  }
   /* 19/11: Agenda Timoni = etiqueta azul; Agenda Ciça = etiqueta amarela */
   :root:root body .ct-agenda-tag.is-timoni { color: #102a83; border-color: #9fbbe8; background: #eef5ff; }
   :root:root body .ct-agenda-tag.is-principal { color: #7a5200; border-color: #f0d19a; background: #fff4cc; }
   :root:root body .ct-agenda-time { font-weight: 600; color: #102a83; margin-right: 4px; }
   :root:root body .ct-agenda-tag.is-done { color: #166534; border-color: #bfe3cb; background: #e7f6ec; }
-  :root:root body .ct-clean-agenda .ct-agenda-side :is(button, a)[class*="min-h-11"] { min-height: 18px !important; height: 18px !important; padding: 0 5px !important; font-size: 12px !important; line-height: 1 !important; border-radius: 5px !important; }
+  :root:root body .ct-clean-agenda .ct-agenda-side :is(button, a)[class*="min-h-11"] { min-height: 18px !important; height: 18px !important; padding: 0 5px !important; font-size: var(--ct-font-caption) !important; line-height: 1 !important; border-radius: 5px !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-clean-agenda .ct-agenda-side :is(button, a)[class*="min-h-11"] { font-size: 12px !important;
+  }
   :root:root body .ct-clean-agenda .ct-agenda-side > div { gap: 4px !important; }
   :root:root body .ct-clean-agenda .ct-agenda-tags { margin: 3px 0 0 !important; justify-content: flex-start; }
   /* cartão do compromisso mais largo: menos margem interna */
   :root:root body .ct-clean-agenda div.relative.flex.rounded-xl { padding: 6px 8px !important; gap: 8px !important; }
-  :root:root body .ct-clean-agenda div.relative.flex.rounded-xl p.flex { font-size: 14px !important; }
+  :root:root body .ct-clean-agenda div.relative.flex.rounded-xl p.flex { font-size: var(--ct-font-caption) !important; }
+  :root:root body:where(:has(.ct-motorista-page)) .ct-clean-agenda div.relative.flex.rounded-xl p.flex { font-size: 14px !important;
+  }
   :root:root body .ct-clean-agenda section, :root:root body .ct-clean-agenda .rounded-2xl { padding-left: 6px !important; padding-right: 6px !important; }
 }
 

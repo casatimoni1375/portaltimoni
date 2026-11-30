@@ -20,9 +20,9 @@ export default function ReceivedOrders(){
   return()=>controller.abort();
  },[]);
  return <section className="ct-compras-tab ct-clean-card">
-  <div className="ct-clean-card-heading"><h2>Pedidos recebidos</h2><span className="text-base max-md:text-[12.5px] text-slate-500">Últimos 7 dias</span></div>
+  <div className="ct-clean-card-heading"><h2>Pedidos recebidos</h2><span className="text-base max-md:text-xs text-slate-500">Últimos 7 dias</span></div>
   {error&&<p role="status" className="ct-notice-error">{error}</p>}
-  {!orders&&!error&&<p role="status" className="text-base max-md:text-[12.5px] text-slate-500">Carregando recebidos…</p>}
+  {!orders&&!error&&<p role="status" className="text-base max-md:text-xs text-slate-500">Carregando recebidos…</p>}
   {/* Celular (18/11): lista única no formato de Pedidos enviados — etiquetas de loja e empresa, sem filtro. */}
   {orders&&<div className="ct-sent-mobile md:hidden">
    <div className="ct-sent-cols is-single"><div>
@@ -38,14 +38,14 @@ export default function ReceivedOrders(){
    {COLUMNS.map(column=>{
     const list=orders.filter(order=>order.unidade===column.key);
     return <div key={column.key} className="min-w-0">
-     <h3 className={`text-lg max-md:text-[14px] font-semibold ${column.ink}`}>{column.label} · {list.length}</h3>
+     <h3 className={`text-lg max-md:text-xs font-semibold ${column.ink}`}>{column.label} · {list.length}</h3>
      <div className="mt-2 grid gap-2">
       {list.map(order=><div key={order.id} className="ct-row rounded-xl bg-white px-3 py-2 md:flex md:items-center md:justify-between md:gap-3">
-       <strong className="block break-words text-lg max-md:text-[14px] text-[#182443]">{order.nome}</strong>
-       <small className="ct-row-line2 block shrink-0 text-base max-md:text-[12.5px] text-slate-500">Concluído em {order.data?new Date(order.data).toLocaleDateString("pt-BR"):"data não informada"}</small>
+       <strong className="block break-words text-lg max-md:text-xs text-[#182443]">{order.nome}</strong>
+       <small className="ct-row-line2 block shrink-0 text-base max-md:text-xs text-slate-500">Concluído em {order.data?new Date(order.data).toLocaleDateString("pt-BR"):"data não informada"}</small>
       </div>)}
      </div>
-     {list.length===0&&<p className="mt-2 text-base max-md:text-[12.5px] text-slate-500">Nenhum pedido recebido nos últimos 7 dias.</p>}
+     {list.length===0&&<p className="mt-2 text-base max-md:text-xs text-slate-500">Nenhum pedido recebido nos últimos 7 dias.</p>}
     </div>;
    })}
   </div>}

@@ -108,7 +108,7 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
       <div className="ct-clean-card-heading">
         <h2>Pedidos de compra</h2>
         <div className="ct-sent-search ml-auto mr-2 flex items-center gap-1 rounded-lg border border-[#c9d8f0] bg-white px-2 max-md:mr-0 max-md:mt-2 max-md:w-full">
-          <input type="search" value={busca} onChange={event => setBusca(event.target.value)} placeholder="Filtrar fornecedor" aria-label="Filtrar por fornecedor" className="w-56 bg-transparent py-1.5 text-[14px] text-[#182443] outline-none max-md:w-full" />
+          <input type="search" value={busca} onChange={event => setBusca(event.target.value)} placeholder="Filtrar fornecedor" aria-label="Filtrar por fornecedor" className="w-56 bg-transparent py-1.5 text-xs text-[#182443] outline-none max-md:w-full" />
           {busca && <button type="button" onClick={() => setBusca("")} aria-label="Limpar filtro" className="px-1 text-slate-400 hover:text-slate-600">×</button>}
         </div>
         <button type="button" onClick={() => void request.current?.run({ urgent: true, force: true })} disabled={loading} className="ct-clean-action">Atualizar lista</button>
@@ -116,11 +116,11 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
       {error && <p role="alert" className="ct-notice-error">{error}</p>}
       <div className={`mt-3 grid grid-cols-2 gap-3 sm:max-w-md max-md:!hidden${singleUnit ? " !hidden" : ""}`}>
         <div className="ct-sent-count rounded-xl border border-[#102a83]/40 bg-white px-4 py-3">
-          <p className="text-base max-md:text-[12.5px] text-slate-600">Enviados</p>
+          <p className="text-base max-md:text-xs text-slate-600">Enviados</p>
           <strong className="ct-clean-counter text-[#102a83]">{visibleOrders.length}</strong>
         </div>
         <div className="ct-sent-count is-late rounded-xl border border-[#b12532]/40 bg-white px-4 py-3">
-          <p className="text-base max-md:text-[12.5px] text-slate-600">Atrasados</p>
+          <p className="text-base max-md:text-xs text-slate-600">Atrasados</p>
           <strong className="ct-clean-counter text-[#b12532]">{lateCount}</strong>
         </div>
       </div>
@@ -161,16 +161,16 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
         // 18/11: etiquetas de cor da empresa (Casa Timoni verde, Rodini amarelo, MCR laranja) e da loja.
         const row = (key: string, name: string, line: string, onClick?: () => void, unidade?: string | null) => { const company = companyOf(name); return (
           <button type="button" key={key} onClick={onClick} className="ct-row ct-row-tagged block w-full rounded-xl border border-[#e1e6f0] bg-white px-3 py-2.5 text-left">
-            <span className="flex items-start justify-between gap-2"><strong className="block min-w-0 break-words text-[16px] text-[#182443]">{name}</strong>
+            <span className="flex items-start justify-between gap-2"><strong className="block min-w-0 break-words text-sm text-[#182443]">{name}</strong>
               <span className="ct-sent-tags shrink-0">{multiUnit && unidade && <span className="ct-sent-tag is-store">{unidade === "araras" ? "Araras" : "Rio Claro"}</span>}{company && <span className={`ct-sent-tag is-${company.tone}`}>{company.label}</span>}</span></span>
-            <small className="ct-row-line2 block text-[14px] text-slate-500">{line}</small>
+            <small className="ct-row-line2 block text-xs text-slate-500">{line}</small>
           </button>
         ); };
         const column = (title: string, count: string | number, tone: string, items: import("react").ReactNode, empty: boolean) => (
           <div className="min-w-0">
             <div className={`ct-sent-count rounded-xl border bg-white px-4 py-3 ${tone}`}><p className="text-base">{title}</p><strong className="ct-clean-counter">{count}</strong></div>
             <div className="mt-3 grid gap-2">{items}</div>
-            {empty && <p className="mt-2 text-[14px] text-slate-500">Nenhum pedido.</p>}
+            {empty && <p className="mt-2 text-xs text-slate-500">Nenhum pedido.</p>}
           </div>
         );
         return (
@@ -186,22 +186,22 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
           const orders = visibleOrders.filter((order) => order.unidade === currentUnit);
           return (
             <div key={currentUnit} className="min-w-0">
-              <h3 className="ct-notice-scope text-lg max-md:text-[14px]">{unitLabel(currentUnit)} · {orders.length}</h3>
+              <h3 className="ct-notice-scope text-lg max-md:text-xs">{unitLabel(currentUnit)} · {orders.length}</h3>
               <div className="mt-2 grid gap-2">
                 {orders.map((order) => (
                   <div key={order.id} className={`ct-row flex items-start justify-between gap-3 rounded-xl border bg-white px-3 py-3 ${orderTone(order)}`}>
                     <div className="min-w-0">
-                      <strong className="block break-words text-lg max-md:text-[14px] text-[#182443]">{order.nome}</strong>
-                      <small className="block text-base max-md:text-[12.5px] text-slate-500 md:hidden">Enviado: {dateOnly(order.enviadoEm)}</small>
-                      <small className="block text-base max-md:text-[12.5px] text-slate-500 md:hidden">Data prevista: {order.previsaoEntrega ? dateOnly(order.previsaoEntrega) : "Sem data"}</small>
+                      <strong className="block break-words text-lg max-md:text-xs text-[#182443]">{order.nome}</strong>
+                      <small className="block text-base max-md:text-xs text-slate-500 md:hidden">Enviado: {dateOnly(order.enviadoEm)}</small>
+                      <small className="block text-base max-md:text-xs text-slate-500 md:hidden">Data prevista: {order.previsaoEntrega ? dateOnly(order.previsaoEntrega) : "Sem data"}</small>
                       <small className="ct-row-line2 hidden md:block">Enviado {dateOnly(order.enviadoEm)} · previsto {order.previsaoEntrega ? dateOnly(order.previsaoEntrega) : "sem data"}</small>
                     </div>
                     {isLate(order) ? <span className="ct-notice-stamp ct-stamp-late shrink-0">Atrasado</span> : !order.previsaoEntrega ? <span className="ct-notice-stamp ct-stamp-nodate shrink-0">Sem data</span> : null}
                   </div>
                 ))}
               </div>
-              {!loading && !orders.length && <p className="mt-2 text-base max-md:text-[12.5px] text-slate-500">Nenhum pedido enviado.</p>}
-              {loading && <p className="mt-2 text-base max-md:text-[12.5px] text-slate-500">Atualizando...</p>}
+              {!loading && !orders.length && <p className="mt-2 text-base max-md:text-xs text-slate-500">Nenhum pedido enviado.</p>}
+              {loading && <p className="mt-2 text-base max-md:text-xs text-slate-500">Atualizando...</p>}
             </div>
           );
         })}

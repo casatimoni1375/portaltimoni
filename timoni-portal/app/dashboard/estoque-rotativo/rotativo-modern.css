@@ -2,25 +2,34 @@
 .ct-rotativo { max-width: 1180px; margin: 0 auto; }
 
 .ct-rt-heading { display: grid; gap: 6px; }
-.ct-rt-back { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; color: var(--ct-clean-blue); font-size: 15px; text-decoration: underline; text-underline-offset: 3px; }
+.ct-rt-back { width: fit-content; min-height: 44px; display: inline-flex; align-items: center; color: var(--ct-clean-blue); font-size: var(--ct-font-body); text-decoration: underline; text-underline-offset: 3px; }
+:where(body:has(.ct-motorista-page)) .ct-rt-back { font-size: 15px; }
 main .ct-rotativo .ct-rt-heading h1 { color: var(--ct-clean-ink); margin: 0; font-weight: 600 !important; }
-.ct-rt-heading > p { color: var(--ct-clean-muted); margin: 0; font-size: 16px; }
+.ct-rt-heading > p { color: var(--ct-clean-muted); margin: 0; font-size: var(--ct-font-body); }
+:where(body:has(.ct-motorista-page)) .ct-rt-heading > p { font-size: 16px; }
 
 .ct-rt-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; list-style: none; margin: 0; padding: 0; }
-.ct-rt-flow > li { border: 1px solid var(--ct-clean-line); border-radius: 10px; background: #fff; color: var(--ct-clean-blue); font-size: 15px; padding: 10px 12px; }
+.ct-rt-flow > li { border: 1px solid var(--ct-clean-line); border-radius: 10px; background: #fff; color: var(--ct-clean-blue); font-size: var(--ct-font-body); padding: 10px 12px; }
+:where(body:has(.ct-motorista-page)) .ct-rt-flow > li { font-size: 15px; }
 
 .ct-rotativo .ct-rt-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 0; }
 
-.ct-rt-alert { border-radius: 9px; padding: 10px 14px; font-size: 15px; }
+.ct-rt-alert { border-radius: 9px; padding: 10px 14px; font-size: var(--ct-font-body); }
+
+:where(body:has(.ct-motorista-page)) .ct-rt-alert { font-size: 15px; }
 .ct-rt-ok { border: 1px solid #bfe3cd; background: #f1fbf4; color: #1f6b3d; }
 .ct-rt-error { border: 1px solid #f4b9bc; background: #fff0f0; color: #b12532; }
 
 .ct-rotativo .ct-rt-card { border: 1px solid var(--ct-clean-line); border-radius: 12px !important; background: #fff; box-shadow: none; padding: 18px 20px; min-width: 0; }
-.ct-rt-step { color: var(--ct-clean-muted); font-size: 14px !important; margin: 0; }
+.ct-rt-step { color: var(--ct-clean-muted); font-size: var(--ct-font-caption) !important; margin: 0; }
+:where(body:has(.ct-motorista-page)) .ct-rt-step { font-size: 14px !important; }
 main .ct-rotativo .ct-rt-title { color: var(--ct-clean-ink); font-weight: 600 !important; margin: 2px 0 0; }
-.ct-rt-summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--ct-clean-ink); font-size: 18px; font-weight: 600; }
+.ct-rt-summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; color: var(--ct-clean-ink); font-size: var(--ct-font-subtitle); font-weight: 600; }
+:where(body:has(.ct-motorista-page)) .ct-rt-summary { font-size: 18px; }
 
-.ct-rt-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 7px; background: var(--ct-clean-blue); color: #fff; font-size: 16px; font-weight: 600; padding: 8px 16px; white-space: nowrap; }
+.ct-rt-primary { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; border-radius: 7px; background: var(--ct-clean-blue); color: #fff; font-size: var(--ct-font-body); font-weight: 600; padding: 8px 16px; white-space: nowrap; }
+
+:where(body:has(.ct-motorista-page)) .ct-rt-primary { font-size: 16px; }
 .ct-rt-primary:hover { background: #0b1f66; }
 .ct-rt-primary:disabled, .ct-rotativo .ct-clean-action:disabled { opacity: .5; cursor: not-allowed; }
 
@@ -35,11 +44,14 @@ main .ct-rotativo .ct-rt-title { color: var(--ct-clean-ink); font-weight: 600 !i
 }
 
 /* Lançar no Bessani */
-.ct-rt-help { color: var(--ct-clean-muted); font-size: 15px; margin: 4px 0 0; }
+.ct-rt-help { color: var(--ct-clean-muted); font-size: var(--ct-font-body); margin: 4px 0 0; }
+:where(body:has(.ct-motorista-page)) .ct-rt-help { font-size: 15px; }
 .ct-rt-erp { border-top: 1px solid #edf0f6; padding-top: 14px; margin-top: 14px; display: grid; gap: 10px; }
 .ct-rt-erp-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
-.ct-rt-erp-head strong { display: block; color: var(--ct-clean-blue); font-size: 16px; }
-.ct-rt-erp-head small { color: var(--ct-clean-muted); font-size: 14px; }
+.ct-rt-erp-head strong { display: block; color: var(--ct-clean-blue); font-size: var(--ct-font-body); }
+:where(body:has(.ct-motorista-page)) .ct-rt-erp-head strong { font-size: 16px; }
+.ct-rt-erp-head small { color: var(--ct-clean-muted); font-size: var(--ct-font-caption); }
+:where(body:has(.ct-motorista-page)) .ct-rt-erp-head small { font-size: 14px; }
 .ct-rt-erp-table { width: 100%; min-width: 520px; border-collapse: collapse; }
 .ct-rotativo .ct-rt-erp-table :is(th, td) { padding: 8px 10px !important; border-bottom: 1px solid #edf0f6; text-align: left; }
 .ct-rt-erp-actions { display: flex; flex-wrap: wrap; gap: 8px; }

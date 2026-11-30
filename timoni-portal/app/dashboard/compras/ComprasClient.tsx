@@ -256,10 +256,10 @@ export default function ComprasClient() {
       <section className="ct-compras-header ct-clean-card ct-tone-card ct-tone-blue">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <p className="text-sm max-md:text-[11px] font-semibold text-blue-700">Módulo operacional</p>
-            <h1 className="mt-2 text-3xl max-md:text-[20px] font-semibold tracking-tight text-slate-950">Compras</h1>
+            <p className="text-sm max-md:text-xs font-semibold text-blue-700">Módulo operacional</p>
+            <h1 className="mt-2 text-3xl max-md:text-xl font-semibold tracking-tight text-slate-950">Compras</h1>
           </div>
-          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs max-md:text-[10px] font-semibold text-emerald-800">
+          <span className="rounded-full border border-emerald-200 bg-emerald-50 px-3 py-1 text-xs max-md:text-xs font-semibold text-emerald-800">
             Fluxo rápido
           </span>
         </div>
@@ -273,18 +273,18 @@ export default function ComprasClient() {
           ["Enviados — Araras", summary?.enviadosAraras],
         ].map(([label, value]) => (
           <article key={String(label)} className={`ct-compras-count rounded-2xl border border-slate-200 bg-white p-5 shadow-sm${label === "Atrasados" && Number(value) > 0 ? " is-urgent" : ""}`}>
-            <p className="text-3xl max-md:text-[20px] font-semibold text-slate-950">{loadingTrello ? "…" : value ?? "—"}</p>
-            <p className="mt-2 text-sm max-md:text-[11px] text-slate-600">{label}</p>
+            <p className="text-3xl max-md:text-xl font-semibold text-slate-950">{loadingTrello ? "…" : value ?? "—"}</p>
+            <p className="mt-2 text-sm max-md:text-xs text-slate-600">{label}</p>
           </article>
         ))}
       </section>
 
       {!trello.configured && !loadingTrello && (
         <section className="ct-clean-card ct-tone-card ct-tone-blue">
-          <h2 className="text-xl max-md:text-[15px] font-semibold text-slate-950">Conectar o Trello</h2>
+          <h2 className="text-xl max-md:text-sm font-semibold text-slate-950">Conectar o Trello</h2>
           <Link
             href="/dashboard/compras/configurar"
-            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-5 text-sm max-md:text-[11px] font-semibold text-white"
+            className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-5 text-sm max-md:text-xs font-semibold text-white"
           >
             Configurar Trello
           </Link>
@@ -295,15 +295,15 @@ export default function ComprasClient() {
         <article className="ct-compras-supplier ct-clean-card ct-tone-card ct-tone-blue">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
-              <p className="text-sm max-md:text-[11px] font-semibold text-blue-700">1. Fornecedor</p>
-              <h2 className="mt-2 text-base max-md:text-[12.5px] font-semibold text-slate-950">Pedidos pendentes</h2>
+              <p className="text-sm max-md:text-xs font-semibold text-blue-700">1. Fornecedor</p>
+              <h2 className="mt-2 text-base max-md:text-xs font-semibold text-slate-950">Pedidos pendentes</h2>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={() => void loadTrello()}
                 disabled={loadingTrello}
-                className="rounded-xl border border-slate-200 px-4 py-2 text-sm max-md:text-[11px] font-semibold text-blue-800 disabled:opacity-50"
+                className="rounded-xl border border-slate-200 px-4 py-2 text-sm max-md:text-xs font-semibold text-blue-800 disabled:opacity-50"
               >
                 Atualizar
               </button>
@@ -320,24 +320,24 @@ export default function ComprasClient() {
                       type="button"
                       key={supplier.id}
                       onClick={() => chooseSupplier(supplier)}
-                      className={`flex w-full items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 text-left text-sm max-md:text-[11px] last:border-b-0 ${
+                      className={`flex w-full items-center justify-between gap-3 border-b border-slate-100 px-4 py-3 text-left text-sm max-md:text-xs last:border-b-0 ${
                         selected ? "bg-blue-50 text-blue-900" : "bg-white text-slate-800 hover:bg-slate-50"
                       }`}
                     >
                       <span className="font-semibold">{supplier.name}</span>
                       <span className="flex shrink-0 items-center gap-1">
                         {selected && (
-                          <span className="rounded-full bg-blue-700 px-2 py-0.5 text-[11px] font-semibold text-white">
+                          <span className="rounded-full bg-blue-700 px-2 py-0.5 text-xs font-semibold text-white">
                             Selecionado
                           </span>
                         )}
                         {supplier.urgent && (
-                          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-[11px] font-semibold text-rose-700">
+                          <span className="rounded-full bg-rose-100 px-2 py-0.5 text-xs font-semibold text-rose-700">
                             Urgente
                           </span>
                         )}
                         {supplier.unit !== "nao_informada" && (
-                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-semibold text-slate-600">
+                          <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs font-semibold text-slate-600">
                             {supplier.unit === "araras" ? "Araras" : "Rio Claro"}
                           </span>
                         )}
@@ -346,7 +346,7 @@ export default function ComprasClient() {
                   );
                 })
               ) : (
-                <p className="p-5 text-sm max-md:text-[11px] text-slate-500">Nenhum cartão em PEDIDOS PENDENTES.</p>
+                <p className="p-5 text-sm max-md:text-xs text-slate-500">Nenhum cartão em PEDIDOS PENDENTES.</p>
               )}
             </div>
           )}
@@ -356,7 +356,7 @@ export default function ComprasClient() {
               href={DRIVE_URL}
               target="_blank"
               rel="noreferrer"
-              className="ct-compras-btn inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-4 text-sm max-md:text-[11px] font-semibold text-white"
+              className="ct-compras-btn inline-flex min-h-11 items-center rounded-xl bg-blue-800 px-4 text-sm max-md:text-xs font-semibold text-white"
               style={{color:"#fff",textDecoration:"none"}}
             >
               Fornecedores
@@ -365,7 +365,7 @@ export default function ComprasClient() {
               href={TRELLO_BOARD_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="ct-compras-btn inline-flex min-h-11 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm max-md:text-[11px] font-semibold text-blue-800"
+              className="ct-compras-btn inline-flex min-h-11 items-center rounded-xl border border-slate-200 bg-white px-4 text-sm max-md:text-xs font-semibold text-blue-800"
             >
               Trello
             </a>
@@ -374,55 +374,55 @@ export default function ComprasClient() {
 
         <article className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
           <div>
-          <p className="text-sm max-md:text-[11px] font-semibold text-blue-700">2. Itens do pedido · opcional</p>
-          <h2 className="mt-2 text-xl max-md:text-[15px] font-semibold text-slate-950">Planilha do pedido</h2>
+          <p className="text-sm max-md:text-xs font-semibold text-blue-700">2. Itens do pedido · opcional</p>
+          <h2 className="mt-2 text-xl max-md:text-sm font-semibold text-slate-950">Planilha do pedido</h2>
           </div>
 
-          <label className="mt-4 block text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="mt-4 block text-sm max-md:text-xs font-semibold text-slate-800">
             Link do Google Sheets
             <input
               type="url"
               value={sheetUrl}
               onChange={(event) => setSheetUrl(event.target.value)}
               placeholder="https://docs.google.com/spreadsheets/d/..."
-              className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-sm max-md:text-[11px] outline-none focus:border-blue-600"
+              className="mt-2 min-h-12 w-full rounded-xl border border-slate-300 px-4 text-sm max-md:text-xs outline-none focus:border-blue-600"
             />
           </label>
-          <label className="mt-4 block text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="mt-4 block text-sm max-md:text-xs font-semibold text-slate-800">
             Aba
             <input
               value={sheetTab}
               onChange={(event) => setSheetTab(event.target.value)}
               placeholder="Preencha"
-              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             />
           </label>
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-            <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+            <label className="text-sm max-md:text-xs font-semibold text-slate-800">
               Código
               <input
                 value={columnCode}
                 onChange={(event) => setColumnCode(event.target.value)}
-                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
               />
             </label>
-            <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+            <label className="text-sm max-md:text-xs font-semibold text-slate-800">
               Descrição
               <input
                 value={columnDescription}
                 onChange={(event) => setColumnDescription(event.target.value)}
-                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
               />
             </label>
-            <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+            <label className="text-sm max-md:text-xs font-semibold text-slate-800">
               Quantidade
               <input
                 value={columnQuantity}
                 onChange={(event) => setColumnQuantity(event.target.value)}
-                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
               />
             </label>
-            <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+            <label className="text-sm max-md:text-xs font-semibold text-slate-800">
               Linha inicial <span className="font-normal text-slate-500">(opcional)</span>
               <input
                 type="number"
@@ -431,7 +431,7 @@ export default function ComprasClient() {
                 value={startRow}
                 onChange={(event) => setStartRow(event.target.value)}
                 placeholder="Ex.: 10"
-                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+                className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
               />
             </label>
           </div>
@@ -439,25 +439,25 @@ export default function ComprasClient() {
             type="button"
             onClick={() => void extractItems()}
             disabled={busy}
-            className="ct-compras-btn mt-4 min-h-12 rounded-xl bg-blue-700 px-6 text-sm max-md:text-[11px] font-semibold text-white hover:bg-blue-800 disabled:bg-slate-300"
+            className="ct-compras-btn mt-4 min-h-12 rounded-xl bg-blue-700 px-6 text-sm max-md:text-xs font-semibold text-white hover:bg-blue-800 disabled:bg-slate-300"
           >
             {busy ? "Filtrando..." : "Filtrar itens do pedido"}
           </button>
-          {sheetInfo && <p className="mt-3 text-sm max-md:text-[11px] font-semibold text-emerald-700">{sheetInfo}</p>}
+          {sheetInfo && <p className="mt-3 text-sm max-md:text-xs font-semibold text-emerald-700">{sheetInfo}</p>}
         </article>
       </section>
 
       {items.length > 0 && (
         <section className="ct-clean-card ct-tone-card ct-tone-blue">
           <div>
-            <p className="text-sm max-md:text-[11px] font-semibold text-blue-700">Itens filtrados</p>
-            <h2 className="mt-2 text-xl max-md:text-[15px] font-semibold text-slate-950">
+            <p className="text-sm max-md:text-xs font-semibold text-blue-700">Itens filtrados</p>
+            <h2 className="mt-2 text-xl max-md:text-sm font-semibold text-slate-950">
               Total: {items.length} itens
             </h2>
           </div>
           <div className="ct-pedidos-lista mt-4 overflow-auto rounded-2xl border border-slate-200">
-            <table className="w-full min-w-[760px] border-collapse text-sm max-md:text-[11px]">
-              <thead className="sticky top-0 z-10 bg-slate-100 text-left text-xs max-md:text-[10px] uppercase tracking-wide text-slate-600">
+            <table className="w-full min-w-[760px] border-collapse text-sm max-md:text-xs">
+              <thead className="sticky top-0 z-10 bg-slate-100 text-left text-xs max-md:text-xs uppercase tracking-wide text-slate-600">
                 <tr>
                   <th className="px-3 py-3">Código</th>
                   <th className="px-3 py-3">Descrição</th>
@@ -493,7 +493,7 @@ export default function ComprasClient() {
                       <button
                         type="button"
                         onClick={() => removeItem(index)}
-                        className="rounded-lg px-3 py-2 text-xs max-md:text-[10px] font-semibold text-rose-700 hover:bg-rose-50"
+                        className="rounded-lg px-3 py-2 text-xs max-md:text-xs font-semibold text-rose-700 hover:bg-rose-50"
                       >
                         Remover
                       </button>
@@ -508,66 +508,66 @@ export default function ComprasClient() {
 
       <section className="ct-clean-card ct-tone-card ct-tone-blue">
         <div>
-        <p className="text-sm max-md:text-[11px] font-semibold text-blue-700">3. Finalizar</p>
-        <h2 className="mt-2 text-xl max-md:text-[15px] font-semibold text-slate-950">Atualizar Trello</h2>
+        <p className="text-sm max-md:text-xs font-semibold text-blue-700">3. Finalizar</p>
+        <h2 className="mt-2 text-xl max-md:text-sm font-semibold text-slate-950">Atualizar Trello</h2>
         </div>
         <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="text-sm max-md:text-xs font-semibold text-slate-800">
             Fornecedor <span className="font-normal text-slate-500">(opcional)</span>
             <input
               value={supplierName}
               onChange={(event) => setSupplierName(event.target.value)}
               placeholder="Digite o fornecedor"
-              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             />
           </label>
-          <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="text-sm max-md:text-xs font-semibold text-slate-800">
             Número do pedido <span className="font-normal text-slate-500">(opcional)</span>
             <input
               value={orderNumber}
               onChange={(event) => setOrderNumber(event.target.value)}
               placeholder="Ex.: 6055"
-              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             />
           </label>
-          <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="text-sm max-md:text-xs font-semibold text-slate-800">
             Nossa empresa
             <select
               value={company}
               onChange={(event) => setCompany(event.target.value as Company)}
-              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             >
               <option value="MCR">MCR</option>
               <option value="ROD">ROD</option>
               <option value="CT">CT</option>
             </select>
           </label>
-          <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="text-sm max-md:text-xs font-semibold text-slate-800">
             Unidade
             <select
               value={unit}
               onChange={(event) => setUnit(event.target.value as Unit | "")}
-              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             >
               <option value="">Escolha</option>
               <option value="rio_claro">Rio Claro</option>
               <option value="araras">Araras</option>
             </select>
           </label>
-          <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="text-sm max-md:text-xs font-semibold text-slate-800">
             Envio
             <BrazilianDateInput
               value={dataEnvio}
               onChange={setDataEnvio}
-              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             />
           </label>
-          <label className="text-sm max-md:text-[11px] font-semibold text-slate-800">
+          <label className="text-sm max-md:text-xs font-semibold text-slate-800">
             Entrega
             <BrazilianDateInput
               value={dataEntrega}
               onChange={setDataEntrega}
-              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-[11px]"
+              className="mt-2 min-h-11 w-full rounded-xl border border-slate-300 px-3 text-sm max-md:text-xs"
             />
           </label>
         </div>
@@ -578,20 +578,20 @@ export default function ComprasClient() {
           type="button"
           onClick={() => void finalizePurchase()}
           disabled={busy || !canFinalize}
-          className="ct-compras-btn mt-4 min-h-12 rounded-xl bg-emerald-700 px-6 text-sm max-md:text-[11px] font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300"
+          className="ct-compras-btn mt-4 min-h-12 rounded-xl bg-emerald-700 px-6 text-sm max-md:text-xs font-semibold text-white hover:bg-emerald-800 disabled:cursor-not-allowed disabled:bg-slate-300"
         >
           {busy ? "Atualizando..." : "Atualizar Trello"}
         </button>
       </section>
 
       {error && (
-        <p className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm max-md:text-[11px] font-semibold text-rose-800">
+        <p className="rounded-2xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm max-md:text-xs font-semibold text-rose-800">
           {error}
         </p>
       )}
 
       {success && (
-        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm max-md:text-[11px] font-semibold text-emerald-800">
+        <div className="rounded-2xl border border-emerald-200 bg-emerald-50 px-5 py-4 text-sm max-md:text-xs font-semibold text-emerald-800">
           <p>{success}</p>
           {updatedCardUrl && (
             <a href={updatedCardUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex underline">
