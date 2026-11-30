@@ -57,8 +57,7 @@ export function compareOrderDocuments(order:ComparisonDocument,supplier:Comparis
 }
 
 
-export function compareSupplierDocuments(first:ComparisonDocument,second:ComparisonDocument):ConferenciaResult {
- const result=compareOrderDocuments(first,second,{matchDescriptions:true});
+export function addSupplierComparison(result:ConferenciaResult,names:[string,string]):ConferenciaResult {
  let subtotalFirst=0,subtotalSecond=0,comparableItems=0;
  const different=(a:number,b:number)=>Math.abs(a-b)>0.000001;
  const rows=result.itens.map(item=>{
@@ -78,9 +77,15 @@ export function compareSupplierDocuments(first:ComparisonDocument,second:Compari
   const cheaper:"first"|"second"|"equal"=different(a,b)?(a<b?"first":"second"):"equal";
   return {cheaper,saving:Math.round(Math.abs(a-b)*quantity*100)/100,reason:"Preço líquido; frete, impostos e descontos fora desta comparação."};
  });
- result.supplierComparison={names:[first.filename,second.filename],rows,comparableItems,subtotalFirst:comparableItems?Math.round(subtotalFirst*100)/100:null,subtotalSecond:comparableItems?Math.round(subtotalSecond*100)/100:null};
+ result.supplierComparison={names,rows,comparableItems,subtotalFirst:comparableItems?Math.round(subtotalFirst*100)/100:null,subtotalSecond:comparableItems?Math.round(subtotalSecond*100)/100:null};
+ result.contagens.precos_divergentes=result.itens.filter(item=>item.divergencias.includes("preco")).length;
+ return result;
+}
+
+export function compareSupplierDocuments(first:ComparisonDocument,second:ComparisonDocument):ConferenciaResult {
+ const result=addSupplierComparison(compareOrderDocuments(first,second,{matchDescriptions:true}),[first.filename,second.filename]);
+ const comparableItems=result.supplierComparison!.comparableItems;
  result.resumo_texto=`${first.rows.length} itens na cotação 1 e ${second.rows.length} na cotação 2.\n${comparableItems} produtos diretamente comparáveis, com referência, descrição, quantidade e IPI compatíveis.\nSubtotais da cesta comparável calculados somente com preços líquidos.`;
  result.pontos_atencao=["O produto é identificado por código comum ou por descrição exatamente igual e mesma unidade de medida, sem correspondências aproximadas.","O menor preço destacado é líquido. Frete, impostos, descontos e condições comerciais precisam ser considerados na escolha.","Itens sem informação suficiente ou com especificações/quantidades diferentes não recebem indicação de menor preço."];
- result.contagens.precos_divergentes=result.itens.filter(item=>item.divergencias.includes("preco")).length;
  return result;
 }

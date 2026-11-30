@@ -654,8 +654,8 @@ test("Conferência: compara com acesso autorizado e bloqueia outros perfis sem c
  h.setActor(marcelo);assert.equal((await route.POST(request())).status,403);
 });
 
-test('Conferência: importar PDF exige o mesmo acesso antes de ler o arquivo',async()=>{
- const h=await harness({actor:marcelo});const route=await h.evaluate('app/api/conferencia-pedidos/importar-pdf/route.ts');assert.equal((await route.POST(new Request('https://portal.test/api/conferencia-pedidos/importar-pdf',{method:'POST'}))).status,403);
+test('Conferência: leitura por IA exige o mesmo acesso antes de ler os arquivos',async()=>{
+ const h=await harness({actor:marcelo});const route=await h.evaluate('app/api/conferencia-pedidos/route.ts');const form=new FormData();form.append('grupoA',new File(['x'],'pedido.pdf',{type:'application/pdf'}));form.append('grupoB',new File(['x'],'orcamento.pdf',{type:'application/pdf'}));assert.equal((await route.POST(new Request('https://portal.test/api/conferencia-pedidos',{method:'POST',body:form}))).status,403);
 });
 
 test("Motorista: campo Vendedor usa só colaboradores ativos do cadastro, com unidade", async () => {
