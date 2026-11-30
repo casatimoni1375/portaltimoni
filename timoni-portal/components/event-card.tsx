@@ -60,22 +60,22 @@ export function EventCard({
         <div className="min-w-0">
           <div className="flex min-w-0 flex-wrap items-center gap-2">
             <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: calendarColor }} />
-            <span className="text-sm max-md:text-[11px] text-slate-500">{timeLabel}</span>
-            <span className="inline-flex max-w-full items-center break-words rounded-full border border-[#d7deeb] px-2 py-0.5 text-xs max-md:text-[10px] text-[#65718a]">
+            <span className="text-sm max-md:text-xs text-slate-500">{timeLabel}</span>
+            <span className="inline-flex max-w-full items-center break-words rounded-full border border-[#d7deeb] px-2 py-0.5 text-xs max-md:text-xs text-[#65718a]">
               {event.calendarLabel}
             </span>
           </div>
-          <p className="mt-2 break-words text-base max-md:text-[12.5px] font-medium text-[#182443]">
+          <p className="mt-2 break-words text-base max-md:text-xs font-medium text-[#182443]">
             {event.summary}
           </p>
           {concluido && <span className="mt-1 inline-flex"><Carimbo>Concluído</Carimbo></span>}
-          {event.location && <p className="mt-1 break-words text-[15px] text-slate-500 sm:text-sm">{event.location}</p>}
+          {event.location && <p className="mt-1 break-words text-sm text-slate-500 sm:text-sm">{event.location}</p>}
         </div>
         <div className="grid w-full grid-cols-3 items-center gap-2 sm:flex sm:w-auto sm:shrink-0 sm:flex-wrap sm:items-center">
-          <Button className="inline-flex min-h-9 min-w-0 items-center justify-center px-2 text-[13px] sm:px-3 sm:text-sm" variant="secondary" onClick={() => onEdit(event)}>
+          <Button className="inline-flex min-h-9 min-w-0 items-center justify-center px-2 text-xs sm:px-3 sm:text-sm" variant="secondary" onClick={() => onEdit(event)}>
             Editar
           </Button>
-          <Button className="inline-flex min-h-9 min-w-0 items-center justify-center px-2 text-[13px] sm:px-3 sm:text-sm" variant="danger" onClick={() => onDelete(event)}>
+          <Button className="inline-flex min-h-9 min-w-0 items-center justify-center px-2 text-xs sm:px-3 sm:text-sm" variant="danger" onClick={() => onDelete(event)}>
             Cancelar
           </Button>
         </div>

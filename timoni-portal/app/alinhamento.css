@@ -35,11 +35,17 @@
 @media (min-width: 768px) {
   html:root:root:root:root:root:root body main .ct-meeting-date { padding: 12px 16px !important; border-radius: 10px !important; background: #fff !important; border: 1px solid #e1e6f0 !important; }
   html:root:root:root:root:root:root body main .ct-meeting-date > p { margin: 0 !important; letter-spacing: 0 !important; text-transform: none !important; }
-  html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(1) { font-size: 13px !important; line-height: 1.4 !important; font-weight: 500 !important; color: #65718a !important; }
-  html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(2) { margin-top: 6px !important; font-size: 16px !important; line-height: 1.4 !important; }
+  html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(1) { font-size: var(--ct-font-caption) !important; line-height: 1.4 !important; font-weight: 500 !important; color: #65718a !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-meeting-date > p:nth-child(1) { font-size: 13px !important;
+  }
+  html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(2) { margin-top: 6px !important; font-size: var(--ct-font-body) !important; line-height: 1.4 !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-meeting-date > p:nth-child(2) { font-size: 16px !important;
+  }
   html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(2):not([class*="slate-500"]):not([class*="65718a"]) { font-weight: 600 !important; color: #182443 !important; }
   html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(2):is([class*="slate-500"], [class*="65718a"]) { font-weight: 400 !important; color: #65718a !important; }
-  html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(3) { margin-top: 2px !important; font-size: 14px !important; line-height: 1.4 !important; color: #65718a !important; }
+  html:root:root:root:root:root:root body main .ct-meeting-date > p:nth-child(3) { margin-top: 2px !important; font-size: var(--ct-font-caption) !important; line-height: 1.4 !important; color: #65718a !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-meeting-date > p:nth-child(3) { font-size: 14px !important;
+  }
 }
 
 /* 18/11 — Hoje (desktop): "jogo dos erros".
@@ -58,7 +64,9 @@
   html:root:root body main .ct-clean-today-heading > p { text-transform: none !important; }
 
   /* Um só estilo de título nos quadros do Hoje. */
-  html:root:root:root body main .ct-today-azul :is(.ct-clean-card-heading h2, .ct-clean-people-group h2, .ct-meeting-card > :first-child h3) { font-size: 20px !important; line-height: 1.3 !important; font-weight: 600 !important; color: #102a83 !important; }
+  html:root:root:root body main .ct-today-azul :is(.ct-clean-card-heading h2, .ct-clean-people-group h2, .ct-meeting-card > :first-child h3) { font-size: var(--ct-font-section-title) !important; line-height: 1.3 !important; font-weight: 600 !important; color: #102a83 !important; }
+  html:root:root:root body:where(:has(.ct-motorista-page)) main .ct-today-azul :is(.ct-clean-card-heading h2, .ct-clean-people-group h2, .ct-meeting-card > :first-child h3) { font-size: 20px !important;
+  }
 
   /* Mesma faixa de título (altura e sangria) em todos os quadros, inclusive Aniversários, Férias e Reuniões. */
   html:root:root:root body main .ct-today-azul :is(.ct-clean-card-heading, .ct-meeting-card > :first-child) { min-height: 56px !important; display: flex !important; align-items: center !important; }
@@ -66,7 +74,9 @@
   html:root:root:root body main .ct-today-azul :is(.ct-clean-card-heading h2, .ct-meeting-card > :first-child h3) { margin: 0 !important; }
 
   /* Ações do cabeçalho iguais ao botão Novo: botão pequeno com borda. */
-  html:root:root:root body main .ct-today-azul .ct-clean-card-heading > :is(a, button) { display: inline-flex !important; align-items: center !important; min-height: 32px !important; padding: 0 12px !important; border: 1px solid #c9d8f0 !important; border-radius: 8px !important; background: #fff !important; color: #102a83 !important; font-size: 13px !important; font-weight: 500 !important; text-decoration: none !important; }
+  html:root:root:root body main .ct-today-azul .ct-clean-card-heading > :is(a, button) { display: inline-flex !important; align-items: center !important; min-height: 32px !important; padding: 0 12px !important; border: 1px solid #c9d8f0 !important; border-radius: 8px !important; background: #fff !important; color: #102a83 !important; font-size: var(--ct-font-caption) !important; font-weight: 500 !important; text-decoration: none !important; }
+  html:root:root:root body:where(:has(.ct-motorista-page)) main .ct-today-azul .ct-clean-card-heading > :is(a, button) { font-size: 13px !important;
+  }
 
   /* Data e texto na mesma linha; textos começam na mesma coluna. */
   html:root:root:root body main .ct-today-azul .ct-clean-calendar-row { align-items: baseline !important; }
@@ -75,7 +85,9 @@
   /* Pedidos: sem a linha sobrando abaixo do cabeçalho; botão Fazer pedido no tamanho padrão. */
   html:root:root:root body main .ct-today-azul .ct-clean-card-heading + .ct-clean-action-row { border-top: 0 !important; }
   html:root:root:root body main .ct-today-azul .ct-clean-action-row { min-height: 0 !important; padding: 10px 0 !important; }
-  html:root:root:root body main .ct-today-azul .ct-clean-action-row .ct-clean-action { min-height: 32px !important; padding: 0 12px !important; font-size: 13px !important; }
+  html:root:root:root body main .ct-today-azul .ct-clean-action-row .ct-clean-action { min-height: 32px !important; padding: 0 12px !important; font-size: var(--ct-font-caption) !important; }
+  html:root:root:root body:where(:has(.ct-motorista-page)) main .ct-today-azul .ct-clean-action-row .ct-clean-action { font-size: 13px !important;
+  }
 }
 /* Pendente em âmbar, como no Rotativo e nas Reuniões (desktop e celular). */
 html:root:root body .ct-notice-stamp.is-pending { background: #fff4e1 !important; color: #996000 !important; border-color: #f0d19a !important; }
@@ -84,15 +96,27 @@ html:root:root body .ct-notice-stamp.is-pending { background: #fff4e1 !important
    título da página 28, título de quadro 20 azul em negrito, rótulo de etapa 13 cinza,
    botões com 32 px de altura e letra 13. As cores de cada botão (azul, verde, borda) continuam. */
 @media (min-width: 768px) {
-  html:root:root:root body main h1 { font-size: 28px !important; line-height: 1.25 !important; font-weight: 600 !important; color: #102a83 !important; letter-spacing: 0 !important; }
-  html:root:root:root body main :is(h2, .ct-rt-title) { font-size: 20px !important; line-height: 1.3 !important; font-weight: 600 !important; color: #102a83 !important; letter-spacing: 0 !important; text-transform: none !important; }
-  html:root:root:root body main .ct-std-card h3 { font-size: 20px !important; line-height: 1.3 !important; font-weight: 600 !important; color: #102a83 !important; }
-  html:root:root:root body main p:has(+ :is(h2, h3, .ct-rt-title)) { font-size: 13px !important; line-height: 1.4 !important; font-weight: 500 !important; color: #65718a !important; letter-spacing: 0 !important; text-transform: none !important; }
+  html:root:root:root body main h1 { font-size: var(--ct-font-page-title) !important; line-height: 1.25 !important; font-weight: 600 !important; color: #102a83 !important; letter-spacing: 0 !important; }
+  html:root:root:root body:where(:has(.ct-motorista-page)) main h1 { font-size: 28px !important;
+  }
+  html:root:root:root body main :is(h2, .ct-rt-title) { font-size: var(--ct-font-section-title) !important; line-height: 1.3 !important; font-weight: 600 !important; color: #102a83 !important; letter-spacing: 0 !important; text-transform: none !important; }
+  html:root:root:root body:where(:has(.ct-motorista-page)) main :is(h2, .ct-rt-title) { font-size: 20px !important;
+  }
+  html:root:root:root body main .ct-std-card h3 { font-size: var(--ct-font-section-title) !important; line-height: 1.3 !important; font-weight: 600 !important; color: #102a83 !important; }
+  html:root:root:root body:where(:has(.ct-motorista-page)) main .ct-std-card h3 { font-size: 20px !important;
+  }
+  html:root:root:root body main p:has(+ :is(h2, h3, .ct-rt-title)) { font-size: var(--ct-font-caption) !important; line-height: 1.4 !important; font-weight: 500 !important; color: #65718a !important; letter-spacing: 0 !important; text-transform: none !important; }
+  html:root:root:root body:where(:has(.ct-motorista-page)) main p:has(+ :is(h2, h3, .ct-rt-title)) { font-size: 13px !important;
+  }
 
   html:root:root:root body main :is(button, a):is([class*="rounded"], [class*="px-"], .ct-clean-action, .ct-rt-primary, .ct-compras-btn, .ct-estoque-btn):not(.w-full):not(.ct-estoque-count):not(.ct-compras-count):not(.ct-count-link):not(.ct-clean-calendar-row):not(.ct-notice-row):not(.ct-metric-link):not(.ct-metric-action):not([role="switch"]):not([role="tab"]) {
     min-height: 32px !important; height: auto !important; padding-top: 0 !important; padding-bottom: 0 !important;
-    font-size: 13px !important; line-height: 1.2 !important; border-radius: 8px !important;
+    font-size: var(--ct-font-caption) !important; line-height: 1.2 !important; border-radius: 8px !important;
     display: inline-flex !important; align-items: center !important; justify-content: center !important; gap: 6px;
+  }
+
+  html:root:root:root body:where(:has(.ct-motorista-page)) main :is(button, a):is([class*="rounded"], [class*="px-"], .ct-clean-action, .ct-rt-primary, .ct-compras-btn, .ct-estoque-btn):not(.w-full):not(.ct-estoque-count):not(.ct-compras-count):not(.ct-count-link):not(.ct-clean-calendar-row):not(.ct-notice-row):not(.ct-metric-link):not(.ct-metric-action):not([role="switch"]):not([role="tab"]) {
+    font-size: 13px !important;
   }
 }
 
@@ -107,10 +131,14 @@ html:root:root body main .ct-today-op-cards .ct-clean-metric > span,
 html:root:root body main .ct-today-op-cards .ct-metric-link > span { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; }
 html:root:root body main .ct-metric-with-action { flex-direction: row !important; align-items: center !important; justify-content: space-between !important; gap: 12px !important; }
 html:root:root body main .ct-metric-with-action .ct-metric-link { min-width: 0; flex: 1; }
-html:root:root body main .ct-metric-action { position: relative !important; top: auto !important; right: auto !important; flex: none; display: inline-flex !important; align-items: center !important; min-height: 32px !important; padding: 0 12px !important; border: 1px solid #c9d8f0 !important; border-radius: 8px !important; background: #fff !important; color: #102a83 !important; font-size: 13px !important; font-weight: 500 !important; }
+html:root:root body main .ct-metric-action { position: relative !important; top: auto !important; right: auto !important; flex: none; display: inline-flex !important; align-items: center !important; min-height: 32px !important; padding: 0 12px !important; border: 1px solid #c9d8f0 !important; border-radius: 8px !important; background: #fff !important; color: #102a83 !important; font-size: var(--ct-font-caption) !important; font-weight: 500 !important; }
+html:root:root body:where(:has(.ct-motorista-page)) main .ct-metric-action { font-size: 13px !important;
+}
 @media (max-width: 767px) {
   html:root:root body main .ct-today-op-cards { gap: 10px !important; }
-  html:root:root body main .ct-metric-action { min-height: 28px !important; padding: 0 8px !important; font-size: 14px !important; }
+  html:root:root body main .ct-metric-action { min-height: 28px !important; padding: 0 8px !important; font-size: var(--ct-font-caption) !important; }
+  html:root:root body:where(:has(.ct-motorista-page)) main .ct-metric-action { font-size: 14px !important;
+  }
 }
 
 /* 18/11 — Hoje: boxes Motorista | Pedidos enviados | Pedidos atrasados (mesma largura, numa linha)
@@ -132,37 +160,69 @@ html:root:root body main .ct-today-v2 .ct-trips-v2 { display: none !important; }
 /* 19/11 — Celular, tela Hoje: fontes dos cards maiores (+3px), pedido da Ciça. Desktop não muda. */
 @media (max-width: 767px) {
   html:root:root:root:root body main .ct-clean-metric { padding: 6px 12px !important; gap: 2px !important; }
-  html:root:root:root:root body main .ct-clean-metric > strong { font-size: 24px !important; }
-  html:root:root:root:root body main .ct-clean-metric > span { font-size: 16px !important; }
+  html:root:root:root:root body main .ct-clean-metric > strong { font-size: var(--ct-font-page-title) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-clean-metric > strong { font-size: 24px !important;
+  }
+  html:root:root:root:root body main .ct-clean-metric > span { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-clean-metric > span { font-size: 16px !important;
+  }
   html:root:root:root:root body .ct-today-azul section.ct-clean-card h2,
-  html:root:root:root:root body .ct-today-azul section.ct-clean-card .ct-clean-people-group > h2 { font-size: 20px !important; }
-  html:root:root:root:root body .ct-today-azul .ct-clean-card-heading > :is(a, button) { font-size: 16px !important; }
+  html:root:root:root:root body .ct-today-azul section.ct-clean-card .ct-clean-people-group > h2 { font-size: var(--ct-font-section-title) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul section.ct-clean-card h2,html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul section.ct-clean-card .ct-clean-people-group > h2 { font-size: 20px !important;
+  }
+  html:root:root:root:root body .ct-today-azul .ct-clean-card-heading > :is(a, button) { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-clean-card-heading > :is(a, button) { font-size: 16px !important;
+  }
   /* Abrir agenda: botão sem contorno, na cor da agenda — Timoni azul, Ciça amarelo */
   html:root:root:root:root body .ct-today-azul section.ct-tone-blue .ct-clean-card-heading > a { border: 0 !important; background: #dbe8ff !important; color: #102a83 !important; }
   html:root:root:root:root body .ct-today-azul section.ct-tone-purple .ct-clean-card-heading > a { border: 0 !important; background: #fff4cc !important; color: #7a5200 !important; }
   html:root:root:root:root body .ct-today-azul .ct-clean-calendar-row,
   html:root:root:root:root body .ct-today-azul .ct-clean-calendar-row span,
-  html:root:root:root:root body .ct-today-azul .ct-clean-calendar-row b { font-size: 17px !important; }
-  html:root:root:root:root body .ct-today-azul .ct-clean-muted { font-size: 16px !important; }
-  html:root:root:root:root body .ct-today-azul .ct-clean-action-row strong { font-size: 17px !important; }
-  html:root:root:root:root body .ct-today-azul .ct-clean-action-row .ct-clean-action { font-size: 16px !important; }
-  html:root:root:root:root body .ct-today-azul :is(.ct-notice-date, .ct-notice-scope, .ct-notice-subline, .ct-notice-archive > button) { font-size: 16px !important; }
-  html:root:root:root:root body .ct-today-azul .ct-notice-headline { font-size: 17px !important; }
-  html:root:root:root:root body .ct-today-azul :is(.ct-notice-tag, .ct-notice-stamp) { font-size: 14px !important; }
-  html:root:root:root:root body .ct-today-azul .ct-meeting-card > :first-child h3 { font-size: 20px !important; }
+  html:root:root:root:root body .ct-today-azul .ct-clean-calendar-row b { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-clean-calendar-row,html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-clean-calendar-row span,html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-clean-calendar-row b { font-size: 17px !important;
+  }
+  html:root:root:root:root body .ct-today-azul .ct-clean-muted { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-clean-muted { font-size: 16px !important;
+  }
+  html:root:root:root:root body .ct-today-azul .ct-clean-action-row strong { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-clean-action-row strong { font-size: 17px !important;
+  }
+  html:root:root:root:root body .ct-today-azul .ct-clean-action-row .ct-clean-action { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-clean-action-row .ct-clean-action { font-size: 16px !important;
+  }
+  html:root:root:root:root body .ct-today-azul :is(.ct-notice-date, .ct-notice-scope, .ct-notice-subline, .ct-notice-archive > button) { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul :is(.ct-notice-date, .ct-notice-scope, .ct-notice-subline, .ct-notice-archive > button) { font-size: 16px !important;
+  }
+  html:root:root:root:root body .ct-today-azul .ct-notice-headline { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-notice-headline { font-size: 17px !important;
+  }
+  html:root:root:root:root body .ct-today-azul :is(.ct-notice-tag, .ct-notice-stamp) { font-size: var(--ct-font-caption) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul :is(.ct-notice-tag, .ct-notice-stamp) { font-size: 14px !important;
+  }
+  html:root:root:root:root body .ct-today-azul .ct-meeting-card > :first-child h3 { font-size: var(--ct-font-section-title) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-meeting-card > :first-child h3 { font-size: 20px !important;
+  }
   html:root:root:root:root body .ct-today-azul .ct-meeting-card > :first-child :is(p, span),
-  html:root:root:root:root body .ct-today-azul .ct-meeting-card > :first-child + div > div > p:is(:first-child, :nth-child(3)) { font-size: 16px !important; }
-  html:root:root:root:root body .ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(2) { font-size: 17px !important; }
+  html:root:root:root:root body .ct-today-azul .ct-meeting-card > :first-child + div > div > p:is(:first-child, :nth-child(3)) { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-meeting-card > :first-child :is(p, span),html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-meeting-card > :first-child + div > div > p:is(:first-child, :nth-child(3)) { font-size: 16px !important;
+  }
+  html:root:root:root:root body .ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(2) { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root body:where(:has(.ct-motorista-page)) .ct-today-azul .ct-meeting-card > :first-child + div > div > p:nth-child(2) { font-size: 17px !important;
+  }
 }
 
 /* 19/11 — Agenda (celular): Editar e Cancelar pequenos (o padrão geral dos botões estava vencendo a regra antiga) */
 @media (max-width: 767px) {
-  html:root:root:root:root:root:root body main .ct-agenda-side :is(button, a)[class*="min-h-11"] { min-height: 22px !important; height: 22px !important; padding: 0 7px !important; font-size: 13px !important; line-height: 1 !important; border-radius: 6px !important; }
+  html:root:root:root:root:root:root body main .ct-agenda-side :is(button, a)[class*="min-h-11"] { min-height: 22px !important; height: 22px !important; padding: 0 7px !important; font-size: var(--ct-font-caption) !important; line-height: 1 !important; border-radius: 6px !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-agenda-side :is(button, a)[class*="min-h-11"] { font-size: 13px !important;
+  }
   html:root:root:root:root:root:root body main .ct-agenda-side > div { gap: 4px !important; }
 }
 /* 19/11 — Agenda (celular): campo de pesquisa mais baixo */
 @media (max-width: 767px) {
-  html:root:root:root:root:root:root body main input[aria-label="Pesquisar compromissos"] { min-height: 30px !important; height: 30px !important; padding-top: 2px !important; padding-bottom: 2px !important; font-size: 16px !important; }
+  html:root:root:root:root:root:root body main input[aria-label="Pesquisar compromissos"] { min-height: 30px !important; height: 30px !important; padding-top: 2px !important; padding-bottom: 2px !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main input[aria-label="Pesquisar compromissos"] { font-size: 16px !important;
+  }
   html:root:root:root:root body main div.relative:has(> input[aria-label="Pesquisar compromissos"]) { margin-top: 10px !important; }
 }
 /* 19/11 — Agenda Ciça (celular): cartão do compromisso um pouco maior */
@@ -172,24 +232,38 @@ html:root:root body main .ct-today-v2 .ct-trips-v2 { display: none !important; }
 /* 19/11 — Pedidos de compra (celular): cartão com nome em cima e datas embaixo, um pouco maior */
 @media (max-width: 767px) {
   html:root:root:root:root:root:root body main .ct-sent-card { display: block !important; padding: 8px 10px !important; margin: 0 0 6px !important; text-align: left !important; }
-  html:root:root:root:root:root:root body main .ct-sent-card > b { display: block !important; font-size: 15px !important; font-weight: 600 !important; }
-  html:root:root:root:root:root:root body main .ct-sent-card > small { display: block !important; margin-top: 2px; font-size: 14px !important; }
+  html:root:root:root:root:root:root body main .ct-sent-card > b { display: block !important; font-size: var(--ct-font-body) !important; font-weight: 600 !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-sent-card > b { font-size: 15px !important;
+  }
+  html:root:root:root:root:root:root body main .ct-sent-card > small { display: block !important; margin-top: 2px; font-size: var(--ct-font-caption) !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main .ct-sent-card > small { font-size: 14px !important;
+  }
 }
 /* 19/11 — Motorista (desktop): data do cabeçalho menor */
 @media (min-width: 768px) {
   html:root:root:root:root:root:root body main p.ct-motorista-data { font-size: 17px !important; line-height: 1.3 !important; }
 }
 /* 19/11 — Agendas: título e período menores (abaixo de Loja | Minha agenda) */
-html:root:root:root:root:root:root body main h1.ct-agenda-titulo { font-size: 22px !important; line-height: 1.25 !important; }
-html:root:root:root:root:root:root body main p.ct-agenda-periodo { font-size: 15px !important; }
+html:root:root:root:root:root:root body main h1.ct-agenda-titulo { font-size: var(--ct-font-section-title) !important; line-height: 1.25 !important; }
+html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main h1.ct-agenda-titulo { font-size: 22px !important;
+}
+html:root:root:root:root:root:root body main p.ct-agenda-periodo { font-size: var(--ct-font-body) !important; }
+html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main p.ct-agenda-periodo { font-size: 15px !important;
+}
 @media (max-width: 767px) {
-  html:root:root:root:root:root:root body main h1.ct-agenda-titulo { font-size: 21px !important; }
-  html:root:root:root:root:root:root body main p.ct-agenda-periodo { font-size: 16px !important; }
+  html:root:root:root:root:root:root body main h1.ct-agenda-titulo { font-size: var(--ct-font-section-title) !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main h1.ct-agenda-titulo { font-size: 21px !important;
+  }
+  html:root:root:root:root:root:root body main p.ct-agenda-periodo { font-size: var(--ct-font-body) !important; }
+  html:root:root:root:root:root:root body:where(:has(.ct-motorista-page)) main p.ct-agenda-periodo { font-size: 16px !important;
+  }
 }
 /* 18/11 — Pedidos de compra (desktop): etiquetas de empresa e loja nas linhas. */
 @media (min-width: 768px) {
   html:root:root body main .ct-row-tagged .ct-sent-tags { display: flex; flex-wrap: wrap; gap: 4px; justify-content: flex-end; }
-  html:root:root body main .ct-row-tagged .ct-sent-tag { font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+  html:root:root body main .ct-row-tagged .ct-sent-tag { font-size: var(--ct-font-caption); line-height: 1.5; padding: 1px 8px; border-radius: 999px; font-weight: 500; white-space: nowrap; }
+  html:root:root body:where(:has(.ct-motorista-page)) main .ct-row-tagged .ct-sent-tag { font-size: 12px;
+  }
   html:root:root body main .ct-row-tagged .ct-sent-tag.is-store { border: 1px solid #c9d8f0; color: #102a83; background: #fff; }
   html:root:root body main .ct-row-tagged .ct-sent-tag.is-ct { background: #e7f6ec; color: #166534; }
   html:root:root body main .ct-row-tagged .ct-sent-tag.is-rod { background: #fff4c2; color: #854f0b; }

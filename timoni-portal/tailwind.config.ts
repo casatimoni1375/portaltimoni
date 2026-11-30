@@ -8,13 +8,16 @@ const config: Config = {
   theme: {
     extend: {
       fontSize: {
-        xs: ["14px", { lineHeight: "1.5" }],
-        sm: ["16px", { lineHeight: "1.5" }],
-        base: ["18px", { lineHeight: "1.5" }],
-        lg: ["20px", { lineHeight: "1.4" }],
-        xl: ["24px", { lineHeight: "1.35" }],
-        "2xl": ["28px", { lineHeight: "1.3" }],
-        "3xl": ["32px", { lineHeight: "1.25" }],
+        // Tokens definidos em app/globals.css (mudam sozinhos no celular).
+        xs: ["var(--ct-font-caption)", { lineHeight: "1.45" }],
+        sm: ["var(--ct-font-body)", { lineHeight: "1.5" }],
+        base: ["var(--ct-font-body)", { lineHeight: "1.5" }],
+        lg: ["var(--ct-font-subtitle)", { lineHeight: "1.4" }],
+        xl: ["var(--ct-font-section-title)", { lineHeight: "1.3" }],
+        "2xl": ["var(--ct-font-page-title)", { lineHeight: "1.25" }],
+        "3xl": ["var(--ct-font-page-title)", { lineHeight: "1.25" }],
+        "4xl": ["var(--ct-font-number)", { lineHeight: "1.1" }],
+        "5xl": ["var(--ct-font-number)", { lineHeight: "1.1" }],
       },
     },
   },
