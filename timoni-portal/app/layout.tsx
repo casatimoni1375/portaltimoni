@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto, Roboto_Condensed } from "next/font/google";
+import { Barlow_Condensed, Roboto } from "next/font/google";
 import "./globals.css";
 import "./dashboard/workspace-modern.css";
 import "./portal-modern-shell.css";
@@ -15,8 +15,8 @@ const roboto = Roboto({
   display: "swap",
 });
 
-// 30/11/2026: fonte condensada em negrito, igual ao letreiro da van/fachada (identidade Casa Timoni), só para o nome da marca no cabeçalho.
-const marca = Roboto_Condensed({
+// 30/11/2026: Barlow Condensed Bold: mesma estrutura do letreiro da van, desenho mais moderno (identidade Casa Timoni), só para o nome da marca no cabeçalho.
+const marca = Barlow_Condensed({
   subsets: ["latin"],
   weight: "700",
   display: "swap",
