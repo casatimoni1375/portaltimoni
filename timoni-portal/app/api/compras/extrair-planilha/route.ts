@@ -81,6 +81,45 @@ function locateHeader(
   return null;
 }
 
+const MONTH_HEADER = /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\d{2,4}$/;
+
+function indexToColumnLetter(index: number) {
+  let n = index + 1;
+  let text = "";
+  while (n > 0) {
+    const r = (n - 1) % 26;
+    text = String.fromCharCode(65 + r) + text;
+    n = Math.floor((n - 1) / 26);
+  }
+  return text;
+}
+
+// Planilha padronizada do Rotativo: cabeçalho com COMPRA na coluna de código (linha 6).
+function findStandardHeader(rows: unknown[][], codeIndex: number, descriptionIndex: number) {
+  for (let index = 0; index < Math.min(rows.length, 30); index += 1) {
+    const row = rows[index] || [];
+    const code = canonical(row[codeIndex]);
+    const description = canonical(row[descriptionIndex]);
+    if (["compra", "codigo", "cod", "codigodecompra"].includes(code) || description.startsWith("descricao")) {
+      return index;
+    }
+  }
+  return null;
+}
+
+// Quantidade automática: última coluna de mês (ex.: Nov26) que tem alguma quantidade preenchida.
+function findLastMonthColumn(rows: unknown[][], headerIndex: number) {
+  const header = rows[headerIndex] || [];
+  for (let col = header.length - 1; col >= 0; col -= 1) {
+    if (!MONTH_HEADER.test(canonical(header[col]))) continue;
+    const hasValue = rows
+      .slice(headerIndex + 1)
+      .some((row) => String(row?.[col] ?? "").trim() !== "" && String(row?.[col] ?? "").trim() !== "0");
+    if (hasValue) return col;
+  }
+  return null;
+}
+
 function isHeaderOrSummary(item: {
   codigo: string;
   descricao: string;
@@ -93,7 +132,7 @@ function isHeaderOrSummary(item: {
   const isHeader =
     ["codigo", "cod", "codigodecompra", "compra"].includes(code) ||
     ["descricao", "descricaodoproduto", "produto"].includes(description) ||
-    /^(jan|fev|mar|abr|mai|jun|jul|ago|set|out|nov|dez)\d{2,4}$/.test(quantity);
+    MONTH_HEADER.test(quantity);
 
   const isSummary =
     code === "total" ||
@@ -158,13 +197,15 @@ export async function POST(request: Request) {
     };
     const url = body.url?.trim() || "";
     const requestedSheet = body.aba?.trim() || "";
+    // Padrão das planilhas padronizadas: código em B (COMPRA), descrição em C, quantidade = último mês.
     const mapping = {
-      codigo: body.codigo?.trim() || "",
-      descricao: body.descricao?.trim() || "",
+      codigo: body.codigo?.trim() || "B",
+      descricao: body.descricao?.trim() || "C",
       quantidade: body.quantidade?.trim() || "",
     };
-    if (!url || !mapping.codigo || !mapping.descricao || !mapping.quantidade) {
-      throw new Error("Informe o link e as três colunas da planilha.");
+    const autoQuantity = !mapping.quantidade;
+    if (!url) {
+      throw new Error("Cole o link da planilha.");
     }
     const startRowText = body.linhaInicial?.trim() || "";
     const startRow = startRowText ? Number(startRowText) : null;
@@ -194,12 +235,9 @@ export async function POST(request: Request) {
     if (requestedSheet && !requestedTarget) {
       throw new Error(`A aba "${requestedSheet}" não foi encontrada na planilha.`);
     }
-    const target =
-      requestedTarget ||
-      (gid !== null
-        ? availableSheets.find((sheet) => sheet.properties?.sheetId === gid)
-        : null) ||
-      availableSheets[0];
+    // Aba em branco = primeira aba (a padronizada, com o nome do fornecedor).
+    void gid;
+    const target = requestedTarget || availableSheets[0];
     const title = target?.properties?.title;
     if (!title) throw new Error("Não foi possível identificar a aba da planilha.");
 
@@ -212,7 +250,29 @@ export async function POST(request: Request) {
     const rows = (response.data.values || []) as unknown[][];
     if (rows.length < 2) throw new Error("A planilha não possui linhas suficientes.");
 
-    const columns = locateHeader(rows, mapping);
+    let columns: { headerIndex: number; codeIndex: number; descriptionIndex: number; quantityIndex: number } | null = null;
+    if (autoQuantity) {
+      const codeIndex = columnLetterToIndex(mapping.codigo);
+      const descriptionIndex = columnLetterToIndex(mapping.descricao);
+      if (codeIndex === null || descriptionIndex === null) {
+        throw new Error("Com a quantidade automática, informe Código e Descrição pela letra da coluna (ex.: B e C).");
+      }
+      const headerIndex = findStandardHeader(rows, codeIndex, descriptionIndex);
+      if (headerIndex === null) {
+        throw new Error("Não achei o cabeçalho da planilha padronizada (COMPRA / DESCRIÇÃO). Preencha a coluna da quantidade.");
+      }
+      const quantityIndex = findLastMonthColumn(rows, headerIndex);
+      if (quantityIndex === null) {
+        throw new Error("Não achei coluna de mês com quantidade preenchida (ex.: Nov26). Preencha a coluna da quantidade.");
+      }
+      columns = { headerIndex, codeIndex, descriptionIndex, quantityIndex };
+    } else {
+      columns = locateHeader(rows, mapping);
+      if (columns && columnLetterToIndex(mapping.codigo) !== null && columnLetterToIndex(mapping.descricao) !== null) {
+        const standardHeader = findStandardHeader(rows, columns.codeIndex, columns.descriptionIndex);
+        if (standardHeader !== null) columns = { ...columns, headerIndex: standardHeader };
+      }
+    }
     if (!columns) {
       throw new Error(
         "Não encontrei as colunas informadas. Use o nome exato do cabeçalho ou a letra da coluna.",
@@ -229,7 +289,7 @@ export async function POST(request: Request) {
         descricao: String(row[columns.descriptionIndex] ?? "").trim(),
         quantidade: String(row[columns.quantityIndex] ?? "").trim(),
       }))
-      .filter((item) => item.codigo && item.descricao && item.quantidade)
+      .filter((item) => item.codigo && item.descricao && item.quantidade && item.quantidade !== "0")
       .filter((item) => !isHeaderOrSummary(item));
 
     if (!items.length) {
@@ -241,6 +301,7 @@ export async function POST(request: Request) {
       spreadsheetTitle: metadata.data.properties?.title || "Planilha",
       sheetTitle: title,
       quantityHeader: String(rows[columns.headerIndex]?.[columns.quantityIndex] ?? mapping.quantidade),
+      quantityColumn: indexToColumnLetter(columns.quantityIndex),
       totalItems: items.length,
       items,
     });
