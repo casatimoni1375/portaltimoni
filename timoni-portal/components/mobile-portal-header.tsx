@@ -56,7 +56,7 @@ export default function MobilePortalHeader({ items, showUpdates, showChat, initi
       <aside className="absolute inset-y-0 left-0 flex w-[85%] max-w-[20rem] flex-col bg-white shadow-2xl">
         <div className="flex h-10 items-center justify-between border-b border-slate-100 px-2.5">
           <Link href="/dashboard" onClick={() => setOpen(false)} className="flex items-center text-[#0F2D8F]" aria-label="Casa Timoni — início">
-            <span className="text-[13px] font-bold tracking-tight">Casa Timoni</span>
+            <span className="ct-brand-nome text-[13px]">CASA TIMONI</span>
           </Link>
           <button type="button" onClick={() => setOpen(false)} className="flex h-8 w-8 items-center justify-center text-slate-700" aria-label="Fechar menu"><PortalIcon name="close" className="h-4 w-4" /></button>
         </div>

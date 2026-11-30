@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Roboto } from "next/font/google";
+import { Kanit, Roboto } from "next/font/google";
 import "./globals.css";
 import "./dashboard/workspace-modern.css";
 import "./portal-modern-shell.css";
@@ -13,6 +13,14 @@ import UpdateButton from "@/components/update-button";
 const roboto = Roboto({
   subsets: ["latin"],
   display: "swap",
+});
+
+// 30/11/2026: fonte da identidade Casa Timoni, só para o nome da marca no cabeçalho.
+const kanit = Kanit({
+  subsets: ["latin"],
+  weight: "700",
+  display: "swap",
+  variable: "--font-marca",
 });
 
 export const viewport: Viewport = {
@@ -44,7 +52,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" className={kanit.variable}>
       <body className={`${roboto.className} min-h-screen text-slate-900 antialiased`}>
         {/* 18/11: trava de Avisos obrigatórios retirada a pedido da Ciça — o aviso segue obrigatório (Pendente/Assinado) sem bloquear o menu. */}
         {children}
