@@ -32,7 +32,9 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
   // 21/11 (Ciça): filtro por fornecedor digitado — só filtra o que já está na tela, sem consulta nova.
   const [busca, setBusca] = useState("");
   const norm = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
-  const matches = (name: string) => !norm(busca) || norm(name).includes(norm(busca));
+  // 02/12 (Ciça): filtro por empresa da compra (sufixo do pedido: CT, MCR, ROD) junto do filtro de fornecedor.
+  const [empresa, setEmpresa] = useState<"todas" | "ct" | "mcr" | "rod">("todas");
+  const matches = (name: string) => (!norm(busca) || norm(name).includes(norm(busca))) && (empresa === "todas" || companyOf(name)?.tone === empresa);
   const [mobileStatus, setMobileStatus] = useState<"todos" | "enviados" | "atrasados">("todos");
   // 18/11 (Ciça): todos os acessos de Compras veem três colunas — Enviados (no prazo) | Atrasados | Recebidos.
   const singleUnit = true;
@@ -110,6 +112,11 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
         <div className="ct-sent-search ml-auto mr-2 flex items-center gap-1 rounded-lg border border-[#c9d8f0] bg-white px-2 max-md:mr-0 max-md:mt-2 max-md:w-full">
           <input type="search" value={busca} onChange={event => setBusca(event.target.value)} placeholder="Filtrar fornecedor" aria-label="Filtrar por fornecedor" className="w-56 bg-transparent py-1.5 text-xs text-[#182443] outline-none max-md:w-full" />
           {busca && <button type="button" onClick={() => setBusca("")} aria-label="Limpar filtro" className="px-1 text-slate-400 hover:text-slate-600">×</button>}
+        </div>
+        <div className="ct-sent-company mr-2 flex items-center gap-1 max-md:mr-0 max-md:mt-2" role="group" aria-label="Filtrar por empresa">
+          {([["todas", "Todas"], ["ct", "CT"], ["mcr", "MCR"], ["rod", "ROD"]] as const).map(([key, label]) => (
+            <button key={key} type="button" onClick={() => setEmpresa(key)} aria-pressed={empresa === key} className={`rounded-lg border px-2.5 py-1.5 text-xs ${empresa === key ? "border-[#102a83] bg-[#102a83] text-white" : "border-[#c9d8f0] bg-white text-[#182443] hover:bg-[#eef3fb]"}`}>{label}</button>
+          ))}
         </div>
         <button type="button" onClick={() => void request.current?.run({ urgent: true, force: true })} disabled={loading} className="ct-clean-action">Atualizar lista</button>
       </div>
