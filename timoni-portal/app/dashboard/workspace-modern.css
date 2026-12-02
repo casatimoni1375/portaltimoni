@@ -1,9 +1,11 @@
 /* Modernização limitada às telas que aderem a ct-modern-workspace. */
-.ct-modern-workspace {
+body:has(.ct-motorista-page) .ct-modern-workspace {
   --ct-font-body: 16px;
   --ct-font-page-title: 32px;
   --ct-font-section-title: 21px;
   --ct-font-subtitle: 17px;
+}
+.ct-modern-workspace {
   color: #24243c;
   font-size: var(--ct-font-body);
   line-height: 1.5;
