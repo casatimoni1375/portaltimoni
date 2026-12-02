@@ -34,6 +34,10 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
   const norm = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   // 02/12 (Ciça): filtro por empresa da compra (sufixo do pedido: CT, MCR, ROD) junto do filtro de fornecedor.
   const [empresa, setEmpresa] = useState<"todas" | "ct" | "mcr" | "rod">("todas");
+  // 02/12 (Ciça): relatório simples para imprimir, escolhendo empresa e status.
+  const [reportOpen, setReportOpen] = useState(false);
+  const [reportCompany, setReportCompany] = useState<"todas" | "ct" | "mcr" | "rod">("todas");
+  const [reportStatus, setReportStatus] = useState({ enviados: true, atrasados: true, recebidos: true });
   const matches = (name: string) => (!norm(busca) || norm(name).includes(norm(busca))) && (empresa === "todas" || companyOf(name)?.tone === empresa);
   const [mobileStatus, setMobileStatus] = useState<"todos" | "enviados" | "atrasados">(query.get("filtro") === "atrasados" ? "atrasados" : "todos");
   // 02/12: o link "Pedidos atrasados" do Hoje (filtro=atrasados) escondia a coluna Enviados no desktop; agora as 3 colunas mostram tudo e o filtro só abre o celular em Atrasados.
@@ -106,6 +110,36 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
   const lateCount = visibleOrders.filter(isLate).length;
   // Rio Claro à esquerda, Araras à direita (desktop, 18/11).
   const columnUnits = (["rio_claro", "araras"] as const).filter((unit) => visibleUnits.includes(unit));
+  const printReport = () => {
+    const esc = (text: string) => text.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c] as string));
+    const chosenUnit = query.get("unidade");
+    const unitOk = (unidade: string | null) => columnUnits.some((unit) => unit === unidade) && (!chosenUnit || chosenUnit === "todas" || unidade === chosenUnit);
+    const companyOk = (name: string) => reportCompany === "todas" || companyOf(name)?.tone === reportCompany;
+    const store = (unidade: string | null) => (unidade === "araras" ? "Araras" : "Rio Claro");
+    const company = (name: string) => companyOf(name)?.label || "—";
+    const base = sentOrders.filter((order) => unitOk(order.unidade) && companyOk(order.nome)).sort((a, b) => (a.previsaoEntrega || "9999").localeCompare(b.previsaoEntrega || "9999"));
+    const table = (title: string, head: string[], rows: string[][]) => `<h2>${title} (${rows.length})</h2>` + (rows.length ? `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${esc(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>` : `<p class="empty">Nenhum pedido.</p>`);
+    const parts: string[] = [];
+    if (reportStatus.enviados) parts.push(table("Enviados", ["Pedido", "Loja", "Empresa", "Enviado", "Previsto"], base.filter((o) => !isLate(o)).map((o) => [o.nome, store(o.unidade), company(o.nome), o.enviadoEm ? dateOnly(o.enviadoEm) : "—", o.previsaoEntrega ? dateOnly(o.previsaoEntrega) : "sem data"])));
+    if (reportStatus.atrasados) parts.push(table("Atrasados", ["Pedido", "Loja", "Empresa", "Enviado", "Previsto"], base.filter(isLate).map((o) => [o.nome, store(o.unidade), company(o.nome), o.enviadoEm ? dateOnly(o.enviadoEm) : "—", dateOnly(o.previsaoEntrega)])));
+    if (reportStatus.recebidos) parts.push(table("Recebidos", ["Pedido", "Loja", "Empresa", "Recebido em"], (received || []).filter((o) => unitOk(o.unidade) && companyOk(o.nome)).map((o) => [o.nome, store(o.unidade), company(o.nome), o.data ? new Date(o.data).toLocaleDateString("pt-BR") : "—"])));
+    const companyName = { todas: "Todas", ct: "Casa Timoni (CT)", mcr: "MCR", rod: "Rodini (ROD)" }[reportCompany];
+    const unitName = !chosenUnit || chosenUnit === "todas" ? "Todas" : store(chosenUnit);
+    const now = new Date().toLocaleString("pt-BR", { timeZone: "America/Sao_Paulo", dateStyle: "short", timeStyle: "short" });
+    const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Pedidos de compra - ${now}</title><style>
+      body{font-family:Arial,Helvetica,sans-serif;color:#222;margin:24px;font-size:12px}
+      h1{font-size:18px;margin:0 0 4px}.meta{color:#555;margin:0 0 14px;padding-bottom:10px;border-bottom:1px solid #ccc}
+      h2{font-size:14px;margin:18px 0 6px}table{width:100%;border-collapse:collapse}
+      th{text-align:left;font-weight:bold;border-bottom:1px solid #bbb;padding:4px 6px}
+      td{border-bottom:1px solid #e3e3e3;padding:4px 6px;vertical-align:top}.empty{color:#777}
+      @page{margin:14mm}</style></head><body>
+      <h1>Pedidos de compra</h1><p class="meta">Empresa: ${companyName} · Loja: ${unitName} · Gerado em ${now}</p>${parts.join("")}
+      <script>window.onload=function(){window.print();}</script></body></html>`;
+    const win = window.open("", "_blank");
+    if (!win) { alert("Libere as janelas pop-up do portal para imprimir o relatório."); return; }
+    win.document.open(); win.document.write(html); win.document.close();
+    setReportOpen(false);
+  };
   return (
     <section className="ct-compras-tab ct-clean-card">
       <div className="ct-clean-card-heading">
@@ -119,8 +153,24 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
             <button key={key} type="button" onClick={() => setEmpresa(key)} aria-pressed={empresa === key} className={`rounded-lg border px-2.5 py-1.5 text-xs ${empresa === key ? "border-[#102a83] bg-[#102a83] text-white" : "border-[#c9d8f0] bg-white text-[#182443] hover:bg-[#eef3fb]"}`}>{label}</button>
           ))}
         </div>
+        <button type="button" onClick={() => { setReportCompany(empresa); setReportOpen((open) => !open); }} className="ct-clean-action mr-2 max-md:!hidden">Relatório</button>
         <button type="button" onClick={() => void request.current?.run({ urgent: true, force: true })} disabled={loading} className="ct-clean-action">Atualizar lista</button>
       </div>
+      {reportOpen && (
+        <div className="ct-report-panel mt-3 flex flex-wrap items-center gap-4 rounded-xl border border-[#c9d8f0] bg-white px-4 py-3 text-xs text-[#182443] max-md:hidden">
+          <span className="flex items-center gap-1"><b className="mr-1">Empresa</b>
+            {([["todas", "Todas"], ["ct", "CT"], ["mcr", "MCR"], ["rod", "ROD"]] as const).map(([key, label]) => (
+              <button key={key} type="button" onClick={() => setReportCompany(key)} aria-pressed={reportCompany === key} className={`rounded-lg border px-2.5 py-1.5 ${reportCompany === key ? "border-[#102a83] bg-[#102a83] text-white" : "border-[#c9d8f0] bg-white hover:bg-[#eef3fb]"}`}>{label}</button>
+            ))}
+          </span>
+          <span className="flex items-center gap-3"><b>Status</b>
+            {([["enviados", "Enviados"], ["atrasados", "Atrasados"], ["recebidos", "Recebidos"]] as const).map(([key, label]) => (
+              <label key={key} className="flex items-center gap-1"><input type="checkbox" checked={reportStatus[key]} onChange={(event) => setReportStatus((current) => ({ ...current, [key]: event.target.checked }))} />{label}</label>
+            ))}
+          </span>
+          <button type="button" onClick={printReport} disabled={loading || !(reportStatus.enviados || reportStatus.atrasados || reportStatus.recebidos)} className="ct-clean-action ml-auto">Imprimir</button>
+        </div>
+      )}
       {error && <p role="alert" className="ct-notice-error">{error}</p>}
       <div className={`mt-3 grid grid-cols-2 gap-3 sm:max-w-md max-md:!hidden${singleUnit ? " !hidden" : ""}`}>
         <div className="ct-sent-count rounded-xl border border-[#102a83]/40 bg-white px-4 py-3">
