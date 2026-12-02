@@ -35,7 +35,8 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
   // 02/12 (Ciça): filtro por empresa da compra (sufixo do pedido: CT, MCR, ROD) junto do filtro de fornecedor.
   const [empresa, setEmpresa] = useState<"todas" | "ct" | "mcr" | "rod">("todas");
   const matches = (name: string) => (!norm(busca) || norm(name).includes(norm(busca))) && (empresa === "todas" || companyOf(name)?.tone === empresa);
-  const [mobileStatus, setMobileStatus] = useState<"todos" | "enviados" | "atrasados">("todos");
+  const [mobileStatus, setMobileStatus] = useState<"todos" | "enviados" | "atrasados">(query.get("filtro") === "atrasados" ? "atrasados" : "todos");
+  // 02/12: o link "Pedidos atrasados" do Hoje (filtro=atrasados) escondia a coluna Enviados no desktop; agora as 3 colunas mostram tudo e o filtro só abre o celular em Atrasados.
   // 18/11 (Ciça): todos os acessos de Compras veem três colunas — Enviados (no prazo) | Atrasados | Recebidos.
   const singleUnit = true;
   const multiUnit = (["rio_claro", "araras"] as const).filter((unit) => visibleUnits.includes(unit)).length > 1;
@@ -98,7 +99,7 @@ export default function PedidoCompraClient({ visibleUnits }: { visibleUnits: Req
   }, [unitKey]);
 
   useEffect(()=>{const id=query.get("pedido");if(id){const order=sentOrders.find(item=>item.id===id);if(order)setSelected(order);}},[query,sentOrders]);
-  const visibleOrders=sentOrders.filter(order=>matches(order.nome)&&(!query.get("unidade")||query.get("unidade")==="todas"||order.unidade===query.get("unidade"))&&(query.get("filtro")!=="atrasados"||(order.previsaoEntrega&&order.previsaoEntrega.slice(0,10)<new Intl.DateTimeFormat("en-CA",{timeZone:"America/Sao_Paulo",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date())))).sort((a,b)=>(a.previsaoEntrega||"9999").localeCompare(b.previsaoEntrega||"9999"));
+  const visibleOrders=sentOrders.filter(order=>matches(order.nome)&&(!query.get("unidade")||query.get("unidade")==="todas"||order.unidade===query.get("unidade"))).sort((a,b)=>(a.previsaoEntrega||"9999").localeCompare(b.previsaoEntrega||"9999"));
   const todayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "America/Sao_Paulo", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const isLate = (order: SentOrder) => Boolean(order.previsaoEntrega) && order.previsaoEntrega.slice(0, 10) < todayKey;
   const orderTone = (_order: SentOrder) => "border-[#e1e6f0]";
