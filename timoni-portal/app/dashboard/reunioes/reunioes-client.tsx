@@ -236,7 +236,9 @@ export default function ReunioesClient({
     () => items
       .filter((item) => allowedUnits.includes(item.unit))
       .map((item) => upcomingMeeting(item) ?? semDataFutura(item))
-      .filter((item): item is Meeting => Boolean(item)),
+      .filter((item): item is Meeting => Boolean(item))
+      // Araras sempre antes de Rio Claro (as reuniões de Araras acontecem antes)
+      .sort((a, b) => allowedUnits.indexOf(a.unit) - allowedUnits.indexOf(b.unit)),
     [items, allowedUnits],
   );
   const history = useMemo(() => {
