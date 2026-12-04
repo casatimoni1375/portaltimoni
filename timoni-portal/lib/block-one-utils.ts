@@ -16,6 +16,11 @@ export function isFutureMeeting(date: string, time: string, now = new Date()) {
   const clock = /^\d{2}:\d{2}$/.test(time) ? `${time}:00` : "23:59:59";
   return new Date(`${date}T${clock}-03:00`).getTime() >= now.getTime();
 }
+// Regra da Ciça (04/12/2026): a reunião continua na tela por 3 dias depois de acontecer.
+export const MEETING_VISIBLE_DAYS_AFTER = 3;
+export function isMeetingStillShown(date: string, time: string, now = new Date()) {
+  return isFutureMeeting(date, time, new Date(now.getTime() - MEETING_VISIBLE_DAYS_AFTER * 24 * 60 * 60 * 1000));
+}
 export function positivePage(value: string | null, fallback = 1) {
   const parsed = Number(value); return Number.isSafeInteger(parsed) && parsed > 0 ? parsed : fallback;
 }

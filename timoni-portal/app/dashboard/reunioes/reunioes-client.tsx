@@ -1,5 +1,5 @@
 "use client";
-import { isFutureMeeting } from "@/lib/block-one-utils";
+import { isMeetingStillShown } from "@/lib/block-one-utils";
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { BrazilianDateInput } from "@/components/ui/brazilian-date-input";
@@ -76,7 +76,7 @@ function pastOccurrences(meeting: Meeting) {
     { date: meeting.secondDate, time: meeting.secondTime },
     ...(meeting.additionalDates || []),
   ]
-    .filter((item) => item.date && item.date < today)
+    .filter((item) => item.date && item.date < today && !isMeetingStillShown(item.date, item.time))
     .sort((a, b) => a.date.localeCompare(b.date));
 }
 
@@ -100,7 +100,8 @@ function upcomingMeeting(meeting: Meeting): Meeting | null {
   ].filter((item) => item.date);
 
   const upcoming = dates
-    .filter((item) => isFutureMeeting(item.date, item.time))
+    .filter((item) => isMeetingStillShown(item.date, item.time))
+    .filter((item, index, all) => all.findIndex((other) => other.date === item.date) === index)
     .sort((a, b) => a.date.localeCompare(b.date));
   const schedule = upcoming;
   const selected = schedule[0];
