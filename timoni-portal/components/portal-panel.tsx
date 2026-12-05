@@ -1,4 +1,4 @@
-import { isFutureMeeting } from "@/lib/block-one-utils";
+import { isMeetingStillShown } from "@/lib/block-one-utils";
 import { isCicaAccess, isManagementEmail } from "@/lib/access-control";
 import "@/app/colaboradores/panel-modern.css";
 import WeeklyPeopleHighlights, { UpcomingPeopleHighlights, WeeklyPeopleCards } from "@/components/weekly-people-highlights";
@@ -26,7 +26,8 @@ export function meetings(items:Meeting[],now:Date,unit:Store):FixedMeeting[]{
  const expectedUnit=unit==="araras"?"Araras":"Rio Claro";
  return items.filter(item=>item.status==="agendada"&&item.unit===expectedUnit)
   .flatMap(item=>[{date:item.date,time:item.time,frequency:item.frequency},{date:item.secondDate,time:item.secondTime,frequency:item.frequency},...(item.additionalDates||[]).map(occurrence=>({...occurrence,frequency:item.frequency}))])
-  .filter(item=>item.date&&isFutureMeeting(item.date,item.time,now))
+  .filter(item=>item.date&&isMeetingStillShown(item.date,item.time,now))
+  .filter((item,index,all)=>all.findIndex(other=>other.date===item.date)===index)
   .sort((a,b)=>a.date.localeCompare(b.date)||a.time.localeCompare(b.time))
   .slice(0,2)
   .map((item,index)=>({date:item.date,time:item.time,label:index===0?"Próxima":"Seguinte",frequency:item.frequency||"Mensal"}));
