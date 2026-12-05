@@ -620,7 +620,9 @@ test("Cadastro fixo usa credencial central, sem herdar a conta Google do colabor
 
 test("Navegação enxuta preserva ordem e esconde módulos sem concessão",async()=>{
  const h=await harness();const nav=await h.evaluate("lib/clean-navigation.ts");
- assert.deepEqual(Array.from(nav.cleanNavigation(cica),item=>item.label),["Hoje","Agenda","Compras","Motorista","Estoque","Reuniões","Vendas Internas","Equipe"]);
+ assert.deepEqual(Array.from(nav.cleanNavigation(cica),item=>item.label),["Hoje","Agenda","Compras","Motorista","Estoque","Reuniões","Vendas Internas","Equipe","Metas"]);
+ assert.deepEqual(Array.from(nav.cleanNavigation(person("marcelo@casatimoni.com.br",{modules:["painel"]})),item=>item.label),["Hoje","Equipe","Metas"]);
+ assert.equal(nav.activeNavigation("/dashboard/financeiro/metas"),"metas");
  const seller=person("seller@example.test",{modules:["pedido-de-compra","painel"]});
  assert.deepEqual(Array.from(nav.cleanNavigation(seller),item=>item.label),["Hoje","Compras","Equipe"]);
  assert.equal(nav.cleanNavigation({...seller,active:false}).length,0);
@@ -634,6 +636,12 @@ test("Rotas agrupadas não concedem módulo nem ação nova",async()=>{
  assert.equal(m.default(req("/agenda?view=loja",personWith(["agenda-ct"]))).status,200);
  assert.equal(m.default(req("/dashboard/compras",personWith(["painel"]))).status,302);
  const policy=await h.evaluate("lib/authorization.ts");assert.equal(policy.can(personWith(["pedido-de-compra"]),"compras","criar"),false);
+ // Metas (05/12/2026): só os quatro e-mails; módulo Financeiro não libera e o Marcelo entra sem Financeiro.
+ assert.equal(m.default(req("/dashboard/financeiro/metas",personWith(["financeiro","painel"]))).status,302);
+ assert.equal(m.default(req("/api/financeiro/metas",personWith(["financeiro","painel"]))).status,403);
+ assert.equal(m.default(req("/dashboard/financeiro/metas",person("marcelo@casatimoni.com.br",{modules:["painel"]}))).status,200);
+ assert.equal(m.default(req("/dashboard/financeiro",person("marcelo@casatimoni.com.br",{modules:["painel"]}))).status,302);
+ assert.equal(m.default(req("/dashboard/financeiro/metas",person("mrodini@gmail.com",{modules:["painel"]}))).status,200);
 });
 test("Equipe mensal: Aniversários e Férias das duas lojas para acessos de uma loja (18/11); lista de pessoas segue a unidade do cadastro",async()=>{
  const actor=person("rc@example.test",{unit:"Rio Claro",modules:["painel"]});
@@ -711,4 +719,15 @@ test("Estoque: lista de vendedores vem dos colaboradores cadastrados, por unidad
   const data = await (await route.GET()).json();
   assert.equal(data.ok, true);
   assert.deepEqual(data.vendedores.map((v) => `${v.nome}-${v.unidade}`).sort(), ["Ana-araras", "Bia-rio_claro"]);
+});
+
+test("Metas: API lê a planilha com o token de quem está logado e bloqueia quem não está na lista",async()=>{
+ const blocked=await harness({actor:person("carolina@casatimoni.com.br",{modules:["financeiro","painel"]})});
+ const r1=await(await blocked.evaluate("app/api/financeiro/metas/route.ts")).GET();assert.equal(r1.status,403);
+ const calls=[];
+ const ok=await harness({actor:person("marcelo@casatimoni.com.br",{modules:["painel"]}),registryFetch:async(url,init)=>{calls.push({url:String(url),auth:init.headers.Authorization});
+  return Response.json({valueRanges:[{values:[["Mês","Loja","Linha","Meta","Realizado","Vendas","Ticket","%"],["NOV/2026","Online","Mercado Livre","R$ 10.000,00","R$ 0,00","0","R$ 0,00","0,0%"]]},{},{},{},{},{}]});}});
+ const r2=await(await ok.evaluate("app/api/financeiro/metas/route.ts")).GET();const body=await r2.json();
+ assert.equal(r2.status,200);assert.equal(calls.length,1);assert.equal(calls[0].auth,"Bearer test-token");assert.match(calls[0].url,/1RfC3pzQpcJA-tNKqt0yhengOrF-FBtGzwQwOTcv0pow/);
+ assert.equal(body.fechamento[0].meta,10000);assert.deepEqual(body.diario,[]);
 });
