@@ -5,6 +5,7 @@ import { getPortalUser, hasModuleAccess, type PortalModule } from "@/lib/access-
 
 import { can } from "@/lib/authorization";
 import { canCollaboratorAction, resolveCollaboratorAccess } from "@/lib/collaborator-access";
+import { canSeeMetas } from "@/lib/metas";
 
 const protectedRoutes: Array<{ prefix: string; module: PortalModule }> = [
   { prefix: "/agenda-ct", module: "agenda-ct" },
@@ -73,6 +74,14 @@ export default auth((request) => {
     return NextResponse.redirect(new URL("/login", request.url));
   }
 
+  // 05/12/2026: Financeiro › Metas só para os quatro e-mails de lib/metas.ts, independente do módulo Financeiro.
+  if (pathname.startsWith("/api/financeiro/metas") && !canSeeMetas(request.auth?.user?.email)) {
+    return NextResponse.json({ error: "Acesso não permitido." }, { status: 403 });
+  }
+  if (pathname.startsWith("/dashboard/financeiro/metas")) {
+    return canSeeMetas(request.auth?.user?.email) ? NextResponse.next() : NextResponse.redirect(new URL("/dashboard", request.url));
+  }
+
   if (pathname.startsWith("/configuracoes") && !can(configuredUser, "configuracoes", "visualizar")) {
     return NextResponse.redirect(new URL("/dashboard", request.url));
   }
@@ -101,6 +110,7 @@ export const config = {
     "/motorista/:path*",
     "/agenda-motorista/:path*",
     "/api/conferencia-pedidos",
+    "/api/financeiro/:path*",
     "/configuracoes/:path*",
   ],
 };
